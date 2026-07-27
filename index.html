@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mini Game Sắp Xếp Câu Tiếng Trung</title>
     <style>
         * {
@@ -20,13 +20,12 @@
             align-items: center;
         }
         .container {
-            max-width: 900px;
+            max-width: 950px;
             width: 100%;
             background: white;
             border-radius: 24px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
             padding: 30px 25px 40px;
-            transition: all 0.2s;
         }
         h1 {
             text-align: center;
@@ -45,7 +44,6 @@
             padding-bottom: 15px;
         }
 
-        /* Thanh chọn mục */
         .source-bar {
             display: flex;
             flex-wrap: wrap;
@@ -74,7 +72,6 @@
             color: white;
         }
 
-        /* Câu điều hướng */
         .question-nav {
             display: flex;
             align-items: center;
@@ -112,7 +109,6 @@
             color: #3b82f6;
         }
 
-        /* Thùng từ */
         .word-pool {
             background: #f8fafc;
             border-radius: 16px;
@@ -134,9 +130,9 @@
             font-size: 18px;
             font-weight: 500;
             color: #0b1a33;
-            cursor: pointer;
+            cursor: grab;
             transition: 0.15s;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
             user-select: none;
         }
         .word-pool .word-token:hover {
@@ -145,15 +141,12 @@
             border-color: #7b8ca8;
         }
         .word-pool .word-token:active {
-            transform: scale(0.96);
+            cursor: grabbing;
         }
-        .word-pool .word-token.used {
-            opacity: 0.25;
-            pointer-events: none;
-            border-color: #d1d9e6;
+        .word-pool .word-token.dragging {
+            opacity: 0.4;
         }
 
-        /* Hàng sắp xếp */
         .sort-row {
             display: flex;
             flex-wrap: wrap;
@@ -181,22 +174,29 @@
             font-weight: 500;
             color: #1e293b;
             transition: 0.15s;
-            cursor: pointer;
+            cursor: default;
+            position: relative;
         }
         .sort-row .slot.filled {
             background: #e2eafc;
             border: 2px solid #3b82f6;
-            cursor: pointer;
+            cursor: grab;
         }
         .sort-row .slot.filled:hover {
             background: #d0ddfa;
+        }
+        .sort-row .slot.filled:active {
+            cursor: grabbing;
+        }
+        .sort-row .slot.drag-over {
+            border-color: #22c55e;
+            background: #dcfce7;
         }
         .sort-row .slot.empty {
             color: #94a3b8;
             font-size: 14px;
         }
 
-        /* Nút chức năng */
         .actions {
             display: flex;
             flex-wrap: wrap;
@@ -214,7 +214,7 @@
             color: #1e293b;
             cursor: pointer;
             transition: 0.15s;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
         }
         .actions button:hover {
             background: #cbd5e1;
@@ -241,7 +241,6 @@
             background: #d97706;
         }
 
-        /* Kết quả */
         .result-box {
             margin-top: 16px;
             padding: 14px 18px;
@@ -278,12 +277,24 @@
             color: #94a3b8;
         }
 
-        /* Responsive */
         @media (max-width: 600px) {
-            .container { padding: 20px 15px; }
-            .word-pool .word-token { font-size: 15px; padding: 6px 14px; }
-            .sort-row .slot { font-size: 15px; padding: 6px 12px; min-width: 44px; min-height: 36px; }
-            .source-btn { font-size: 11px; padding: 4px 10px; }
+            .container {
+                padding: 20px 15px;
+            }
+            .word-pool .word-token {
+                font-size: 15px;
+                padding: 6px 14px;
+            }
+            .sort-row .slot {
+                font-size: 15px;
+                padding: 6px 12px;
+                min-width: 44px;
+                min-height: 36px;
+            }
+            .source-btn {
+                font-size: 11px;
+                padding: 4px 10px;
+            }
         }
     </style>
 </head>
@@ -291,34 +302,28 @@
 
 <div class="container" id="app">
     <h1>🧩 Sắp xếp câu</h1>
-    <div class="subtitle">Chọn mảnh ghép, đặt vào vị trí đúng để tạo câu hoàn chỉnh</div>
+    <div class="subtitle">Kéo thả từ vào ô theo đúng trật tự</div>
 
-    <!-- Danh sách nguồn -->
     <div class="source-bar" id="sourceBar"></div>
 
-    <!-- Điều hướng câu -->
     <div class="question-nav">
         <button id="prevQ">◀</button>
         <div class="qnum">Câu <span id="qIndexDisplay">1</span>/<span id="totalQDisplay">10</span></div>
         <button id="nextQ">▶</button>
     </div>
 
-    <!-- Hàng sắp xếp -->
     <div class="sort-row" id="sortRow"></div>
 
-    <!-- Thùng từ -->
     <div class="word-pool" id="wordPool"></div>
 
-    <!-- Nút hành động -->
     <div class="actions">
         <button class="btn-check" id="checkBtn">✅ Kiểm tra</button>
         <button class="btn-clear" id="clearBtn">🔄 Xóa hết</button>
         <button class="btn-answer" id="answerBtn">💡 Đáp án</button>
     </div>
 
-    <!-- Kết quả -->
     <div class="result-box" id="resultBox">
-        <span class="hint">👆 Nhấn vào từ để chọn, nhấn vào ô để bỏ</span>
+        <span class="hint">👆 Kéo thả từ vào ô trống, kéo từ trong ô ra ngoài để bỏ</span>
     </div>
 
     <div class="footer">📚 18 nguồn · 180 câu sắp xếp</div>
@@ -326,11 +331,9 @@
 
 <script>
     // ------------------------------------------------------------
-    // DỮ LIỆU: 18 nguồn, mỗi nguồn 10 câu
+    // DỮ LIỆU: 18 nguồn, mỗi nguồn 10 câu (giữ nguyên)
     // ------------------------------------------------------------
-    const DATA = [
-        // Nguồn 1 (IMG_5877)
-        {
+    const DATA = [{
             source: "IMG_5877",
             questions: [
                 { parts: ["这双袜子", "给我的", "是", "父亲"], answer: "这双袜子是父亲给我的。" },
@@ -345,7 +348,6 @@
                 { parts: ["他", "是", "20世纪", "最有名的", "京剧演员"], answer: "他是20世纪最有名的京剧演员。" }
             ]
         },
-        // Nguồn 2 (IMG_5878)
         {
             source: "IMG_5878",
             questions: [
@@ -361,7 +363,6 @@
                 { parts: ["坚持写日记", "对", "提高表达能力", "有好处"], answer: "坚持写日记对提高表达能力有好处。" }
             ]
         },
-        // Nguồn 3 (IMG_5879)
         {
             source: "IMG_5879",
             questions: [
@@ -377,7 +378,6 @@
                 { parts: ["王老师", "估计", "报名人数", "会", "超过200"], answer: "王老师估计报名人数会超过200。" }
             ]
         },
-        // Nguồn 4 (IMG_5880)
         {
             source: "IMG_5880",
             questions: [
@@ -393,7 +393,6 @@
                 { parts: ["一切", "都", "进行得", "很", "顺利"], answer: "一切都进行得很顺利。" }
             ]
         },
-        // Nguồn 5 (IMG_5881)
         {
             source: "IMG_5881",
             questions: [
@@ -409,7 +408,6 @@
                 { parts: ["那位导游", "给我", "留下了", "很深的", "印象"], answer: "那位导游给我留下了很深的印象。" }
             ]
         },
-        // Nguồn 6 (IMG_5882)
         {
             source: "IMG_5882",
             questions: [
@@ -425,7 +423,6 @@
                 { parts: ["今年公司的", "收入", "比去年", "增加了一倍"], answer: "今年公司的收入比去年增加了一倍。" }
             ]
         },
-        // Nguồn 7 (IMG_5883)
         {
             source: "IMG_5883",
             questions: [
@@ -441,7 +438,6 @@
                 { parts: ["飞机", "将于15分钟后", "降落在", "首都机场"], answer: "飞机将于15分钟后降落在首都机场。" }
             ]
         },
-        // Nguồn 8 (IMG_5884)
         {
             source: "IMG_5884",
             questions: [
@@ -457,7 +453,6 @@
                 { parts: ["请同学们", "按照", "顺序", "排好队"], answer: "请同学们按照顺序排好队。" }
             ]
         },
-        // Nguồn 9 (IMG_5885)
         {
             source: "IMG_5885",
             questions: [
@@ -473,7 +468,6 @@
                 { parts: ["请", "把", "这篇文章", "翻译成", "中文"], answer: "请把这篇文章翻译成中文。" }
             ]
         },
-        // Nguồn 10 (IMG_5887)
         {
             source: "IMG_5887",
             questions: [
@@ -489,7 +483,6 @@
                 { parts: ["这么做", "完全", "符合", "国家的", "法律规定"], answer: "这么做完全符合国家的法律规定。" }
             ]
         },
-        // Nguồn 11 (IMG_5889)
         {
             source: "IMG_5889",
             questions: [
@@ -505,7 +498,6 @@
                 { parts: ["你", "最好", "别", "告诉他", "答案"], answer: "你最好别告诉他答案。" }
             ]
         },
-        // Nguồn 12 (IMG_5890)
         {
             source: "IMG_5890",
             questions: [
@@ -521,7 +513,6 @@
                 { parts: ["同学们", "在超市", "进行了", "调查"], answer: "同学们在超市进行了调查。" }
             ]
         },
-        // Nguồn 13 (IMG_5891)
         {
             source: "IMG_5891",
             questions: [
@@ -537,7 +528,6 @@
                 { parts: ["祝", "你们", "这次访问", "一切", "顺利"], answer: "祝你们这次访问一切顺利。" }
             ]
         },
-        // Nguồn 14 (IMG_5892)
         {
             source: "IMG_5892",
             questions: [
@@ -553,7 +543,6 @@
                 { parts: ["非常", "感谢您", "对", "我们工作的", "理解和支持"], answer: "非常感谢您对我们工作的理解和支持。" }
             ]
         },
-        // Nguồn 15 (IMG_5893)
         {
             source: "IMG_5893",
             questions: [
@@ -569,7 +558,6 @@
                 { parts: ["楼下的商店", "要", "招聘", "两名售货员"], answer: "楼下的商店要招聘两名售货员。" }
             ]
         },
-        // Nguồn 16 (IMG_5894)
         {
             source: "IMG_5894",
             questions: [
@@ -585,7 +573,6 @@
                 { parts: ["导游", "把", "那份申请", "寄出去", "了"], answer: "导游把那份申请寄出去了。" }
             ]
         },
-        // Nguồn 17 (IMG_5895)
         {
             source: "IMG_5895",
             questions: [
@@ -601,7 +588,6 @@
                 { parts: ["他", "是", "20世纪", "最有名的", "京剧演员"], answer: "他是20世纪最有名的京剧演员。" }
             ]
         },
-        // Nguồn 18 (IMG_5896)
         {
             source: "IMG_5896",
             questions: [
@@ -620,16 +606,13 @@
     ];
 
     // ------------------------------------------------------------
-    // ỨNG DỤNG CHÍNH
+    // ỨNG DỤNG CHÍNH (hỗ trợ kéo thả)
     // ------------------------------------------------------------
     const app = {
-        currentSourceIndex: 0,      // 0-17
-        currentQuestionIndex: 0,    // 0-9
-        // Trạng thái câu hiện tại: userOrder là mảng các chỉ số (theo thứ tự trong parts)
-        // Ví dụ parts = [A, B, C], userOrder = [2,0,1] nghĩa là C, A, B
-        userOrder: [],
+        currentSourceIndex: 0,
+        currentQuestionIndex: 0,
+        userOrder: [], // mảng các chỉ số part (null nếu trống)
 
-        // Các phần tử DOM
         sourceBarEl: document.getElementById('sourceBar'),
         sortRowEl: document.getElementById('sortRow'),
         wordPoolEl: document.getElementById('wordPool'),
@@ -642,20 +625,21 @@
         clearBtn: document.getElementById('clearBtn'),
         answerBtn: document.getElementById('answerBtn'),
 
-        // Khởi tạo
+        // Lưu dữ liệu drag
+        dragData: null,
+
         init() {
             this.renderSourceBar();
             this.loadQuestion(0, 0);
             this.bindEvents();
         },
 
-        // Hiển thị các nút chọn nguồn
         renderSourceBar() {
             this.sourceBarEl.innerHTML = '';
             DATA.forEach((item, idx) => {
                 const btn = document.createElement('button');
                 btn.className = 'source-btn' + (idx === this.currentSourceIndex ? ' active' : '');
-                btn.textContent = item.source;
+                btn.textContent = `Nguồn ${idx + 1}`; // Đổi tên
                 btn.dataset.index = idx;
                 btn.addEventListener('click', () => {
                     this.currentSourceIndex = idx;
@@ -674,79 +658,78 @@
             });
         },
 
-        // Tải câu hỏi
         loadQuestion(sourceIdx, qIdx) {
             const source = DATA[sourceIdx];
             if (!source) return;
             const q = source.questions[qIdx];
             if (!q) return;
 
-            // Cập nhật số hiển thị
             this.totalQDisplay.textContent = source.questions.length;
             this.qIndexDisplay.textContent = qIdx + 1;
 
-            // Tạo userOrder: mảng các chỉ số theo thứ tự ngẫu nhiên ban đầu
             const parts = q.parts;
-            const indices = parts.map((_, i) => i);
-            // Xáo trộn (Fisher-Yates)
-            for (let i = indices.length - 1; i > 0; i--) {
+            // Khởi tạo userOrder: tất cả null, sau đó đặt một số từ ngẫu nhiên? 
+            // Ở đây ta sẽ để trống toàn bộ, người dùng tự kéo thả.
+            this.userOrder = new Array(parts.length).fill(null);
+            // Xáo trộn thùng từ
+            const shuffledIndices = parts.map((_, i) => i);
+            for (let i = shuffledIndices.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [indices[i], indices[j]] = [indices[j], indices[i]];
+                [shuffledIndices[i], shuffledIndices[j]] = [shuffledIndices[j], shuffledIndices[i]];
             }
-            this.userOrder = indices; // lưu trạng thái
+            this.shuffledParts = shuffledIndices; // lưu để hiển thị thùng
 
             this.renderQuestion();
             this.clearResult();
-            // Cập nhật trạng thái nút điều hướng
             this.updateNavButtons();
         },
 
-        // Render lại câu hiện tại dựa trên userOrder
         renderQuestion() {
             const source = DATA[this.currentSourceIndex];
             const q = source.questions[this.currentQuestionIndex];
             const parts = q.parts;
 
-            // Render hàng sắp xếp (theo userOrder)
+            // Render sort row
             this.sortRowEl.innerHTML = '';
             for (let i = 0; i < this.userOrder.length; i++) {
-                const idx = this.userOrder[i];
                 const slot = document.createElement('span');
                 slot.className = 'slot';
-                if (idx !== undefined && idx !== null) {
+                const partIdx = this.userOrder[i];
+                if (partIdx !== null && partIdx !== undefined) {
                     slot.classList.add('filled');
-                    slot.textContent = parts[idx];
-                    slot.dataset.index = i; // vị trí trong hàng
-                    slot.addEventListener('click', () => {
-                        this.removeWordFromSlot(i);
-                    });
+                    slot.textContent = parts[partIdx];
+                    slot.dataset.slotIndex = i;
+                    slot.dataset.partIndex = partIdx;
+                    slot.draggable = true;
+                    slot.addEventListener('dragstart', (e) => this.handleDragStart(e, 'slot', i));
+                    slot.addEventListener('dragend', (e) => this.handleDragEnd(e));
                 } else {
                     slot.classList.add('empty');
                     slot.textContent = '⬜';
-                    slot.dataset.index = i;
-                    slot.addEventListener('click', () => {
-                        // click vào ô trống: không làm gì, hoặc có thể nhắc nhở
-                    });
+                    slot.dataset.slotIndex = i;
+                    slot.draggable = false;
                 }
+                slot.addEventListener('dragover', (e) => this.handleDragOver(e));
+                slot.addEventListener('drop', (e) => this.handleDrop(e, 'slot', i));
                 this.sortRowEl.appendChild(slot);
             }
 
-            // Render thùng từ (các phần chưa được dùng)
+            // Render word pool (chỉ hiển thị những part chưa được dùng)
             this.wordPoolEl.innerHTML = '';
-            const usedSet = new Set(this.userOrder.filter(idx => idx !== undefined && idx !== null));
-            for (let i = 0; i < parts.length; i++) {
-                if (!usedSet.has(i)) {
+            const usedSet = new Set(this.userOrder.filter(idx => idx !== null));
+            // Dùng shuffledParts để hiển thị ngẫu nhiên
+            for (const idx of this.shuffledParts) {
+                if (!usedSet.has(idx)) {
                     const token = document.createElement('span');
                     token.className = 'word-token';
-                    token.textContent = parts[i];
-                    token.dataset.partIndex = i;
-                    token.addEventListener('click', () => {
-                        this.addWordToSlot(i);
-                    });
+                    token.textContent = parts[idx];
+                    token.dataset.partIndex = idx;
+                    token.draggable = true;
+                    token.addEventListener('dragstart', (e) => this.handleDragStart(e, 'part', idx));
+                    token.addEventListener('dragend', (e) => this.handleDragEnd(e));
                     this.wordPoolEl.appendChild(token);
                 }
             }
-            // Nếu không còn từ nào, hiển thị thông báo
             if (this.wordPoolEl.children.length === 0) {
                 const emptyMsg = document.createElement('span');
                 emptyMsg.textContent = '✅ Đã dùng hết từ!';
@@ -758,46 +741,108 @@
             this.clearResult();
         },
 
-        // Thêm từ vào vị trí trống đầu tiên
-        addWordToSlot(partIndex) {
-            // Tìm vị trí trống đầu tiên trong userOrder (giá trị null hoặc undefined)
-            const emptyIndex = this.userOrder.findIndex(idx => idx === undefined || idx === null);
-            if (emptyIndex === -1) {
-                // Không còn chỗ trống
-                this.setResult('⚠️ Không còn chỗ trống!', '');
-                return;
-            }
-            // Kiểm tra xem partIndex đã được dùng chưa
-            if (this.userOrder.includes(partIndex)) {
-                // Nếu đã có, không thêm
-                return;
-            }
-            this.userOrder[emptyIndex] = partIndex;
-            this.renderQuestion();
+        // -------------------- Drag & Drop --------------------
+        handleDragStart(e, type, index) {
+            this.dragData = { type, index };
+            e.dataTransfer.effectAllowed = 'move';
+            // Lưu dữ liệu để drop có thể đọc
+            e.dataTransfer.setData('text/plain', JSON.stringify(this.dragData));
+            // Thêm class cho phần tử kéo
+            e.target.classList.add('dragging');
         },
 
-        // Xóa từ khỏi vị trí slot (trả về thùng)
-        removeWordFromSlot(slotIndex) {
-            const idx = this.userOrder[slotIndex];
-            if (idx === undefined || idx === null) return;
-            // Xóa khỏi userOrder
-            this.userOrder[slotIndex] = null;
-            this.renderQuestion();
+        handleDragEnd(e) {
+            e.target.classList.remove('dragging');
+            // Xóa drag-over trên các slot
+            document.querySelectorAll('.slot.drag-over').forEach(el => el.classList.remove('drag-over'));
         },
 
-        // Kiểm tra đáp án
+        handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            // Thêm highlight cho slot nếu là slot
+            const slot = e.target.closest('.slot');
+            if (slot) {
+                slot.classList.add('drag-over');
+            }
+        },
+
+        handleDrop(e, targetType, targetIndex) {
+            e.preventDefault();
+            // Xóa highlight
+            document.querySelectorAll('.slot.drag-over').forEach(el => el.classList.remove('drag-over'));
+
+            const rawData = e.dataTransfer.getData('text/plain');
+            if (!rawData) return;
+            const drag = JSON.parse(rawData);
+            const { type: dragType, index: dragIndex } = drag;
+
+            // Nếu thả vào slot
+            if (targetType === 'slot') {
+                const targetSlotIdx = targetIndex;
+                const currentPartInSlot = this.userOrder[targetSlotIdx];
+
+                if (dragType === 'part') {
+                    // Kéo từ thùng vào slot
+                    const partIdx = dragIndex;
+                    // Kiểm tra xem part này đã được dùng chưa (an toàn)
+                    if (this.userOrder.includes(partIdx)) return;
+                    if (currentPartInSlot !== null) return; // slot đã có từ
+                    // Đặt vào slot
+                    this.userOrder[targetSlotIdx] = partIdx;
+                    this.renderQuestion();
+                } else if (dragType === 'slot') {
+                    // Kéo từ slot này sang slot khác
+                    const sourceSlotIdx = dragIndex;
+                    const partIdx = this.userOrder[sourceSlotIdx];
+                    if (partIdx === null) return;
+                    // Nếu target slot trống, chuyển từ nguồn sang target
+                    if (currentPartInSlot === null) {
+                        this.userOrder[sourceSlotIdx] = null;
+                        this.userOrder[targetSlotIdx] = partIdx;
+                        this.renderQuestion();
+                    } else {
+                        // Nếu target có từ, hoán đổi
+                        this.userOrder[sourceSlotIdx] = currentPartInSlot;
+                        this.userOrder[targetSlotIdx] = partIdx;
+                        this.renderQuestion();
+                    }
+                }
+            }
+            // Nếu thả vào word pool (thả ngoài slot) -> xóa từ khỏi slot
+            // Ta sẽ bắt sự kiện drop trên wordPool
+        },
+
+        // Xử lý drop vào wordPool để xóa từ khỏi slot
+        handleDropOnPool(e) {
+            e.preventDefault();
+            const rawData = e.dataTransfer.getData('text/plain');
+            if (!rawData) return;
+            const drag = JSON.parse(rawData);
+            if (drag.type === 'slot') {
+                const slotIdx = drag.index;
+                const partIdx = this.userOrder[slotIdx];
+                if (partIdx !== null) {
+                    this.userOrder[slotIdx] = null;
+                    this.renderQuestion();
+                }
+            }
+        },
+
+        // -------------------- Kiểm tra --------------------
         checkAnswer() {
             const source = DATA[this.currentSourceIndex];
             const q = source.questions[this.currentQuestionIndex];
             const parts = q.parts;
-            // Tạo câu từ userOrder
+            // Tạo chuỗi từ userOrder (bỏ qua null)
             const userSentence = this.userOrder
-                .filter(idx => idx !== undefined && idx !== null)
+                .filter(idx => idx !== null)
                 .map(idx => parts[idx])
                 .join('');
-            // So sánh với đáp án (bỏ dấu câu cuối để so sánh linh hoạt)
-            const expected = q.answer.replace(/[。！？，、；：]/g, '').trim();
-            const userClean = userSentence.replace(/[。！？，、；：]/g, '').trim();
+            // Chuẩn hóa: loại bỏ dấu câu, khoảng trắng, dấu cách
+            const normalize = (s) => s.replace(/[。！？，、；：\s]/g, '');
+            const expected = normalize(q.answer);
+            const userClean = normalize(userSentence);
             if (userClean === expected) {
                 this.setResult('✅ Đúng rồi!', 'correct', q.answer);
             } else {
@@ -805,42 +850,37 @@
             }
         },
 
-        // Xóa hết (reset câu)
         clearAll() {
             const source = DATA[this.currentSourceIndex];
             const q = source.questions[this.currentQuestionIndex];
             const parts = q.parts;
-            // Xáo trộn lại
-            const indices = parts.map((_, i) => i);
-            for (let i = indices.length - 1; i > 0; i--) {
+            // Reset userOrder về null
+            this.userOrder = new Array(parts.length).fill(null);
+            // Xáo trộn lại thùng
+            const shuffled = parts.map((_, i) => i);
+            for (let i = shuffled.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [indices[i], indices[j]] = [indices[j], indices[i]];
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
             }
-            this.userOrder = indices;
+            this.shuffledParts = shuffled;
             this.renderQuestion();
             this.clearResult();
         },
 
-        // Hiển thị đáp án
         showAnswer() {
             const source = DATA[this.currentSourceIndex];
             const q = source.questions[this.currentQuestionIndex];
             this.setResult('💡 Đáp án: ' + q.answer, 'correct', q.answer);
         },
 
-        // Helper: hiển thị kết quả
         setResult(text, className = '', answerText = '') {
             this.resultBoxEl.className = 'result-box' + (className ? ' ' + className : '');
-            if (answerText) {
-                this.resultBoxEl.innerHTML = `<span class="answer-text">${text}</span>`;
-            } else {
-                this.resultBoxEl.innerHTML = `<span>${text}</span>`;
-            }
+            this.resultBoxEl.innerHTML = `<span class="answer-text">${text}</span>`;
         },
 
         clearResult() {
             this.resultBoxEl.className = 'result-box';
-            this.resultBoxEl.innerHTML = `<span class="hint">👆 Nhấn vào từ để chọn, nhấn vào ô để bỏ</span>`;
+            this.resultBoxEl.innerHTML = `<span class="hint">👆 Kéo thả từ vào ô trống, kéo từ trong ô ra ngoài để bỏ</span>`;
         },
 
         updateNavButtons() {
@@ -866,10 +906,37 @@
             this.checkBtn.addEventListener('click', () => this.checkAnswer());
             this.clearBtn.addEventListener('click', () => this.clearAll());
             this.answerBtn.addEventListener('click', () => this.showAnswer());
+
+            // Sự kiện drop trên wordPool để xóa từ khỏi slot
+            this.wordPoolEl.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+            });
+            this.wordPoolEl.addEventListener('drop', (e) => this.handleDropOnPool(e));
+
+            // Sự kiện drop trên body để xóa từ nếu thả ra ngoài
+            document.body.addEventListener('dragover', (e) => e.preventDefault());
+            document.body.addEventListener('drop', (e) => {
+                // Chỉ xử lý nếu drop không nằm trong sortRow hay wordPool
+                const target = e.target.closest('.sort-row, .word-pool');
+                if (!target) {
+                    // Xóa từ khỏi slot nếu đang kéo slot
+                    const raw = e.dataTransfer.getData('text/plain');
+                    if (raw) {
+                        const drag = JSON.parse(raw);
+                        if (drag.type === 'slot') {
+                            const slotIdx = drag.index;
+                            if (this.userOrder[slotIdx] !== null) {
+                                this.userOrder[slotIdx] = null;
+                                this.renderQuestion();
+                            }
+                        }
+                    }
+                }
+            });
         }
     };
 
-    // Chạy
     document.addEventListener('DOMContentLoaded', () => app.init());
 </script>
 </body>
