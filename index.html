@@ -1,538 +1,876 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>📝 Sắp xếp câu - Nguồn 1</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Game Sắp Xếp Câu Tiếng Trung</title>
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
         body {
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            background: #f0f4fa;
-            min-height: 100vh;
-            margin: 0;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: #f0f4f8;
             padding: 20px;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
         }
-        .game-container {
-            max-width: 820px;
+        .container {
+            max-width: 900px;
             width: 100%;
             background: white;
-            border-radius: 36px;
-            padding: 28px 24px 36px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-            transition: 0.3s;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 30px 25px 40px;
+            transition: all 0.2s;
         }
         h1 {
-            font-size: 26px;
-            margin: 0 0 6px 0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            text-align: center;
+            font-weight: 600;
+            font-size: 28px;
+            color: #1e293b;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
         }
-        .sub {
-            color: #4a5b6e;
-            font-weight: 400;
-            font-size: 16px;
-            margin-left: auto;
-            background: #eef2f7;
-            padding: 4px 14px;
-            border-radius: 40px;
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed #e2e8f0;
+            padding-bottom: 15px;
         }
-        .progress {
-            margin: 14px 0 20px 0;
-            background: #e9edf4;
-            height: 8px;
-            border-radius: 20px;
-            overflow: hidden;
-        }
-        .progress-bar {
-            height: 100%;
-            width: 0%;
-            background: #3b7cff;
-            border-radius: 20px;
-            transition: width 0.25s ease;
-        }
-        .sentence-area {
-            background: #f8faff;
-            border: 2px dashed #c8d6e5;
-            border-radius: 28px;
-            padding: 28px 18px;
-            min-height: 100px;
+
+        /* Thanh chọn mục */
+        .source-bar {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
+            gap: 8px;
             justify-content: center;
-            gap: 10px 12px;
             margin-bottom: 20px;
+        }
+        .source-btn {
+            padding: 6px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 30px;
+            background: white;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
             transition: 0.2s;
         }
-        .word-token {
-            background: white;
-            border-radius: 60px;
-            padding: 10px 20px;
-            font-size: 18px;
-            font-weight: 500;
-            color: #1e2a3a;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04), 0 0 0 1px #dde3ed;
-            cursor: grab;
-            user-select: none;
-            transition: 0.1s;
-            display: inline-flex;
-            align-items: center;
+        .source-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
         }
-        .word-token:active {
-            cursor: grabbing;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
-            transform: scale(1.02);
+        .source-btn.active {
+            background: #1e293b;
+            border-color: #1e293b;
+            color: white;
         }
-        .word-token.droppable {
-            cursor: pointer;
-        }
-        .word-token.in-sentence {
-            background: #eef6ff;
-            box-shadow: 0 0 0 1px #3b7cff;
-        }
-        .word-token.in-sentence:hover {
-            background: #e3efff;
-        }
-        .word-bank {
-            background: #f2f6fd;
-            border-radius: 28px;
-            padding: 24px 18px;
+
+        /* Câu điều hướng */
+        .question-nav {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: center;
-            gap: 12px 14px;
-            min-height: 80px;
-            margin: 16px 0 20px 0;
-            border: 1px solid #e2eaf3;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 18px 0 12px;
         }
+        .question-nav button {
+            padding: 6px 18px;
+            border: none;
+            background: #e2e8f0;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .question-nav button:hover:not(:disabled) {
+            background: #cbd5e1;
+        }
+        .question-nav button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .question-nav .qnum {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+            min-width: 60px;
+            text-align: center;
+        }
+        .question-nav .qnum span {
+            color: #3b82f6;
+        }
+
+        /* Thùng từ */
+        .word-pool {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 18px 16px;
+            border: 2px dashed #d1d9e6;
+            min-height: 70px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            align-items: center;
+            justify-content: center;
+            margin: 12px 0 18px;
+        }
+        .word-pool .word-token {
+            background: white;
+            border: 2px solid #b9c7da;
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #0b1a33;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            user-select: none;
+        }
+        .word-pool .word-token:hover {
+            background: #eef2f6;
+            transform: scale(1.03);
+            border-color: #7b8ca8;
+        }
+        .word-pool .word-token:active {
+            transform: scale(0.96);
+        }
+        .word-pool .word-token.used {
+            opacity: 0.25;
+            pointer-events: none;
+            border-color: #d1d9e6;
+        }
+
+        /* Hàng sắp xếp */
+        .sort-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px 12px;
+            min-height: 70px;
+            border: 2px solid #dbe0e8;
+            margin-bottom: 10px;
+        }
+        .sort-row .slot {
+            background: #f1f5f9;
+            border: 2px dashed #a5b4cb;
+            border-radius: 40px;
+            padding: 8px 18px;
+            min-width: 60px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .sort-row .slot.filled {
+            background: #e2eafc;
+            border: 2px solid #3b82f6;
+            cursor: pointer;
+        }
+        .sort-row .slot.filled:hover {
+            background: #d0ddfa;
+        }
+        .sort-row .slot.empty {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Nút chức năng */
         .actions {
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
             gap: 12px;
-            margin-top: 6px;
+            justify-content: center;
+            margin: 16px 0 10px;
         }
-        .btn {
-            background: white;
+        .actions button {
+            padding: 8px 28px;
             border: none;
-            padding: 10px 28px;
-            border-radius: 60px;
+            border-radius: 40px;
             font-weight: 600;
-            font-size: 15px;
-            color: #1e2a3a;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03), 0 0 0 1px #d0d9e6;
+            font-size: 16px;
+            background: #e2e8f0;
+            color: #1e293b;
             cursor: pointer;
             transition: 0.15s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
-        .btn-primary {
-            background: #1e2a3a;
+        .actions button:hover {
+            background: #cbd5e1;
+            transform: scale(1.02);
+        }
+        .actions .btn-check {
+            background: #3b82f6;
             color: white;
-            box-shadow: 0 4px 10px rgba(0, 20, 60, 0.2);
-            border: none;
         }
-        .btn-primary:hover {
-            background: #2b3b50;
-            transform: translateY(-2px);
+        .actions .btn-check:hover {
+            background: #2563eb;
         }
-        .btn-primary:disabled {
-            opacity: 0.5;
-            transform: none;
-            cursor: default;
+        .actions .btn-clear {
+            background: #f1f5f9;
         }
-        .btn-outline {
-            background: transparent;
-            border: 1px solid #c8d6e5;
+        .actions .btn-clear:hover {
+            background: #e2e8f0;
         }
-        .btn-outline:hover {
-            background: #eef3fc;
+        .actions .btn-answer {
+            background: #f59e0b;
+            color: white;
         }
-        .feedback {
-            margin-top: 18px;
+        .actions .btn-answer:hover {
+            background: #d97706;
+        }
+
+        /* Kết quả */
+        .result-box {
+            margin-top: 16px;
             padding: 14px 18px;
-            border-radius: 60px;
-            background: #eef6ff;
-            color: #1f3a6b;
-            font-weight: 500;
+            border-radius: 16px;
+            background: #f8fafc;
+            border-left: 6px solid #94a3b8;
+            font-size: 16px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .result-box.correct {
+            border-left-color: #22c55e;
+            background: #f0fdf4;
+        }
+        .result-box.wrong {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+        .result-box .answer-text {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .result-box .hint {
+            color: #64748b;
+        }
+
+        .footer {
+            margin-top: 25px;
             text-align: center;
-            border: 1px solid #d6e4ff;
-            transition: 0.2s;
+            font-size: 13px;
+            color: #94a3b8;
         }
-        .feedback.correct {
-            background: #ddf4e4;
-            border-color: #87c9a5;
-            color: #1a5a3a;
-        }
-        .feedback.wrong {
-            background: #ffe9ec;
-            border-color: #f7bcc2;
-            color: #a1333d;
-        }
-        .badge {
-            background: #dce3ef;
-            padding: 4px 14px;
-            border-radius: 40px;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        @media (max-width: 550px) {
-            .game-container { padding: 16px; }
-            .word-token { font-size: 16px; padding: 8px 14px; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container { padding: 20px 15px; }
+            .word-pool .word-token { font-size: 15px; padding: 6px 14px; }
+            .sort-row .slot { font-size: 15px; padding: 6px 12px; min-width: 44px; min-height: 36px; }
+            .source-btn { font-size: 11px; padding: 4px 10px; }
         }
     </style>
 </head>
 <body>
-<div class="game-container" id="app">
-    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-        <h1>
-            <span>🧩 Sắp xếp câu</span>
-            <span class="sub">Nguồn 1</span>
-        </h1>
+
+<div class="container" id="app">
+    <h1>🧩 Sắp xếp câu</h1>
+    <div class="subtitle">Chọn mảnh ghép, đặt vào vị trí đúng để tạo câu hoàn chỉnh</div>
+
+    <!-- Danh sách nguồn -->
+    <div class="source-bar" id="sourceBar"></div>
+
+    <!-- Điều hướng câu -->
+    <div class="question-nav">
+        <button id="prevQ">◀</button>
+        <div class="qnum">Câu <span id="qIndexDisplay">1</span>/<span id="totalQDisplay">10</span></div>
+        <button id="nextQ">▶</button>
     </div>
-    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
 
-    <div class="sentence-area" id="sentenceArea">
-        <!-- Các từ đã kéo vào câu sẽ hiển thị ở đây -->
-        <span style="color: #8899b0; font-size: 15px;" id="placeholderHint">👉 Kéo thả các từ từ phía dưới</span>
-    </div>
+    <!-- Hàng sắp xếp -->
+    <div class="sort-row" id="sortRow"></div>
 
-    <div class="word-bank" id="wordBank"></div>
+    <!-- Thùng từ -->
+    <div class="word-pool" id="wordPool"></div>
 
+    <!-- Nút hành động -->
     <div class="actions">
-        <div>
-            <button class="btn btn-outline" id="resetBtn">🔄 Làm lại</button>
-            <button class="btn btn-outline" id="checkBtn" style="margin-left: 8px;">✅ Kiểm tra</button>
-        </div>
-        <span class="badge" id="counterBadge">0 / 10 từ</span>
+        <button class="btn-check" id="checkBtn">✅ Kiểm tra</button>
+        <button class="btn-clear" id="clearBtn">🔄 Xóa hết</button>
+        <button class="btn-answer" id="answerBtn">💡 Đáp án</button>
     </div>
 
-    <div class="feedback" id="feedbackMessage">💡 Kéo từ vào ô trên để tạo câu hoàn chỉnh.</div>
+    <!-- Kết quả -->
+    <div class="result-box" id="resultBox">
+        <span class="hint">👆 Nhấn vào từ để chọn, nhấn vào ô để bỏ</span>
+    </div>
+
+    <div class="footer">📚 18 nguồn · 180 câu sắp xếp</div>
 </div>
+
 <script>
-    (function() {
-        // ----- DỮ LIỆU CỦA NGUỒN 1 (10 câu) -----
-        const sentenceData = [
-            { words: ["这双袜子", "是", "父亲", "给", "我的。"], answer: "这双袜子是父亲给我的。" },
-            { words: ["真希望", "天气", "继续", "暖和", "下去。"], answer: "真希望天气继续暖和下去。" },
-            { words: ["国家的", "经济", "正在", "逐渐", "发展。"], answer: "国家的经济正在逐渐发展。" },
-            { words: ["任何", "植物", "都", "离不开", "阳光。"], answer: "任何植物都离不开阳光。" },
-            { words: ["这个", "标准", "太", "严格", "了吧！"], answer: "这个标准太严格了吧！" },
-            { words: ["从左到右", "大概", "有", "1000米。"], answer: "从左到右大概有1000米。" },
-            { words: ["他的", "话", "让", "李教授", "很", "感动。"], answer: "他的话让李教授很感动。" },
-            { words: ["把", "毛巾和牙膏", "放", "在", "塑料袋", "里。"], answer: "把毛巾和牙膏放在塑料袋里。" },
-            { words: ["参观的", "人数", "比", "去年", "增长了", "三分之一。"], answer: "参观的人数比去年增长了三分之一。" },
-            { words: ["他", "是", "20世纪", "最有名的", "京剧", "演员。"], answer: "他是20世纪最有名的京剧演员。" }
-        ];
-
-        // Các biến trạng thái
-        let currentSentenceIndex = 0;          // 0 -> 9
-        let selectedTokens = [];               // mảng các token đã kéo vào câu (theo thứ tự)
-        let bankTokens = [];                   // mảng các token còn lại trong bank (chưa dùng)
-        let isCompleted = false;
-
-        // DOM elements
-        const sentenceArea = document.getElementById('sentenceArea');
-        const wordBankEl = document.getElementById('wordBank');
-        const progressBar = document.getElementById('progressBar');
-        const counterBadge = document.getElementById('counterBadge');
-        const feedbackEl = document.getElementById('feedbackMessage');
-        const resetBtn = document.getElementById('resetBtn');
-        const checkBtn = document.getElementById('checkBtn');
-        const placeholderHint = document.getElementById('placeholderHint');
-
-        // Hàm khởi tạo / load câu hiện tại
-        function loadSentence(index) {
-            // lấy dữ liệu câu
-            const data = sentenceData[index];
-            if (!data) return;
-
-            // reset trạng thái
-            selectedTokens = [];
-            bankTokens = data.words.map(w => w.trim());
-            isCompleted = false;
-
-            // cập nhật giao diện
-            render();
-            updateProgress();
-            feedbackEl.className = 'feedback';
-            feedbackEl.textContent = `📝 Câu ${index+1}/${sentenceData.length} – Kéo các từ vào ô trên.`;
-            // bỏ active cho nút check
-            checkBtn.disabled = false;
+    // ------------------------------------------------------------
+    // DỮ LIỆU: 18 nguồn, mỗi nguồn 10 câu
+    // ------------------------------------------------------------
+    const DATA = [
+        // Nguồn 1 (IMG_5877)
+        {
+            source: "IMG_5877",
+            questions: [
+                { parts: ["这双袜子", "给我的", "是", "父亲"], answer: "这双袜子是父亲给我的。" },
+                { parts: ["真希望", "天气", "继续", "暖和", "下去"], answer: "真希望天气继续暖和下去。" },
+                { parts: ["国家的经济", "正在", "逐渐", "发展"], answer: "国家的经济正在逐渐发展。" },
+                { parts: ["任何植物", "都", "离不开", "阳光"], answer: "任何植物都离不开阳光。" },
+                { parts: ["这个标准", "太", "严格", "了", "吧"], answer: "这个标准太严格了吧。" },
+                { parts: ["从左到右", "大概", "有", "1000米"], answer: "从左到右大概有1000米。" },
+                { parts: ["他的话", "让", "李教授", "很", "感动"], answer: "他的话让李教授很感动。" },
+                { parts: ["把", "毛巾和牙膏", "放", "在", "塑料袋里"], answer: "把毛巾和牙膏放在塑料袋里。" },
+                { parts: ["参观的人数", "比", "去年", "增长了", "三分之一"], answer: "参观的人数比去年增长了三分之一。" },
+                { parts: ["他", "是", "20世纪", "最有名的", "京剧演员"], answer: "他是20世纪最有名的京剧演员。" }
+            ]
+        },
+        // Nguồn 2 (IMG_5878)
+        {
+            source: "IMG_5878",
+            questions: [
+                { parts: ["我们", "保证", "按时", "完成任务"], answer: "我们保证按时完成任务。" },
+                { parts: ["那个", "法律节目", "很", "受欢迎"], answer: "那个法律节目很受欢迎。" },
+                { parts: ["这场雨", "下得", "真", "及时"], answer: "这场雨下得真及时。" },
+                { parts: ["这个句子", "翻译得", "不对"], answer: "这个句子翻译得不对。" },
+                { parts: ["每个人", "都", "希望获得", "别人的尊重"], answer: "每个人都希望获得别人的尊重。" },
+                { parts: ["火车上", "不提供", "免费的", "饮料"], answer: "火车上不提供免费的饮料。" },
+                { parts: ["她", "把", "裙子", "弄脏了"], answer: "她把裙子弄脏了。" },
+                { parts: ["地球是", "我们", "共同的", "家"], answer: "地球是我们共同的家。" },
+                { parts: ["这个消息", "让", "所有人", "都", "大吃一惊"], answer: "这个消息让所有人都大吃一惊。" },
+                { parts: ["坚持写日记", "对", "提高表达能力", "有好处"], answer: "坚持写日记对提高表达能力有好处。" }
+            ]
+        },
+        // Nguồn 3 (IMG_5879)
+        {
+            source: "IMG_5879",
+            questions: [
+                { parts: ["这本小说的", "作者", "非常", "有名"], answer: "这本小说的作者非常有名。" },
+                { parts: ["你最好", "提前", "15分钟", "出发"], answer: "你最好提前15分钟出发。" },
+                { parts: ["在加油站", "打电话", "很", "危险"], answer: "在加油站打电话很危险。" },
+                { parts: ["万先生的", "判断力", "一直", "很", "准确"], answer: "万先生的判断力一直很准确。" },
+                { parts: ["她", "仔细地", "看了看", "说明书"], answer: "她仔细地看了看说明书。" },
+                { parts: ["我还剩", "几个填空题", "没", "做完"], answer: "我还剩几个填空题没做完。" },
+                { parts: ["那篇报道", "引起了", "校长的", "重视"], answer: "那篇报道引起了校长的重视。" },
+                { parts: ["请大家", "把意见", "发到", "我的电子信箱里"], answer: "请大家把意见发到我的电子信箱里。" },
+                { parts: ["弟弟的", "房间", "又脏又乱"], answer: "弟弟的房间又脏又乱。" },
+                { parts: ["王老师", "估计", "报名人数", "会", "超过200"], answer: "王老师估计报名人数会超过200。" }
+            ]
+        },
+        // Nguồn 4 (IMG_5880)
+        {
+            source: "IMG_5880",
+            questions: [
+                { parts: ["弟弟在工作中", "积累了", "丰富的", "经验"], answer: "弟弟在工作中积累了丰富的经验。" },
+                { parts: ["父亲讲的", "笑话", "非常", "有趣"], answer: "父亲讲的笑话非常有趣。" },
+                { parts: ["这儿的", "汤", "是", "免费的"], answer: "这儿的汤是免费的。" },
+                { parts: ["她们俩的", "性格", "完全", "不一样"], answer: "她们俩的性格完全不一样。" },
+                { parts: ["诚实的人", "值得", "我们", "尊重"], answer: "诚实的人值得我们尊重。" },
+                { parts: ["东北大米", "吃起来", "很", "香"], answer: "东北大米吃起来很香。" },
+                { parts: ["请把", "您的", "传真号码", "发给我"], answer: "请把您的传真号码发给我。" },
+                { parts: ["你", "和", "那位记者", "还有联系", "吗"], answer: "你和那位记者还有联系吗？" },
+                { parts: ["这篇文章", "主要", "谈", "儿童教育问题"], answer: "这篇文章主要谈儿童教育问题。" },
+                { parts: ["一切", "都", "进行得", "很", "顺利"], answer: "一切都进行得很顺利。" }
+            ]
+        },
+        // Nguồn 5 (IMG_5881)
+        {
+            source: "IMG_5881",
+            questions: [
+                { parts: ["能力", "比", "知识", "更", "重要"], answer: "能力比知识更重要。" },
+                { parts: ["爱情", "并", "不是", "生命的全部"], answer: "爱情并不是生命的全部。" },
+                { parts: ["你的钥匙", "在", "沙发", "上"], answer: "你的钥匙在沙发上。" },
+                { parts: ["那个电影", "让", "观众", "很失望"], answer: "那个电影让观众很失望。" },
+                { parts: ["她", "重新", "检查了", "一遍"], answer: "她重新检查了一遍。" },
+                { parts: ["别", "把", "顺序", "弄乱了"], answer: "别把顺序弄乱了。" },
+                { parts: ["你的申请材料", "寄出去了", "吗"], answer: "你的申请材料寄出去了吗？" },
+                { parts: ["这两个城市的", "距离", "是", "一万公里"], answer: "这两个城市的距离是一万公里。" },
+                { parts: ["这种电梯的", "制造技术", "已经", "很成熟"], answer: "这种电梯的制造技术已经很成熟。" },
+                { parts: ["那位导游", "给我", "留下了", "很深的", "印象"], answer: "那位导游给我留下了很深的印象。" }
+            ]
+        },
+        // Nguồn 6 (IMG_5882)
+        {
+            source: "IMG_5882",
+            questions: [
+                { parts: ["她从小", "就", "想", "成为", "一名演员"], answer: "她从小就想成为一名演员。" },
+                { parts: ["这种", "儿童牙膏", "十分", "受欢迎"], answer: "这种儿童牙膏十分受欢迎。" },
+                { parts: ["他", "咳嗽得", "越来越", "厉害"], answer: "他咳嗽得越来越厉害。" },
+                { parts: ["难道", "你", "没有", "先", "调查一下"], answer: "难道你没有先调查一下？" },
+                { parts: ["请", "把", "空瓶子", "扔进", "垃圾桶"], answer: "请把空瓶子扔进垃圾桶。" },
+                { parts: ["保护环境", "需要", "大家的", "共同努力"], answer: "保护环境需要大家的共同努力。" },
+                { parts: ["张教授家的院子", "里", "有", "两棵", "苹果树"], answer: "张教授家的院子里有两棵苹果树。" },
+                { parts: ["北京", "离", "上海", "大约", "1084公里"], answer: "北京离上海大约1084公里。" },
+                { parts: ["这个消息", "很快", "就", "被", "亲戚朋友们知道了"], answer: "这个消息很快就被亲戚朋友们知道了。" },
+                { parts: ["今年公司的", "收入", "比去年", "增加了一倍"], answer: "今年公司的收入比去年增加了一倍。" }
+            ]
+        },
+        // Nguồn 7 (IMG_5883)
+        {
+            source: "IMG_5883",
+            questions: [
+                { parts: ["那盒饼干", "被", "儿子", "吃光了"], answer: "那盒饼干被儿子吃光了。" },
+                { parts: ["所有的事", "都", "进行得", "很", "顺利"], answer: "所有的事都进行得很顺利。" },
+                { parts: ["发脾气", "并", "不能", "解决问题"], answer: "发脾气并不能解决问题。" },
+                { parts: ["经验", "是", "需要", "慢慢", "积累的"], answer: "经验是需要慢慢积累的。" },
+                { parts: ["这两个", "词语的用法", "有", "什么", "区别"], answer: "这两个词语的用法有什么区别？" },
+                { parts: ["这条裤子", "稍微", "有点儿", "厚"], answer: "这条裤子稍微有点儿厚。" },
+                { parts: ["我", "暂时", "还", "不打算", "留学"], answer: "我暂时还不打算留学。" },
+                { parts: ["今年报名的人数", "比去年", "减少了", "一半儿"], answer: "今年报名的人数比去年减少了一半儿。" },
+                { parts: ["能帮我", "把", "沙发", "抬到客厅", "吗"], answer: "能帮我把沙发抬到客厅吗？" },
+                { parts: ["飞机", "将于15分钟后", "降落在", "首都机场"], answer: "飞机将于15分钟后降落在首都机场。" }
+            ]
+        },
+        // Nguồn 8 (IMG_5884)
+        {
+            source: "IMG_5884",
+            questions: [
+                { parts: ["这台", "洗衣机的", "质量", "不错"], answer: "这台洗衣机的质量不错。" },
+                { parts: ["她丈夫", "是", "著名的", "京剧演员"], answer: "她丈夫是著名的京剧演员。" },
+                { parts: ["我", "把", "客厅", "收拾", "好了"], answer: "我把客厅收拾好了。" },
+                { parts: ["加油站", "离这儿", "大概有", "两", "公里"], answer: "加油站离这儿大概有两公里。" },
+                { parts: ["这个故事", "发生在", "上个世纪", "末"], answer: "这个故事发生在上个世纪末。" },
+                { parts: ["大家", "都", "谈了", "自己的", "意见和看法"], answer: "大家都谈了自己的意见和看法。" },
+                { parts: ["要", "养成", "节约用水", "的", "好习惯"], answer: "要养成节约用水的好习惯。" },
+                { parts: ["他的", "普通话", "说得", "不太标准"], answer: "他的普通话说得不太标准。" },
+                { parts: ["你", "现在", "出发", "还", "来得及", "吗"], answer: "你现在出发还来得及吗？" },
+                { parts: ["请同学们", "按照", "顺序", "排好队"], answer: "请同学们按照顺序排好队。" }
+            ]
+        },
+        // Nguồn 9 (IMG_5885)
+        {
+            source: "IMG_5885",
+            questions: [
+                { parts: ["电梯", "已经可以", "正常", "使用了"], answer: "电梯已经可以正常使用了。" },
+                { parts: ["欢迎", "您再次", "乘坐", "我们的航班"], answer: "欢迎您再次乘坐我们的航班。" },
+                { parts: ["你们", "商量出", "解决问题的方法", "了", "吗"], answer: "你们商量出解决问题的方法了吗？" },
+                { parts: ["第一印象", "往往", "很难", "改变"], answer: "第一印象往往很难改变。" },
+                { parts: ["这个消息", "真是", "太让人", "激动了"], answer: "这个消息真是太让人激动了。" },
+                { parts: ["他们俩", "有", "许多", "共同语言"], answer: "他们俩有许多共同语言。" },
+                { parts: ["这场比赛", "赢得", "非常", "漂亮"], answer: "这场比赛赢得非常漂亮。" },
+                { parts: ["任何事情的", "发生", "都是", "有原因的"], answer: "任何事情的发生都是有原因的。" },
+                { parts: ["互联网", "拉近了", "人与人之间的", "距离"], answer: "互联网拉近了人与人之间的距离。" },
+                { parts: ["请", "把", "这篇文章", "翻译成", "中文"], answer: "请把这篇文章翻译成中文。" }
+            ]
+        },
+        // Nguồn 10 (IMG_5887)
+        {
+            source: "IMG_5887",
+            questions: [
+                { parts: ["你", "把窗户", "关了", "吗"], answer: "你把窗户关了吗？" },
+                { parts: ["手机", "拉近了", "人与人之间的", "距离"], answer: "手机拉近了人与人之间的距离。" },
+                { parts: ["我孙子", "是", "去年秋天", "出生的"], answer: "我孙子是去年秋天出生的。" },
+                { parts: ["打针", "比", "吃药", "效果", "好"], answer: "打针比吃药效果好。" },
+                { parts: ["这个城市", "决定", "增加", "出租车的数量"], answer: "这个城市决定增加出租车的数量。" },
+                { parts: ["这场降水的", "影响范围", "非常", "大"], answer: "这场降水的影响范围非常大。" },
+                { parts: ["现代汉语词典", "是", "一本", "工具书"], answer: "现代汉语词典是一本工具书。" },
+                { parts: ["哥哥", "兴奋得", "睡不着觉"], answer: "哥哥兴奋得睡不着觉。" },
+                { parts: ["抽烟", "对你", "没有", "一点儿", "好处"], answer: "抽烟对你没有一点儿好处。" },
+                { parts: ["这么做", "完全", "符合", "国家的", "法律规定"], answer: "这么做完全符合国家的法律规定。" }
+            ]
+        },
+        // Nguồn 11 (IMG_5889)
+        {
+            source: "IMG_5889",
+            questions: [
+                { parts: ["抽烟", "对", "身体", "没有", "好处"], answer: "抽烟对身体没有好处。" },
+                { parts: ["我", "打算", "陪叔叔", "去长城", "看看"], answer: "我打算陪叔叔去长城看看。" },
+                { parts: ["那", "白色的", "盒子", "又脏又破"], answer: "那白色的盒子又脏又破。" },
+                { parts: ["妹妹", "弹钢琴的声音", "把", "爷爷", "吵醒了"], answer: "妹妹弹钢琴的声音把爷爷吵醒了。" },
+                { parts: ["经常阅读报纸", "能", "提高", "语言表达能力"], answer: "经常阅读报纸能提高语言表达能力。" },
+                { parts: ["这次电影艺术节", "也许", "会", "在北京", "举行"], answer: "这次电影艺术节也许会在北京举行。" },
+                { parts: ["儿子的复习笔记", "整理得", "很", "详细"], answer: "儿子的复习笔记整理得很详细。" },
+                { parts: ["重感冒", "让他", "不得不", "请假休息"], answer: "重感冒让他不得不请假休息。" },
+                { parts: ["他说的问题", "超出了", "今天讨论的", "范围"], answer: "他说的问题超出了今天讨论的范围。" },
+                { parts: ["你", "最好", "别", "告诉他", "答案"], answer: "你最好别告诉他答案。" }
+            ]
+        },
+        // Nguồn 12 (IMG_5890)
+        {
+            source: "IMG_5890",
+            questions: [
+                { parts: ["钥匙", "在", "塑料袋", "里"], answer: "钥匙在塑料袋里。" },
+                { parts: ["教授", "竟然", "把", "这次机会", "放弃了"], answer: "教授竟然把这次机会放弃了。" },
+                { parts: ["那座山", "看起来", "像", "一头牛"], answer: "那座山看起来像一头牛。" },
+                { parts: ["下雨后", "空气", "很", "湿润"], answer: "下雨后空气很湿润。" },
+                { parts: ["银行", "决定", "招聘", "一名", "高级主管"], answer: "银行决定招聘一名高级主管。" },
+                { parts: ["那位", "著名的", "演员", "深受", "观众的喜爱"], answer: "那位著名的演员深受观众的喜爱。" },
+                { parts: ["普通话", "以", "北京语音", "为", "标准音"], answer: "普通话以北京语音为标准音。" },
+                { parts: ["没人", "知道", "校长", "反对的", "原因"], answer: "没人知道校长反对的原因。" },
+                { parts: ["加油站", "附近", "禁止", "打电话"], answer: "加油站附近禁止打电话。" },
+                { parts: ["同学们", "在超市", "进行了", "调查"], answer: "同学们在超市进行了调查。" }
+            ]
+        },
+        // Nguồn 13 (IMG_5891)
+        {
+            source: "IMG_5891",
+            questions: [
+                { parts: ["爷爷", "对", "京剧", "非常", "感兴趣"], answer: "爷爷对京剧非常感兴趣。" },
+                { parts: ["请", "把", "那张表格", "打印", "两份"], answer: "请把那张表格打印两份。" },
+                { parts: ["这个传真机的", "说明书", "写得", "很", "详细"], answer: "这个传真机的说明书写得很详细。" },
+                { parts: ["我孙子", "是", "2009年7月8号", "出生的"], answer: "我孙子是2009年7月8号出生的。" },
+                { parts: ["许多家饭店的", "年收入", "都超过了", "亿元"], answer: "许多家饭店的年收入都超过了亿元。" },
+                { parts: ["我", "保证", "按时", "完成", "任务"], answer: "我保证按时完成任务。" },
+                { parts: ["这个", "句子", "没有", "语法错误"], answer: "这个句子没有语法错误。" },
+                { parts: ["这场足球赛", "马上", "就", "要", "结束了"], answer: "这场足球赛马上就要结束了。" },
+                { parts: ["难道", "你", "连", "这个规定", "都", "不知道"], answer: "难道你连这个规定都不知道？" },
+                { parts: ["祝", "你们", "这次访问", "一切", "顺利"], answer: "祝你们这次访问一切顺利。" }
+            ]
+        },
+        // Nguồn 14 (IMG_5892)
+        {
+            source: "IMG_5892",
+            questions: [
+                { parts: ["你最好", "重新", "换", "一个密码"], answer: "你最好重新换一个密码。" },
+                { parts: ["医院里", "不允许", "抽烟"], answer: "医院里不允许抽烟。" },
+                { parts: ["我的看法", "跟", "你的", "差不多"], answer: "我的看法跟你的差不多。" },
+                { parts: ["这儿", "究竟", "发生了", "什么", "事情"], answer: "这儿究竟发生了什么事情？" },
+                { parts: ["他", "出生在", "一个", "美丽的", "小城市"], answer: "他出生在一个美丽的小城市。" },
+                { parts: ["姐姐", "把", "房间", "收拾得", "很整齐"], answer: "姐姐把房间收拾得很整齐。" },
+                { parts: ["这次调查", "是", "由", "李经理", "负责的"], answer: "这次调查是由李经理负责的。" },
+                { parts: ["大概", "有", "三分之二的人", "反对", "这样做"], answer: "大概有三分之二的人反对这样做。" },
+                { parts: ["学校", "将", "组织大家", "去参观", "长城"], answer: "学校将组织大家去参观长城。" },
+                { parts: ["非常", "感谢您", "对", "我们工作的", "理解和支持"], answer: "非常感谢您对我们工作的理解和支持。" }
+            ]
+        },
+        // Nguồn 15 (IMG_5893)
+        {
+            source: "IMG_5893",
+            questions: [
+                { parts: ["你的", "笔记本电脑", "质量", "怎么样"], answer: "你的笔记本电脑质量怎么样？" },
+                { parts: ["宾馆", "为我们", "提供了", "牙刷和牙膏"], answer: "宾馆为我们提供了牙刷和牙膏。" },
+                { parts: ["室内", "温度", "比较", "低"], answer: "室内温度比较低。" },
+                { parts: ["母亲", "把", "家里", "收拾得", "整整齐齐"], answer: "母亲把家里收拾得整整齐齐。" },
+                { parts: ["她们俩", "没通过", "普通话考试"], answer: "她们俩没通过普通话考试。" },
+                { parts: ["这个方法", "效果", "很", "好"], answer: "这个方法效果很好。" },
+                { parts: ["那个警察", "顺利地", "完成了", "任务"], answer: "那个警察顺利地完成了任务。" },
+                { parts: ["三分之二的报名者", "会", "收到", "邀请信"], answer: "三分之二的报名者会收到邀请信。" },
+                { parts: ["他", "负责", "网站的", "技术工作"], answer: "他负责网站的技术工作。" },
+                { parts: ["楼下的商店", "要", "招聘", "两名售货员"], answer: "楼下的商店要招聘两名售货员。" }
+            ]
+        },
+        // Nguồn 16 (IMG_5894)
+        {
+            source: "IMG_5894",
+            questions: [
+                { parts: ["他的", "答案", "完全", "正确"], answer: "他的答案完全正确。" },
+                { parts: ["他", "被", "外面的响声", "吵醒了"], answer: "他被外面的响声吵醒了。" },
+                { parts: ["他的工资", "是", "我的", "两倍"], answer: "他的工资是我的两倍。" },
+                { parts: ["奶奶", "做的", "饺子", "真", "香"], answer: "奶奶做的饺子真香。" },
+                { parts: ["你们俩的", "看法", "没", "什么", "区别"], answer: "你们俩的看法没什么区别。" },
+                { parts: ["这些食品", "符合", "国家", "安全标准", "吗"], answer: "这些食品符合国家安全标准吗？" },
+                { parts: ["你最好", "不要", "打扰", "他"], answer: "你最好不要打扰他。" },
+                { parts: ["她", "是", "当地", "儿童医院的", "护士"], answer: "她是当地儿童医院的护士。" },
+                { parts: ["我", "已经", "逐渐", "适应了", "这里的气候"], answer: "我已经逐渐适应了这里的气候。" },
+                { parts: ["导游", "把", "那份申请", "寄出去", "了"], answer: "导游把那份申请寄出去了。" }
+            ]
+        },
+        // Nguồn 17 (IMG_5895)
+        {
+            source: "IMG_5895",
+            questions: [
+                { parts: ["她们俩", "聊得", "非常", "愉快"], answer: "她们俩聊得非常愉快。" },
+                { parts: ["邻居", "对", "附近的森林", "很熟悉"], answer: "邻居对附近的森林很熟悉。" },
+                { parts: ["好玩儿的游戏", "更", "容易", "被", "儿童接受"], answer: "好玩儿的游戏更容易被儿童接受。" },
+                { parts: ["那个司机", "不太", "适应", "当地的", "气候"], answer: "那个司机不太适应当地的气候。" },
+                { parts: ["这本小说", "一共", "有", "400多", "页"], answer: "这本小说一共有400多页。" },
+                { parts: ["你", "把", "行李箱", "收拾", "一下"], answer: "你把行李箱收拾一下。" },
+                { parts: ["我朋友", "想要", "一个", "窗户旁边的", "座位"], answer: "我朋友想要一个窗户旁边的座位。" },
+                { parts: ["他", "刚睡醒的样子", "很", "可爱"], answer: "他刚睡醒的样子很可爱。" },
+                { parts: ["母亲", "从来", "没", "去过", "农村"], answer: "母亲从来没去过农村。" },
+                { parts: ["他", "是", "20世纪", "最有名的", "京剧演员"], answer: "他是20世纪最有名的京剧演员。" }
+            ]
+        },
+        // Nguồn 18 (IMG_5896)
+        {
+            source: "IMG_5896",
+            questions: [
+                { parts: ["这篇文章", "由", "三部分", "组成"], answer: "这篇文章由三部分组成。" },
+                { parts: ["这个节目", "很", "受", "儿童", "欢迎"], answer: "这个节目很受儿童欢迎。" },
+                { parts: ["友谊宾馆", "离", "大使馆", "远", "吗"], answer: "友谊宾馆离大使馆远吗？" },
+                { parts: ["那个司机", "确实", "很", "诚实"], answer: "那个司机确实很诚实。" },
+                { parts: ["加油站", "禁止", "使用", "手机"], answer: "加油站禁止使用手机。" },
+                { parts: ["你陪姐姐", "去公园", "散散步", "吧"], answer: "你陪姐姐去公园散散步吧。" },
+                { parts: ["中午的", "西红柿鸡蛋汤", "稍微", "有点儿", "咸"], answer: "中午的西红柿鸡蛋汤稍微有点儿咸。" },
+                { parts: ["你们校长的", "中文", "说得", "很", "流利"], answer: "你们校长的中文说得很流利。" },
+                { parts: ["大约", "有", "90%的", "同学", "通过了考试"], answer: "大约有90%的同学通过了考试。" },
+                { parts: ["米小姐", "把", "房间", "收拾好", "了"], answer: "米小姐把房间收拾好了。" }
+            ]
         }
+    ];
 
-        // Render lại toàn bộ UI
-        function render() {
-            // 1. Vẽ sentence area
-            sentenceArea.innerHTML = '';
-            if (selectedTokens.length === 0) {
-                // hiển thị placeholder
-                const ph = document.createElement('span');
-                ph.style.color = '#8899b0';
-                ph.style.fontSize = '15px';
-                ph.id = 'placeholderHint';
-                ph.textContent = '👉 Kéo thả các từ từ phía dưới';
-                sentenceArea.appendChild(ph);
-            } else {
-                selectedTokens.forEach((word, idx) => {
-                    const token = createToken(word, true, idx);
-                    sentenceArea.appendChild(token);
+    // ------------------------------------------------------------
+    // ỨNG DỤNG CHÍNH
+    // ------------------------------------------------------------
+    const app = {
+        currentSourceIndex: 0,      // 0-17
+        currentQuestionIndex: 0,    // 0-9
+        // Trạng thái câu hiện tại: userOrder là mảng các chỉ số (theo thứ tự trong parts)
+        // Ví dụ parts = [A, B, C], userOrder = [2,0,1] nghĩa là C, A, B
+        userOrder: [],
+
+        // Các phần tử DOM
+        sourceBarEl: document.getElementById('sourceBar'),
+        sortRowEl: document.getElementById('sortRow'),
+        wordPoolEl: document.getElementById('wordPool'),
+        resultBoxEl: document.getElementById('resultBox'),
+        qIndexDisplay: document.getElementById('qIndexDisplay'),
+        totalQDisplay: document.getElementById('totalQDisplay'),
+        prevBtn: document.getElementById('prevQ'),
+        nextBtn: document.getElementById('nextQ'),
+        checkBtn: document.getElementById('checkBtn'),
+        clearBtn: document.getElementById('clearBtn'),
+        answerBtn: document.getElementById('answerBtn'),
+
+        // Khởi tạo
+        init() {
+            this.renderSourceBar();
+            this.loadQuestion(0, 0);
+            this.bindEvents();
+        },
+
+        // Hiển thị các nút chọn nguồn
+        renderSourceBar() {
+            this.sourceBarEl.innerHTML = '';
+            DATA.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'source-btn' + (idx === this.currentSourceIndex ? ' active' : '');
+                btn.textContent = item.source;
+                btn.dataset.index = idx;
+                btn.addEventListener('click', () => {
+                    this.currentSourceIndex = idx;
+                    this.currentQuestionIndex = 0;
+                    this.loadQuestion(idx, 0);
+                    this.updateSourceBarActive();
                 });
+                this.sourceBarEl.appendChild(btn);
+            });
+        },
+
+        updateSourceBarActive() {
+            const btns = this.sourceBarEl.querySelectorAll('.source-btn');
+            btns.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === this.currentSourceIndex);
+            });
+        },
+
+        // Tải câu hỏi
+        loadQuestion(sourceIdx, qIdx) {
+            const source = DATA[sourceIdx];
+            if (!source) return;
+            const q = source.questions[qIdx];
+            if (!q) return;
+
+            // Cập nhật số hiển thị
+            this.totalQDisplay.textContent = source.questions.length;
+            this.qIndexDisplay.textContent = qIdx + 1;
+
+            // Tạo userOrder: mảng các chỉ số theo thứ tự ngẫu nhiên ban đầu
+            const parts = q.parts;
+            const indices = parts.map((_, i) => i);
+            // Xáo trộn (Fisher-Yates)
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indices[i], indices[j]] = [indices[j], indices[i]];
+            }
+            this.userOrder = indices; // lưu trạng thái
+
+            this.renderQuestion();
+            this.clearResult();
+            // Cập nhật trạng thái nút điều hướng
+            this.updateNavButtons();
+        },
+
+        // Render lại câu hiện tại dựa trên userOrder
+        renderQuestion() {
+            const source = DATA[this.currentSourceIndex];
+            const q = source.questions[this.currentQuestionIndex];
+            const parts = q.parts;
+
+            // Render hàng sắp xếp (theo userOrder)
+            this.sortRowEl.innerHTML = '';
+            for (let i = 0; i < this.userOrder.length; i++) {
+                const idx = this.userOrder[i];
+                const slot = document.createElement('span');
+                slot.className = 'slot';
+                if (idx !== undefined && idx !== null) {
+                    slot.classList.add('filled');
+                    slot.textContent = parts[idx];
+                    slot.dataset.index = i; // vị trí trong hàng
+                    slot.addEventListener('click', () => {
+                        this.removeWordFromSlot(i);
+                    });
+                } else {
+                    slot.classList.add('empty');
+                    slot.textContent = '⬜';
+                    slot.dataset.index = i;
+                    slot.addEventListener('click', () => {
+                        // click vào ô trống: không làm gì, hoặc có thể nhắc nhở
+                    });
+                }
+                this.sortRowEl.appendChild(slot);
             }
 
-            // 2. Vẽ word bank
-            wordBankEl.innerHTML = '';
-            if (bankTokens.length === 0) {
+            // Render thùng từ (các phần chưa được dùng)
+            this.wordPoolEl.innerHTML = '';
+            const usedSet = new Set(this.userOrder.filter(idx => idx !== undefined && idx !== null));
+            for (let i = 0; i < parts.length; i++) {
+                if (!usedSet.has(i)) {
+                    const token = document.createElement('span');
+                    token.className = 'word-token';
+                    token.textContent = parts[i];
+                    token.dataset.partIndex = i;
+                    token.addEventListener('click', () => {
+                        this.addWordToSlot(i);
+                    });
+                    this.wordPoolEl.appendChild(token);
+                }
+            }
+            // Nếu không còn từ nào, hiển thị thông báo
+            if (this.wordPoolEl.children.length === 0) {
                 const emptyMsg = document.createElement('span');
-                emptyMsg.style.color = '#8899b0';
-                emptyMsg.style.fontSize = '15px';
-                emptyMsg.textContent = '✨ Đã dùng hết từ!';
-                wordBankEl.appendChild(emptyMsg);
-            } else {
-                bankTokens.forEach((word, idx) => {
-                    const token = createToken(word, false, idx);
-                    wordBankEl.appendChild(token);
-                });
+                emptyMsg.textContent = '✅ Đã dùng hết từ!';
+                emptyMsg.style.color = '#64748b';
+                emptyMsg.style.fontSize = '14px';
+                this.wordPoolEl.appendChild(emptyMsg);
             }
 
-            // cập nhật số từ
-            counterBadge.textContent = `${selectedTokens.length} / ${sentenceData[currentSentenceIndex].words.length} từ`;
-        }
+            this.clearResult();
+        },
 
-        // Tạo một token (thẻ từ)
-        function createToken(text, isInSentence, index) {
-            const span = document.createElement('span');
-            span.className = 'word-token';
-            if (isInSentence) span.classList.add('in-sentence');
-            span.textContent = text;
-            span.draggable = true;
-            span.dataset.word = text;
-            span.dataset.index = index;
-
-            // --- Kéo bắt đầu ---
-            span.addEventListener('dragstart', function(e) {
-                if (isCompleted) {
-                    e.preventDefault();
-                    return false;
-                }
-                // lưu dữ liệu: loại token (sentence/bank) + vị trí
-                const type = isInSentence ? 'sentence' : 'bank';
-                const idx = index;
-                e.dataTransfer.setData('text/plain', JSON.stringify({ type, idx, word: text }));
-                e.dataTransfer.effectAllowed = 'move';
-                // thêm class để hiệu ứng
-                setTimeout(() => span.style.opacity = '0.6', 0);
-            });
-
-            span.addEventListener('dragend', function(e) {
-                span.style.opacity = '1';
-            });
-
-            // --- Ngăn chặn hành vi mặc định khi kéo qua ---
-            span.addEventListener('dragover', function(e) {
-                e.preventDefault(); // cho phép thả
-                e.dataTransfer.dropEffect = 'move';
-            });
-
-            // --- XỬ LÝ THẢ (drop) trên token ---
-            span.addEventListener('drop', function(e) {
-                e.preventDefault();
-                if (isCompleted) return;
-
-                const rawData = e.dataTransfer.getData('text/plain');
-                if (!rawData) return;
-                try {
-                    const dragData = JSON.parse(rawData);
-                    // Xác định vị trí thả: nếu token đang ở sentence => drop vào sentence
-                    // còn nếu token đang ở bank => thả vào bank? nhưng logic sẽ xử lý ở bên ngoài.
-                    // nhưng drop xảy ra trên token, ta cần biết token đích là loại gì
-                    const targetIsSentence = isInSentence;
-                    const targetIdx = index;
-
-                    // Nếu kéo từ bank sang sentence (drop lên token trong sentence) => chèn vào trước token đích
-                    if (dragData.type === 'bank' && targetIsSentence) {
-                        // lấy từ đang kéo từ bank
-                        const word = dragData.word;
-                        const bankIdx = dragData.idx;
-                        // xóa khỏi bank
-                        if (bankIdx >= 0 && bankIdx < bankTokens.length && bankTokens[bankIdx] === word) {
-                            bankTokens.splice(bankIdx, 1);
-                            // chèn vào selectedTokens trước vị trí targetIdx
-                            if (targetIdx >= 0 && targetIdx <= selectedTokens.length) {
-                                selectedTokens.splice(targetIdx, 0, word);
-                            } else {
-                                selectedTokens.push(word);
-                            }
-                            render();
-                            updateProgress();
-                        }
-                    }
-                    // kéo từ sentence sang bank (drop lên token trong bank)
-                    else if (dragData.type === 'sentence' && !targetIsSentence) {
-                        const word = dragData.word;
-                        const sentIdx = dragData.idx;
-                        // xóa khỏi selectedTokens
-                        if (sentIdx >= 0 && sentIdx < selectedTokens.length && selectedTokens[sentIdx] === word) {
-                            selectedTokens.splice(sentIdx, 1);
-                            // thêm vào bank (chèn trước token đích)
-                            if (targetIdx >= 0 && targetIdx <= bankTokens.length) {
-                                bankTokens.splice(targetIdx, 0, word);
-                            } else {
-                                bankTokens.push(word);
-                            }
-                            render();
-                            updateProgress();
-                        }
-                    }
-                    // kéo từ bank sang bank (hoán đổi vị trí trong bank)
-                    else if (dragData.type === 'bank' && !targetIsSentence) {
-                        const word = dragData.word;
-                        const fromIdx = dragData.idx;
-                        const toIdx = targetIdx;
-                        if (fromIdx !== toIdx && fromIdx >= 0 && fromIdx < bankTokens.length && toIdx >= 0 && toIdx < bankTokens.length) {
-                            // hoán đổi
-                            const temp = bankTokens[fromIdx];
-                            bankTokens[fromIdx] = bankTokens[toIdx];
-                            bankTokens[toIdx] = temp;
-                            render();
-                            updateProgress();
-                        }
-                    }
-                    // kéo từ sentence sang sentence (hoán đổi vị trí trong câu)
-                    else if (dragData.type === 'sentence' && targetIsSentence) {
-                        const word = dragData.word;
-                        const fromIdx = dragData.idx;
-                        const toIdx = targetIdx;
-                        if (fromIdx !== toIdx && fromIdx >= 0 && fromIdx < selectedTokens.length && toIdx >= 0 && toIdx < selectedTokens.length) {
-                            const temp = selectedTokens[fromIdx];
-                            selectedTokens[fromIdx] = selectedTokens[toIdx];
-                            selectedTokens[toIdx] = temp;
-                            render();
-                            updateProgress();
-                        }
-                    }
-
-                    // Sau khi xử lý, xóa placeholder nếu có
-                    const ph = document.getElementById('placeholderHint');
-                    if (ph) ph.remove();
-
-                } catch (err) {
-                    console.warn('Drop error:', err);
-                }
-            });
-
-            return span;
-        }
-
-        // Cập nhật thanh tiến độ
-        function updateProgress() {
-            const total = sentenceData.length;
-            const done = currentSentenceIndex + (selectedTokens.length === sentenceData[currentSentenceIndex].words.length ? 1 : 0);
-            const pct = Math.min(100, Math.round((done / total) * 100));
-            progressBar.style.width = pct + '%';
-            // cập nhật counter
-            counterBadge.textContent = `${selectedTokens.length} / ${sentenceData[currentSentenceIndex].words.length} từ`;
-        }
-
-        // ----- Sự kiện cho nút check -----
-        function checkAnswer() {
-            if (isCompleted) {
-                feedbackEl.className = 'feedback correct';
-                feedbackEl.textContent = '✅ Bạn đã hoàn thành câu này! Hãy chuyển sang câu tiếp theo.';
+        // Thêm từ vào vị trí trống đầu tiên
+        addWordToSlot(partIndex) {
+            // Tìm vị trí trống đầu tiên trong userOrder (giá trị null hoặc undefined)
+            const emptyIndex = this.userOrder.findIndex(idx => idx === undefined || idx === null);
+            if (emptyIndex === -1) {
+                // Không còn chỗ trống
+                this.setResult('⚠️ Không còn chỗ trống!', '');
                 return;
             }
-            const current = sentenceData[currentSentenceIndex];
-            const userSentence = selectedTokens.join('');
-            // so sánh bằng cách loại bỏ dấu cách thừa (nhưng vẫn giữ nguyên dấu câu)
-            const normalize = (s) => s.replace(/\s+/g, '').trim();
-            const correct = normalize(current.answer);
-            const user = normalize(userSentence);
+            // Kiểm tra xem partIndex đã được dùng chưa
+            if (this.userOrder.includes(partIndex)) {
+                // Nếu đã có, không thêm
+                return;
+            }
+            this.userOrder[emptyIndex] = partIndex;
+            this.renderQuestion();
+        },
 
-            if (user === correct && selectedTokens.length === current.words.length) {
-                feedbackEl.className = 'feedback correct';
-                feedbackEl.textContent = '🎉 Chính xác! Câu hoàn chỉnh. Chuyển sang câu tiếp theo.';
-                isCompleted = true;
-                // disable check
-                checkBtn.disabled = true;
-                // tự động chuyển sang câu tiếp theo sau 1s?
-                setTimeout(() => {
-                    if (currentSentenceIndex < sentenceData.length - 1) {
-                        currentSentenceIndex++;
-                        loadSentence(currentSentenceIndex);
-                    } else {
-                        feedbackEl.className = 'feedback correct';
-                        feedbackEl.textContent = '🏆 Chúc mừng! Bạn đã hoàn thành tất cả các câu!';
-                        checkBtn.disabled = true;
-                    }
-                }, 1200);
-                updateProgress();
+        // Xóa từ khỏi vị trí slot (trả về thùng)
+        removeWordFromSlot(slotIndex) {
+            const idx = this.userOrder[slotIndex];
+            if (idx === undefined || idx === null) return;
+            // Xóa khỏi userOrder
+            this.userOrder[slotIndex] = null;
+            this.renderQuestion();
+        },
+
+        // Kiểm tra đáp án
+        checkAnswer() {
+            const source = DATA[this.currentSourceIndex];
+            const q = source.questions[this.currentQuestionIndex];
+            const parts = q.parts;
+            // Tạo câu từ userOrder
+            const userSentence = this.userOrder
+                .filter(idx => idx !== undefined && idx !== null)
+                .map(idx => parts[idx])
+                .join('');
+            // So sánh với đáp án (bỏ dấu câu cuối để so sánh linh hoạt)
+            const expected = q.answer.replace(/[。！？，、；：]/g, '').trim();
+            const userClean = userSentence.replace(/[。！？，、；：]/g, '').trim();
+            if (userClean === expected) {
+                this.setResult('✅ Đúng rồi!', 'correct', q.answer);
             } else {
-                feedbackEl.className = 'feedback wrong';
-                feedbackEl.textContent = '❌ Chưa đúng thứ tự, hãy thử lại!';
+                this.setResult('❌ Sai rồi, thử lại nhé!', 'wrong', q.answer);
             }
-        }
+        },
 
-        // Reset câu hiện tại
-        function resetCurrent() {
-            loadSentence(currentSentenceIndex);
-        }
+        // Xóa hết (reset câu)
+        clearAll() {
+            const source = DATA[this.currentSourceIndex];
+            const q = source.questions[this.currentQuestionIndex];
+            const parts = q.parts;
+            // Xáo trộn lại
+            const indices = parts.map((_, i) => i);
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indices[i], indices[j]] = [indices[j], indices[i]];
+            }
+            this.userOrder = indices;
+            this.renderQuestion();
+            this.clearResult();
+        },
 
-        // ----- Sự kiện kéo thả trên toàn bộ khu vực (cho phép thả vào area) -----
-        sentenceArea.addEventListener('dragover', function(e) {
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'move';
-        });
+        // Hiển thị đáp án
+        showAnswer() {
+            const source = DATA[this.currentSourceIndex];
+            const q = source.questions[this.currentQuestionIndex];
+            this.setResult('💡 Đáp án: ' + q.answer, 'correct', q.answer);
+        },
 
-        sentenceArea.addEventListener('drop', function(e) {
-            e.preventDefault();
-            if (isCompleted) return;
-            const rawData = e.dataTransfer.getData('text/plain');
-            if (!rawData) return;
-            try {
-                const dragData = JSON.parse(rawData);
-                // chỉ cho phép kéo từ bank vào sentence area (không xác định vị trí cụ thể)
-                if (dragData.type === 'bank') {
-                    const word = dragData.word;
-                    const bankIdx = dragData.idx;
-                    if (bankIdx >= 0 && bankIdx < bankTokens.length && bankTokens[bankIdx] === word) {
-                        bankTokens.splice(bankIdx, 1);
-                        selectedTokens.push(word);
-                        render();
-                        updateProgress();
-                        // xóa placeholder
-                        const ph = document.getElementById('placeholderHint');
-                        if (ph) ph.remove();
-                    }
+        // Helper: hiển thị kết quả
+        setResult(text, className = '', answerText = '') {
+            this.resultBoxEl.className = 'result-box' + (className ? ' ' + className : '');
+            if (answerText) {
+                this.resultBoxEl.innerHTML = `<span class="answer-text">${text}</span>`;
+            } else {
+                this.resultBoxEl.innerHTML = `<span>${text}</span>`;
+            }
+        },
+
+        clearResult() {
+            this.resultBoxEl.className = 'result-box';
+            this.resultBoxEl.innerHTML = `<span class="hint">👆 Nhấn vào từ để chọn, nhấn vào ô để bỏ</span>`;
+        },
+
+        updateNavButtons() {
+            const total = DATA[this.currentSourceIndex].questions.length;
+            this.prevBtn.disabled = (this.currentQuestionIndex === 0);
+            this.nextBtn.disabled = (this.currentQuestionIndex === total - 1);
+        },
+
+        bindEvents() {
+            this.prevBtn.addEventListener('click', () => {
+                if (this.currentQuestionIndex > 0) {
+                    this.currentQuestionIndex--;
+                    this.loadQuestion(this.currentSourceIndex, this.currentQuestionIndex);
                 }
-            } catch (err) {
-                console.warn('Drop on area error:', err);
-            }
-        });
+            });
+            this.nextBtn.addEventListener('click', () => {
+                const total = DATA[this.currentSourceIndex].questions.length;
+                if (this.currentQuestionIndex < total - 1) {
+                    this.currentQuestionIndex++;
+                    this.loadQuestion(this.currentSourceIndex, this.currentQuestionIndex);
+                }
+            });
+            this.checkBtn.addEventListener('click', () => this.checkAnswer());
+            this.clearBtn.addEventListener('click', () => this.clearAll());
+            this.answerBtn.addEventListener('click', () => this.showAnswer());
+        }
+    };
 
-        // cho phép kéo thả từ bank vào bank (sắp xếp lại)
-        wordBankEl.addEventListener('dragover', (e) => e.preventDefault());
-
-        // ----- Gán sự kiện cho nút -----
-        resetBtn.addEventListener('click', resetCurrent);
-        checkBtn.addEventListener('click', checkAnswer);
-
-        // Khởi tạo câu đầu tiên
-        loadSentence(0);
-
-        // Thêm hỗ trợ touch (tối thiểu)
-        console.log('📦 Nguồn 1 – Sắp xếp câu đã sẵn sàng!');
-    })();
+    // Chạy
+    document.addEventListener('DOMContentLoaded', () => app.init());
 </script>
 </body>
 </html>
