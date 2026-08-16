@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Luyện từ vựng Trung - Việt</title>
+    <title>Luyện từ vựng Trung - Việt + Pinyin</title>
+    <!-- Thư viện chuyển đổi pinyin -->
+    <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.19.6/dist/pinyin-pro.min.js"></script>
     <style>
         /* ── Reset & base ── */
         * {
@@ -145,7 +147,7 @@
         /* ── Word display ── */
         .word-section {
             text-align: center;
-            margin: 12px 0 28px;
+            margin: 12px 0 20px;
             padding: 12px 0 6px;
             position: relative;
         }
@@ -158,6 +160,16 @@
             line-height: 1.2;
             transition: transform 0.2s ease;
             font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+        }
+
+        .word-pinyin {
+            font-size: 22px;
+            font-weight: 500;
+            color: #5d3a2a;
+            letter-spacing: 2px;
+            margin-top: 6px;
+            opacity: 0.8;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
         }
 
         .word-chinese.pop {
@@ -382,6 +394,9 @@
             .word-chinese {
                 font-size: 48px;
             }
+            .word-pinyin {
+                font-size: 18px;
+            }
             .input-row input {
                 font-size: 16px;
                 padding: 14px 16px;
@@ -402,6 +417,9 @@
         @media (max-width: 400px) {
             .word-chinese {
                 font-size: 38px;
+            }
+            .word-pinyin {
+                font-size: 16px;
             }
             .input-row {
                 flex-wrap: wrap;
@@ -463,7 +481,7 @@
         <div class="header">
             <div class="title-group">
                 <h1>📚 Trung · Việt</h1>
-                <span class="badge">từ vựng</span>
+                <span class="badge">pinyin</span>
             </div>
             <div class="score-box">
                 <span>⭐</span>
@@ -482,6 +500,7 @@
         <!-- Word -->
         <div class="word-section">
             <div class="word-chinese" id="wordDisplay">—</div>
+            <div class="word-pinyin" id="pinyinDisplay"></div>
             <div class="word-hint" id="hintDisplay">Nhập nghĩa tiếng Việt</div>
         </div>
 
@@ -793,17 +812,19 @@
         //  GAME STATE
         // ───────────────────────────────────────────────
         const state = {
-            words: [], // shuffled copy
+            words: [],
             currentIndex: 0,
             score: 0,
             correctCount: 0,
             wrongCount: 0,
             totalAnswered: 0,
             isAnswered: false,
+            pinyinCache: {},
         };
 
         // DOM refs
         const wordDisplay = document.getElementById('wordDisplay');
+        const pinyinDisplay = document.getElementById('pinyinDisplay');
         const hintDisplay = document.getElementById('hintDisplay');
         const answerInput = document.getElementById('answerInput');
         const submitBtn = document.getElementById('submitBtn');
@@ -825,9 +846,7 @@
         }
 
         function splitMeanings(vi) {
-            // Split by comma, slash, or Chinese comma
             const parts = vi.split(/[,，、/;；]/).map(s => s.trim()).filter(Boolean);
-            // Also extract main meaning from parentheses: "đăng (báo)" -> "đăng"
             const expanded = [];
             for (const p of parts) {
                 const m = p.match(/^([^()]+)/);
@@ -841,11 +860,9 @@
             const normalizedInput = normalize(input);
             if (!normalizedInput) return false;
             const candidates = splitMeanings(vi);
-            // Remove duplicates
             const unique = [...new Set(candidates)];
             for (const cand of unique) {
                 if (normalizedInput === cand) return true;
-                // Also allow if input contains the candidate as a whole word
                 if (cand.length > 2 && normalizedInput.includes(cand)) return true;
                 if (normalizedInput.length > 2 && cand.includes(normalizedInput)) return true;
             }
@@ -856,6 +873,22 @@
             return state.words[state.currentIndex] || null;
         }
 
+        // ─── Pinyin ───
+        function getPinyin(zh) {
+            if (state.pinyinCache[zh]) return state.pinyinCache[zh];
+            if (typeof pinyin === 'function') {
+                try {
+                    const arr = pinyin(zh, { toneType: 'symbol' });
+                    const result = arr.join(' ');
+                    state.pinyinCache[zh] = result;
+                    return result;
+                } catch (e) {
+                    return '';
+                }
+            }
+            return '';
+        }
+
         // ───────────────────────────────────────────────
         //  UI UPDATE
         // ───────────────────────────────────────────────
@@ -863,6 +896,7 @@
             const word = getCurrentWord();
             if (!word) {
                 wordDisplay.textContent = '🎉 Hoàn thành!';
+                pinyinDisplay.textContent = '';
                 hintDisplay.textContent = 'Bạn đã học hết từ vựng.';
                 answerInput.disabled = true;
                 submitBtn.disabled = true;
@@ -872,6 +906,11 @@
             wordDisplay.classList.remove('pop');
             void wordDisplay.offsetWidth;
             wordDisplay.classList.add('pop');
+
+            // Pinyin
+            const py = getPinyin(word.zh);
+            pinyinDisplay.textContent = py;
+
             hintDisplay.textContent = `✍️ Nhập nghĩa tiếng Việt`;
             answerInput.disabled = false;
             submitBtn.disabled = false;
@@ -912,7 +951,6 @@
             state.currentIndex++;
             updateProgress();
             if (state.currentIndex >= state.words.length) {
-                // Game complete
                 renderWord();
                 setFeedback('🎊 Chúc mừng! Bạn đã hoàn thành toàn bộ từ vựng!', 'correct');
                 answerInput.disabled = true;
@@ -939,36 +977,29 @@
             }
 
             if (isCorrect(input, word.vi)) {
-                // Correct
                 state.score += 1;
                 state.correctCount += 1;
                 state.totalAnswered += 1;
                 state.isAnswered = true;
                 updateStats();
                 setFeedback('✅ Chính xác!', 'correct', `👉 ${word.vi}`);
-                // Confetti effect
                 spawnConfetti();
-                // Auto advance after delay
                 setTimeout(() => {
                     if (state.currentIndex < state.words.length - 1) {
                         nextWord();
                     } else {
-                        // Last word, mark complete
-                        nextWord(); // will trigger completion
+                        nextWord();
                     }
                 }, 900);
             } else {
-                // Wrong
                 state.score -= 1;
                 state.wrongCount += 1;
                 state.totalAnswered += 1;
                 state.isAnswered = true;
                 updateStats();
                 setFeedback('❌ Sai rồi!', 'wrong', `👉 ${word.vi}`);
-                // Shake the word
                 wordDisplay.classList.add('shake');
                 setTimeout(() => wordDisplay.classList.remove('shake'), 500);
-                // Auto advance after delay
                 setTimeout(() => {
                     if (state.currentIndex < state.words.length - 1) {
                         nextWord();
@@ -1017,7 +1048,6 @@
                 setFeedback(`💡 Đáp án: ${word.vi}`, '');
                 return;
             }
-            // Show first few characters of the Vietnamese meaning
             const vi = word.vi;
             const firstPart = vi.split(/[,，、/;；]/)[0].trim();
             const hint = firstPart.length > 6 ? firstPart.slice(0, 6) + '…' : firstPart;
@@ -1025,7 +1055,6 @@
         }
 
         function resetGame() {
-            // Shuffle words
             const shuffled = [...VOCAB];
             for (let i = shuffled.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -1038,6 +1067,7 @@
             state.wrongCount = 0;
             state.totalAnswered = 0;
             state.isAnswered = false;
+            state.pinyinCache = {};
             answerInput.disabled = false;
             submitBtn.disabled = false;
             renderWord();
@@ -1067,7 +1097,7 @@
         }
 
         // ───────────────────────────────────────────────
-        //  KEYBOARD SHORTCUTS
+        //  KEYBOARD & EVENTS
         // ───────────────────────────────────────────────
         answerInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
@@ -1076,9 +1106,6 @@
             }
         });
 
-        // ───────────────────────────────────────────────
-        //  EVENT BINDING
-        // ───────────────────────────────────────────────
         submitBtn.addEventListener('click', handleSubmit);
         hintBtn.addEventListener('click', handleHint);
         skipBtn.addEventListener('click', handleSkip);
