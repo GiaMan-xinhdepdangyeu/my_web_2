@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Luyện từ vựng Trung - Việt (có Pinyin)</title>
     <style>
-        /* ── Reset & base ── */
         * {
             margin: 0;
             padding: 0;
@@ -420,142 +419,277 @@
 </div>
 
 <script>
-    // ─── DỮ LIỆU TỪ VỰNG (264 từ) ───
-    const VOCAB = [
-        { zh: '至今', vi: 'đến nay' }, { zh: '幸运', vi: 'may mắn' }, { zh: '到达', vi: 'đến nơi' },
-        { zh: '顶', vi: 'đỉnh' }, { zh: '要么', vi: 'hoặc là' }, { zh: '乘', vi: 'đi (phương tiện)' },
-        { zh: '查询', vi: 'tra hỏi' }, { zh: '路线', vi: 'tuyến đường' }, { zh: '事项', vi: 'đề mục' },
-        { zh: '则', vi: 'thì' }, { zh: '不必', vi: 'không cần' }, { zh: '要不然', vi: 'nếu không thì' },
-        { zh: '沉', vi: 'nặng' }, { zh: '动身', vi: 'khởi hành' }, { zh: '热心', vi: 'nhiệt tình' },
-        { zh: '交谈', vi: 'trò chuyện' }, { zh: '通常', vi: 'thông thường' }, { zh: '壮观', vi: 'hùng vĩ' },
-        { zh: '期待', vi: 'mong đợi' }, { zh: '队伍', vi: 'hàng ngũ' }, { zh: '起初', vi: 'ban đầu' },
-        { zh: '连续', vi: 'liên tục' }, { zh: '要命', vi: 'muốn chết, quá chừng' }, { zh: '互相', vi: 'lẫn nhau' },
-        { zh: '拍', vi: 'vỗ, đập' }, { zh: '哪怕', vi: 'cho dù' }, { zh: '整整', vi: 'trọn, vừa vặn' },
-        { zh: '披', vi: 'khoác (lên vai)' }, { zh: '冻', vi: 'lạnh cóng' }, { zh: '围', vi: 'vây quanh' },
-        { zh: '运气', vi: 'vận may' }, { zh: '火红', vi: 'đỏ như lửa' }, { zh: '升', vi: 'lên cao' },
-        { zh: '仿佛', vi: 'dường như' }, { zh: '如此', vi: 'như vậy' }, { zh: '纷纷', vi: 'tới tấp' },
-        { zh: '拍照', vi: 'chụp ảnh' }, { zh: '一块儿', vi: 'cùng nhau' }, { zh: '合影', vi: 'chụp ảnh chung' },
-        { zh: '留念', vi: 'lưu niệm' }, { zh: '返回', vi: 'trở về' }, { zh: '欣赏', vi: 'thưởng thức' },
-        { zh: '深刻', vi: 'sâu sắc' }, { zh: '完美', vi: 'hoàn mỹ' }, { zh: '泰山', vi: 'núi Thái Sơn' },
-        { zh: '国庆节', vi: 'lễ Quốc khánh' }, { zh: '据', vi: 'theo' }, { zh: '反而', vi: 'ngược lại' },
-        { zh: '趋势', vi: 'xu thế' }, { zh: '表示', vi: 'biểu thị' }, { zh: '理由', vi: 'lý do' },
-        { zh: '现实', vi: 'thực tế' }, { zh: '总共', vi: 'tổng cộng' }, { zh: '按', vi: 'theo' },
-        { zh: '并非', vi: 'hoàn toàn không phải' }, { zh: '奋斗', vi: 'phấn đấu' }, { zh: '再三', vi: 'nhiều lần' },
-        { zh: '征求', vi: 'hỏi (ý kiến)' }, { zh: '一致', vi: 'thống nhất, nhất trí' }, { zh: '迫切', vi: 'bức thiết (gấp)' },
-        { zh: '进一步', vi: 'thêm 1 bước' }, { zh: '提升', vi: 'nâng cao' }, { zh: '业余', vi: 'nghiệp dư' },
-        { zh: '培训', vi: 'bồi dưỡng' }, { zh: '根本', vi: 'hoàn toàn' }, { zh: '多余', vi: 'dư thừa' },
-        { zh: '相对', vi: 'tương đối' }, { zh: '自由', vi: 'tự do' }, { zh: '辅导', vi: 'phụ đạo' },
-        { zh: '发表', vi: 'đăng (báo), phát biểu' }, { zh: '占据', vi: 'chiếm' }, { zh: '大量', vi: 'số lượng lớn' },
-        { zh: '说服', vi: 'thuyết phục' }, { zh: '付出', vi: 'bỏ ra, trả giá (tgian, công sức), trả (tiền)' },
-        { zh: '惭愧', vi: 'xấu hổ' }, { zh: '待', vi: 'ở lại' }, { zh: '投入', vi: 'bỏ ra, đưa vào, đầu tư' },
-        { zh: '成长', vi: 'trưởng thành' }, { zh: '完整', vi: 'hoàn chỉnh' }, { zh: '话', vi: 'hoá' },
-        { zh: '调整', vi: 'điều chỉnh' }, { zh: '必然', vi: 'tất nhiên' }, { zh: '指出', vi: 'chỉ ra' },
-        { zh: '率', vi: 'tỷ lệ, mức' }, { zh: '明显', vi: 'rõ ràng' }, { zh: '挑战', vi: 'thách thức' },
-        { zh: '青岛', vi: 'Thanh Đảo' }, { zh: '广州', vi: 'Quảng Châu' }, { zh: '温柔', vi: 'dịu dàng' },
-        { zh: '相比', vi: 'so sánh' }, { zh: '记忆', vi: 'ký ức' }, { zh: '亮', vi: 'sáng' },
-        { zh: '等待', vi: 'chờ đợi' }, { zh: '潮湿', vi: 'ẩm thấp' }, { zh: '冒', vi: 'bốc, toát, toả (ra)' },
-        { zh: '等', vi: 'vân vân' }, { zh: '安慰', vi: 'an ủi' }, { zh: '据说', vi: 'nghe nói' },
-        { zh: '好奇', vi: 'tò mò' }, { zh: '滴', vi: 'giọt' }, { zh: '老实', vi: 'thành thật, thật thà' },
-        { zh: '大多数', vi: 'đại đa số' }, { zh: '痛苦', vi: 'đau khổ' }, { zh: '消失', vi: 'biến mất' },
-        { zh: '显得', vi: 'rõ ra, có vẻ' }, { zh: '异常', vi: 'khác thường' }, { zh: '平静', vi: 'bình tĩnh' },
-        { zh: '有些', vi: 'vài, hơi' }, { zh: '湿润', vi: 'ẩm ướt (mát)' }, { zh: '从此', vi: 'từ đó' },
-        { zh: '固定', vi: 'cố định' }, { zh: '同样', vi: 'giống nhau' }, { zh: '位置', vi: 'vị trí' },
-        { zh: '盼望', vi: 'trông đợi' }, { zh: '随身', vi: 'tuỳ thân' }, { zh: '初', vi: 'đầu, mới' },
-        { zh: '渐渐', vi: 'từ từ' }, { zh: '疑问', vi: 'hỏi, thắc mắc' }, { zh: '一带', vi: 'vùng, khu vực' },
-        { zh: '说不定', vi: 'không chừng' }, { zh: '实话', vi: 'nói thật' }, { zh: '判断', vi: 'phán đoán' },
-        { zh: '某', vi: 'nào đó, nọ' }, { zh: '之后', vi: 'sau đó' }, { zh: '结账', vi: 'thanh toán' },
-        { zh: '背后', vi: 'sau lưng' }, { zh: '去世', vi: 'chết' }, { zh: '总算', vi: 'cuối cùng' },
-        { zh: '告别', vi: 'từ biệt' }, { zh: '分散', vi: 'phân tán' }, { zh: '寂寞', vi: 'cô đơn' },
-        { zh: '温暖', vi: 'ấm áp' }, { zh: '项', vi: 'điều, mục' }, { zh: '成果', vi: 'thành quả' },
-        { zh: '促进', vi: 'thúc đẩy' }, { zh: '加强', vi: 'tăng cường' }, { zh: '位于', vi: 'nằm ở' },
-        { zh: '首', vi: 'đầu, đầu tiên' }, { zh: '缩短', vi: 'rút ngắn' }, { zh: '其', vi: 'của nó, cái đó' },
-        { zh: '往返', vi: 'đi về, khứ hồi' }, { zh: '截至', vi: 'cho đến' }, { zh: '末', vi: 'cuối' },
-        { zh: '成', vi: 'phần, 10%' }, { zh: '居', vi: 'ở, đứng (vị trí nào đó)' }, { zh: '建', vi: 'xây, xây dựng' },
-        { zh: '余', vi: 'hơn' }, { zh: '扫', vi: 'quét' }, { zh: '熟练', vi: 'thành thạo' },
-        { zh: '实用', vi: 'thực tế' }, { zh: '较', vi: 'so với' }, { zh: '平均', vi: 'chia đều, bình quân' },
-        { zh: '类型', vi: 'loại hình' }, { zh: '逐步', vi: 'từng bước' }, { zh: '取代', vi: 'thay thế' },
-        { zh: '创造', vi: 'sáng tạo' }, { zh: '奇迹', vi: 'kỳ tích' }, { zh: '品牌', vi: 'nhãn hiệu' },
-        { zh: '表明', vi: 'cho thấy' }, { zh: '营业', vi: 'kinh doanh, mở cửa' }, { zh: '鲜明', vi: 'rõ ràng' },
-        { zh: '对比', vi: 'so sánh' }, { zh: '巨大', vi: 'to lớn' }, { zh: '冲击', vi: 'tấn công, va chạm' },
-        { zh: '底', vi: 'cuối' }, { zh: '全体', vi: 'toàn thể' }, { zh: '分布', vi: 'phân bố' },
-        { zh: '分别', vi: 'lần lượt' }, { zh: '体验', vi: 'trải nghiệm' }, { zh: '贡献', vi: 'cống hiến' },
-        { zh: '智慧', vi: 'trí tuệ' }, { zh: '反映', vi: 'phản ánh' }, { zh: '成就', vi: 'thành tựu' },
-        { zh: '魅力', vi: 'sức hấp dẫn, quyến rũ' }, { zh: '转化', vi: 'chuyển hoá' }, { zh: '侧', vi: 'bên, phía' },
-        { zh: '求', vi: 'tìm kiếm, đòi hỏi' }, { zh: '若干', vi: 'vài, một số' }, { zh: '委屈', vi: 'ấm ức' },
-        { zh: '情景', vi: 'tình cảnh' }, { zh: '凶', vi: 'hung dữ' }, { zh: '使劲儿', vi: 'ra sức' },
-        { zh: '冲', vi: 'xông, về phía, với' }, { zh: '一辈子', vi: 'cả đời' }, { zh: '阴影', vi: 'bóng râm' },
-        { zh: '相当', vi: 'khá, tương đối' }, { zh: '矛盾', vi: 'mâu thuẫn' }, { zh: '板', vi: 'đơ cái mặt ra' },
-        { zh: '臭', vi: 'thối' }, { zh: '责备', vi: 'trách móc' }, { zh: '骂', vi: 'chửi' },
-        { zh: '撒', vi: 'buông, thả' }, { zh: '喊', vi: 'quát, la' }, { zh: '猛', vi: 'mạnh, đột ngột' },
-        { zh: '套', vi: 'bộ (dành cho những vật thành bộ)' }, { zh: '翻', vi: 'lật, úp' }, { zh: '碎', vi: 'vỡ nát' },
-        { zh: '欢乐', vi: 'vui sướng' }, { zh: '气氛', vi: 'bầu không khí' }, { zh: '刻', vi: 'khoảnh khắc, giây phút' },
-        { zh: '交往', vi: 'qua lại, quan hệ' }, { zh: '地位', vi: 'địa vị' }, { zh: '成员', vi: 'thành viên' },
-        { zh: '状态', vi: 'trạng thái' }, { zh: '接下来', vi: 'tiếp theo' }, { zh: '整个', vi: 'cả' },
-        { zh: '临', vi: 'gần, sắp' }, { zh: '难看', vi: 'xấu' }, { zh: '以', vi: 'lấy, với' },
-        { zh: '应当', vi: 'nên' }, { zh: '给予', vi: 'cho' }, { zh: '摔', vi: 'té, ném' },
-        { zh: '糟糕', vi: 'hỏng bét, tồi tệ' }, { zh: '表现', vi: 'biểu hiện' }, { zh: '忽视', vi: 'làm lơ' },
-        { zh: '适当', vi: 'thích hợp' }, { zh: '缓和', vi: 'dịu đi' }, { zh: '如同', vi: 'như thể, giống như' },
-        { zh: '感染', vi: 'lây nhiễm' }, { zh: '首因', vi: 'hiệu ứng đầu tiên' }, { zh: '效应', vi: 'hiệu ứng' },
-        { zh: '具有', vi: 'có, mang' }, { zh: '广大', vi: 'đông đảo' }, { zh: '日常', vi: 'thường ngày' },
-        { zh: '阶段', vi: 'giai đoạn' }, { zh: '事故', vi: 'tai nạn, sự cố' }, { zh: '报道', vi: 'báo cáo' },
-        { zh: '部门', vi: 'ban ngành' }, { zh: '将', vi: 'sẽ' }, { zh: '加以', vi: 'tiến hành (trước 1 ĐT 2 âm tiết)' },
-        { zh: '属于', vi: 'thuộc về' }, { zh: '承受', vi: 'thừa nhận' }, { zh: '缓解', vi: 'giảm bớt, dịu đi' },
-        { zh: '一定', vi: 'nhất định' }, { zh: '利', vi: 'lợi' }, { zh: '弊', vi: 'hại' },
-        { zh: '自觉', vi: 'tự giác' }, { zh: '遵守', vi: 'tuân thủ' }, { zh: '规则', vi: 'quy tắc' },
-        { zh: '扮演', vi: 'đóng vai' }, { zh: '钻', vi: 'chui, luồn' }, { zh: '抢', vi: 'tranh, giành giật' },
-        { zh: '违反', vi: 'vi phạm' }, { zh: '行为', vi: 'hành vi' }, { zh: '扰乱', vi: 'quấy rối' },
-        { zh: '秩序', vi: 'trật tự' }, { zh: '抱怨', vi: 'phàn nàn' }, { zh: '当心', vi: 'cẩn thận, coi chừng' },
-        { zh: '观察', vi: 'quan sát' }, { zh: '不时', vi: 'thỉnh thoảng' }, { zh: '良好', vi: 'tốt lành' },
-        { zh: '区域', vi: 'khu vực, vùng' }, { zh: '以致', vi: 'cho nên, dẫn đến (kq xấu)' }, { zh: '排', vi: 'hàng, dãy' },
-        { zh: '残疾', vi: 'tàn tật' }, { zh: '挤', vi: 'chen chúc' }, { zh: '大大', vi: 'rất nhiều' },
-        { zh: '保障', vi: 'bảo đảm' }, { zh: '系统', vi: 'hệ thống' }, { zh: '促使', vi: 'thúc đẩy' },
-        { zh: '建设', vi: 'xây dựng' }, { zh: '参与', vi: 'tham dự' }, { zh: '发挥', vi: 'phát huy' }
+    // ─── DỮ LIỆU TỪ VỰNG (264 từ, có pinyin hardcode) ───
+    // Mỗi từ gồm: zh (chữ Hán), vi (nghĩa tiếng Việt), py (pinyin có dấu)
+    var VOCAB = [
+        { zh: '至今', vi: 'đến nay', py: 'zhì jīn' },
+        { zh: '幸运', vi: 'may mắn', py: 'xìng yùn' },
+        { zh: '到达', vi: 'đến nơi', py: 'dào dá' },
+        { zh: '顶', vi: 'đỉnh', py: 'dǐng' },
+        { zh: '要么', vi: 'hoặc là', py: 'yào me' },
+        { zh: '乘', vi: 'đi (phương tiện)', py: 'chéng' },
+        { zh: '查询', vi: 'tra hỏi', py: 'chá xún' },
+        { zh: '路线', vi: 'tuyến đường', py: 'lù xiàn' },
+        { zh: '事项', vi: 'đề mục', py: 'shì xiàng' },
+        { zh: '则', vi: 'thì', py: 'zé' },
+        { zh: '不必', vi: 'không cần', py: 'bù bì' },
+        { zh: '要不然', vi: 'nếu không thì', py: 'yào bù rán' },
+        { zh: '沉', vi: 'nặng', py: 'chén' },
+        { zh: '动身', vi: 'khởi hành', py: 'dòng shēn' },
+        { zh: '热心', vi: 'nhiệt tình', py: 'rè xīn' },
+        { zh: '交谈', vi: 'trò chuyện', py: 'jiāo tán' },
+        { zh: '通常', vi: 'thông thường', py: 'tōng cháng' },
+        { zh: '壮观', vi: 'hùng vĩ', py: 'zhuàng guān' },
+        { zh: '期待', vi: 'mong đợi', py: 'qī dài' },
+        { zh: '队伍', vi: 'hàng ngũ', py: 'duì wǔ' },
+        { zh: '起初', vi: 'ban đầu', py: 'qǐ chū' },
+        { zh: '连续', vi: 'liên tục', py: 'lián xù' },
+        { zh: '要命', vi: 'muốn chết, quá chừng', py: 'yào mìng' },
+        { zh: '互相', vi: 'lẫn nhau', py: 'hù xiāng' },
+        { zh: '拍', vi: 'vỗ, đập', py: 'pāi' },
+        { zh: '哪怕', vi: 'cho dù', py: 'nǎ pà' },
+        { zh: '整整', vi: 'trọn, vừa vặn', py: 'zhěng zhěng' },
+        { zh: '披', vi: 'khoác (lên vai)', py: 'pī' },
+        { zh: '冻', vi: 'lạnh cóng', py: 'dòng' },
+        { zh: '围', vi: 'vây quanh', py: 'wéi' },
+        { zh: '运气', vi: 'vận may', py: 'yùn qì' },
+        { zh: '火红', vi: 'đỏ như lửa', py: 'huǒ hóng' },
+        { zh: '升', vi: 'lên cao', py: 'shēng' },
+        { zh: '仿佛', vi: 'dường như', py: 'fǎng fú' },
+        { zh: '如此', vi: 'như vậy', py: 'rú cǐ' },
+        { zh: '纷纷', vi: 'tới tấp', py: 'fēn fēn' },
+        { zh: '拍照', vi: 'chụp ảnh', py: 'pāi zhào' },
+        { zh: '一块儿', vi: 'cùng nhau', py: 'yī kuài er' },
+        { zh: '合影', vi: 'chụp ảnh chung', py: 'hé yǐng' },
+        { zh: '留念', vi: 'lưu niệm', py: 'liú niàn' },
+        { zh: '返回', vi: 'trở về', py: 'fǎn huí' },
+        { zh: '欣赏', vi: 'thưởng thức', py: 'xīn shǎng' },
+        { zh: '深刻', vi: 'sâu sắc', py: 'shēn kè' },
+        { zh: '完美', vi: 'hoàn mỹ', py: 'wán měi' },
+        { zh: '泰山', vi: 'núi Thái Sơn', py: 'tài shān' },
+        { zh: '国庆节', vi: 'lễ Quốc khánh', py: 'guó qìng jié' },
+        { zh: '据', vi: 'theo', py: 'jù' },
+        { zh: '反而', vi: 'ngược lại', py: 'fǎn ér' },
+        { zh: '趋势', vi: 'xu thế', py: 'qū shì' },
+        { zh: '表示', vi: 'biểu thị', py: 'biǎo shì' },
+        { zh: '理由', vi: 'lý do', py: 'lǐ yóu' },
+        { zh: '现实', vi: 'thực tế', py: 'xiàn shí' },
+        { zh: '总共', vi: 'tổng cộng', py: 'zǒng gòng' },
+        { zh: '按', vi: 'theo', py: 'àn' },
+        { zh: '并非', vi: 'hoàn toàn không phải', py: 'bìng fēi' },
+        { zh: '奋斗', vi: 'phấn đấu', py: 'fèn dòu' },
+        { zh: '再三', vi: 'nhiều lần', py: 'zài sān' },
+        { zh: '征求', vi: 'hỏi (ý kiến)', py: 'zhēng qiú' },
+        { zh: '一致', vi: 'thống nhất, nhất trí', py: 'yī zhì' },
+        { zh: '迫切', vi: 'bức thiết (gấp)', py: 'pò qiè' },
+        { zh: '进一步', vi: 'thêm 1 bước', py: 'jìn yī bù' },
+        { zh: '提升', vi: 'nâng cao', py: 'tí shēng' },
+        { zh: '业余', vi: 'nghiệp dư', py: 'yè yú' },
+        { zh: '培训', vi: 'bồi dưỡng', py: 'péi xùn' },
+        { zh: '根本', vi: 'hoàn toàn', py: 'gēn běn' },
+        { zh: '多余', vi: 'dư thừa', py: 'duō yú' },
+        { zh: '相对', vi: 'tương đối', py: 'xiāng duì' },
+        { zh: '自由', vi: 'tự do', py: 'zì yóu' },
+        { zh: '辅导', vi: 'phụ đạo', py: 'fǔ dǎo' },
+        { zh: '发表', vi: 'đăng (báo), phát biểu', py: 'fā biǎo' },
+        { zh: '占据', vi: 'chiếm', py: 'zhàn jù' },
+        { zh: '大量', vi: 'số lượng lớn', py: 'dà liàng' },
+        { zh: '说服', vi: 'thuyết phục', py: 'shuō fú' },
+        { zh: '付出', vi: 'bỏ ra, trả giá (tgian, công sức), trả (tiền)', py: 'fù chū' },
+        { zh: '惭愧', vi: 'xấu hổ', py: 'cán kuì' },
+        { zh: '待', vi: 'ở lại', py: 'dài' },
+        { zh: '投入', vi: 'bỏ ra, đưa vào, đầu tư', py: 'tóu rù' },
+        { zh: '成长', vi: 'trưởng thành', py: 'chéng zhǎng' },
+        { zh: '完整', vi: 'hoàn chỉnh', py: 'wán zhěng' },
+        { zh: '话', vi: 'hoá', py: 'huà' },
+        { zh: '调整', vi: 'điều chỉnh', py: 'tiáo zhěng' },
+        { zh: '必然', vi: 'tất nhiên', py: 'bì rán' },
+        { zh: '指出', vi: 'chỉ ra', py: 'zhǐ chū' },
+        { zh: '率', vi: 'tỷ lệ, mức', py: 'lǜ' },
+        { zh: '明显', vi: 'rõ ràng', py: 'míng xiǎn' },
+        { zh: '挑战', vi: 'thách thức', py: 'tiǎo zhàn' },
+        { zh: '青岛', vi: 'Thanh Đảo', py: 'qīng dǎo' },
+        { zh: '广州', vi: 'Quảng Châu', py: 'guǎng zhōu' },
+        { zh: '温柔', vi: 'dịu dàng', py: 'wēn róu' },
+        { zh: '相比', vi: 'so sánh', py: 'xiāng bǐ' },
+        { zh: '记忆', vi: 'ký ức', py: 'jì yì' },
+        { zh: '亮', vi: 'sáng', py: 'liàng' },
+        { zh: '等待', vi: 'chờ đợi', py: 'děng dài' },
+        { zh: '潮湿', vi: 'ẩm thấp', py: 'cháo shī' },
+        { zh: '冒', vi: 'bốc, toát, toả (ra)', py: 'mào' },
+        { zh: '等', vi: 'vân vân', py: 'děng' },
+        { zh: '安慰', vi: 'an ủi', py: 'ān wèi' },
+        { zh: '据说', vi: 'nghe nói', py: 'jù shuō' },
+        { zh: '好奇', vi: 'tò mò', py: 'hào qí' },
+        { zh: '滴', vi: 'giọt', py: 'dī' },
+        { zh: '老实', vi: 'thành thật, thật thà', py: 'lǎo shi' },
+        { zh: '大多数', vi: 'đại đa số', py: 'dà duō shù' },
+        { zh: '痛苦', vi: 'đau khổ', py: 'tòng kǔ' },
+        { zh: '消失', vi: 'biến mất', py: 'xiāo shī' },
+        { zh: '显得', vi: 'rõ ra, có vẻ', py: 'xiǎn de' },
+        { zh: '异常', vi: 'khác thường', py: 'yì cháng' },
+        { zh: '平静', vi: 'bình tĩnh', py: 'píng jìng' },
+        { zh: '有些', vi: 'vài, hơi', py: 'yǒu xiē' },
+        { zh: '湿润', vi: 'ẩm ướt (mát)', py: 'shī rùn' },
+        { zh: '从此', vi: 'từ đó', py: 'cóng cǐ' },
+        { zh: '固定', vi: 'cố định', py: 'gù dìng' },
+        { zh: '同样', vi: 'giống nhau', py: 'tóng yàng' },
+        { zh: '位置', vi: 'vị trí', py: 'wèi zhì' },
+        { zh: '盼望', vi: 'trông đợi', py: 'pàn wàng' },
+        { zh: '随身', vi: 'tuỳ thân', py: 'suí shēn' },
+        { zh: '初', vi: 'đầu, mới', py: 'chū' },
+        { zh: '渐渐', vi: 'từ từ', py: 'jiàn jiàn' },
+        { zh: '疑问', vi: 'hỏi, thắc mắc', py: 'yí wèn' },
+        { zh: '一带', vi: 'vùng, khu vực', py: 'yī dài' },
+        { zh: '说不定', vi: 'không chừng', py: 'shuō bu dìng' },
+        { zh: '实话', vi: 'nói thật', py: 'shí huà' },
+        { zh: '判断', vi: 'phán đoán', py: 'pàn duàn' },
+        { zh: '某', vi: 'nào đó, nọ', py: 'mǒu' },
+        { zh: '之后', vi: 'sau đó', py: 'zhī hòu' },
+        { zh: '结账', vi: 'thanh toán', py: 'jié zhàng' },
+        { zh: '背后', vi: 'sau lưng', py: 'bèi hòu' },
+        { zh: '去世', vi: 'chết', py: 'qù shì' },
+        { zh: '总算', vi: 'cuối cùng', py: 'zǒng suàn' },
+        { zh: '告别', vi: 'từ biệt', py: 'gào bié' },
+        { zh: '分散', vi: 'phân tán', py: 'fēn sàn' },
+        { zh: '寂寞', vi: 'cô đơn', py: 'jì mò' },
+        { zh: '温暖', vi: 'ấm áp', py: 'wēn nuǎn' },
+        { zh: '项', vi: 'điều, mục', py: 'xiàng' },
+        { zh: '成果', vi: 'thành quả', py: 'chéng guǒ' },
+        { zh: '促进', vi: 'thúc đẩy', py: 'cù jìn' },
+        { zh: '加强', vi: 'tăng cường', py: 'jiā qiáng' },
+        { zh: '位于', vi: 'nằm ở', py: 'wèi yú' },
+        { zh: '首', vi: 'đầu, đầu tiên', py: 'shǒu' },
+        { zh: '缩短', vi: 'rút ngắn', py: 'suō duǎn' },
+        { zh: '其', vi: 'của nó, cái đó', py: 'qí' },
+        { zh: '往返', vi: 'đi về, khứ hồi', py: 'wǎng fǎn' },
+        { zh: '截至', vi: 'cho đến', py: 'jié zhì' },
+        { zh: '末', vi: 'cuối', py: 'mò' },
+        { zh: '成', vi: 'phần, 10%', py: 'chéng' },
+        { zh: '居', vi: 'ở, đứng (vị trí nào đó)', py: 'jū' },
+        { zh: '建', vi: 'xây, xây dựng', py: 'jiàn' },
+        { zh: '余', vi: 'hơn', py: 'yú' },
+        { zh: '扫', vi: 'quét', py: 'sǎo' },
+        { zh: '熟练', vi: 'thành thạo', py: 'shú liàn' },
+        { zh: '实用', vi: 'thực tế', py: 'shí yòng' },
+        { zh: '较', vi: 'so với', py: 'jiào' },
+        { zh: '平均', vi: 'chia đều, bình quân', py: 'píng jūn' },
+        { zh: '类型', vi: 'loại hình', py: 'lèi xíng' },
+        { zh: '逐步', vi: 'từng bước', py: 'zhú bù' },
+        { zh: '取代', vi: 'thay thế', py: 'qǔ dài' },
+        { zh: '创造', vi: 'sáng tạo', py: 'chuàng zào' },
+        { zh: '奇迹', vi: 'kỳ tích', py: 'qí jì' },
+        { zh: '品牌', vi: 'nhãn hiệu', py: 'pǐn pái' },
+        { zh: '表明', vi: 'cho thấy', py: 'biǎo míng' },
+        { zh: '营业', vi: 'kinh doanh, mở cửa', py: 'yíng yè' },
+        { zh: '鲜明', vi: 'rõ ràng', py: 'xiān míng' },
+        { zh: '对比', vi: 'so sánh', py: 'duì bǐ' },
+        { zh: '巨大', vi: 'to lớn', py: 'jù dà' },
+        { zh: '冲击', vi: 'tấn công, va chạm', py: 'chōng jī' },
+        { zh: '底', vi: 'cuối', py: 'dǐ' },
+        { zh: '全体', vi: 'toàn thể', py: 'quán tǐ' },
+        { zh: '分布', vi: 'phân bố', py: 'fēn bù' },
+        { zh: '分别', vi: 'lần lượt', py: 'fēn bié' },
+        { zh: '体验', vi: 'trải nghiệm', py: 'tǐ yàn' },
+        { zh: '贡献', vi: 'cống hiến', py: 'gòng xiàn' },
+        { zh: '智慧', vi: 'trí tuệ', py: 'zhì huì' },
+        { zh: '反映', vi: 'phản ánh', py: 'fǎn yìng' },
+        { zh: '成就', vi: 'thành tựu', py: 'chéng jiù' },
+        { zh: '魅力', vi: 'sức hấp dẫn, quyến rũ', py: 'mèi lì' },
+        { zh: '转化', vi: 'chuyển hoá', py: 'zhuǎn huà' },
+        { zh: '侧', vi: 'bên, phía', py: 'cè' },
+        { zh: '求', vi: 'tìm kiếm, đòi hỏi', py: 'qiú' },
+        { zh: '若干', vi: 'vài, một số', py: 'ruò gān' },
+        { zh: '委屈', vi: 'ấm ức', py: 'wěi qū' },
+        { zh: '情景', vi: 'tình cảnh', py: 'qíng jǐng' },
+        { zh: '凶', vi: 'hung dữ', py: 'xiōng' },
+        { zh: '使劲儿', vi: 'ra sức', py: 'shǐ jìn er' },
+        { zh: '冲', vi: 'xông, về phía, với', py: 'chōng' },
+        { zh: '一辈子', vi: 'cả đời', py: 'yī bèi zi' },
+        { zh: '阴影', vi: 'bóng râm', py: 'yīn yǐng' },
+        { zh: '相当', vi: 'khá, tương đối', py: 'xiāng dāng' },
+        { zh: '矛盾', vi: 'mâu thuẫn', py: 'máo dùn' },
+        { zh: '板', vi: 'đơ cái mặt ra', py: 'bǎn' },
+        { zh: '臭', vi: 'thối', py: 'chòu' },
+        { zh: '责备', vi: 'trách móc', py: 'zé bèi' },
+        { zh: '骂', vi: 'chửi', py: 'mà' },
+        { zh: '撒', vi: 'buông, thả', py: 'sā' },
+        { zh: '喊', vi: 'quát, la', py: 'hǎn' },
+        { zh: '猛', vi: 'mạnh, đột ngột', py: 'měng' },
+        { zh: '套', vi: 'bộ (dành cho những vật thành bộ)', py: 'tào' },
+        { zh: '翻', vi: 'lật, úp', py: 'fān' },
+        { zh: '碎', vi: 'vỡ nát', py: 'suì' },
+        { zh: '欢乐', vi: 'vui sướng', py: 'huān lè' },
+        { zh: '气氛', vi: 'bầu không khí', py: 'qì fēn' },
+        { zh: '刻', vi: 'khoảnh khắc, giây phút', py: 'kè' },
+        { zh: '交往', vi: 'qua lại, quan hệ', py: 'jiāo wǎng' },
+        { zh: '地位', vi: 'địa vị', py: 'dì wèi' },
+        { zh: '成员', vi: 'thành viên', py: 'chéng yuán' },
+        { zh: '状态', vi: 'trạng thái', py: 'zhuàng tài' },
+        { zh: '接下来', vi: 'tiếp theo', py: 'jiē xià lái' },
+        { zh: '整个', vi: 'cả', py: 'zhěng gè' },
+        { zh: '临', vi: 'gần, sắp', py: 'lín' },
+        { zh: '难看', vi: 'xấu', py: 'nán kàn' },
+        { zh: '以', vi: 'lấy, với', py: 'yǐ' },
+        { zh: '应当', vi: 'nên', py: 'yīng dāng' },
+        { zh: '给予', vi: 'cho', py: 'jǐ yǔ' },
+        { zh: '摔', vi: 'té, ném', py: 'shuāi' },
+        { zh: '糟糕', vi: 'hỏng bét, tồi tệ', py: 'zāo gāo' },
+        { zh: '表现', vi: 'biểu hiện', py: 'biǎo xiàn' },
+        { zh: '忽视', vi: 'làm lơ', py: 'hū shì' },
+        { zh: '适当', vi: 'thích hợp', py: 'shì dàng' },
+        { zh: '缓和', vi: 'dịu đi', py: 'huǎn hé' },
+        { zh: '如同', vi: 'như thể, giống như', py: 'rú tóng' },
+        { zh: '感染', vi: 'lây nhiễm', py: 'gǎn rǎn' },
+        { zh: '首因', vi: 'hiệu ứng đầu tiên', py: 'shǒu yīn' },
+        { zh: '效应', vi: 'hiệu ứng', py: 'xiào yìng' },
+        { zh: '具有', vi: 'có, mang', py: 'jù yǒu' },
+        { zh: '广大', vi: 'đông đảo', py: 'guǎng dà' },
+        { zh: '日常', vi: 'thường ngày', py: 'rì cháng' },
+        { zh: '阶段', vi: 'giai đoạn', py: 'jiē duàn' },
+        { zh: '事故', vi: 'tai nạn, sự cố', py: 'shì gù' },
+        { zh: '报道', vi: 'báo cáo', py: 'bào dào' },
+        { zh: '部门', vi: 'ban ngành', py: 'bù mén' },
+        { zh: '将', vi: 'sẽ', py: 'jiāng' },
+        { zh: '加以', vi: 'tiến hành (trước 1 ĐT 2 âm tiết)', py: 'jiā yǐ' },
+        { zh: '属于', vi: 'thuộc về', py: 'shǔ yú' },
+        { zh: '承受', vi: 'thừa nhận', py: 'chéng shòu' },
+        { zh: '缓解', vi: 'giảm bớt, dịu đi', py: 'huǎn jiě' },
+        { zh: '一定', vi: 'nhất định', py: 'yī dìng' },
+        { zh: '利', vi: 'lợi', py: 'lì' },
+        { zh: '弊', vi: 'hại', py: 'bì' },
+        { zh: '自觉', vi: 'tự giác', py: 'zì jué' },
+        { zh: '遵守', vi: 'tuân thủ', py: 'zūn shǒu' },
+        { zh: '规则', vi: 'quy tắc', py: 'guī zé' },
+        { zh: '扮演', vi: 'đóng vai', py: 'bàn yǎn' },
+        { zh: '钻', vi: 'chui, luồn', py: 'zuān' },
+        { zh: '抢', vi: 'tranh, giành giật', py: 'qiǎng' },
+        { zh: '违反', vi: 'vi phạm', py: 'wéi fǎn' },
+        { zh: '行为', vi: 'hành vi', py: 'xíng wéi' },
+        { zh: '扰乱', vi: 'quấy rối', py: 'rǎo luàn' },
+        { zh: '秩序', vi: 'trật tự', py: 'zhì xù' },
+        { zh: '抱怨', vi: 'phàn nàn', py: 'bào yuàn' },
+        { zh: '当心', vi: 'cẩn thận, coi chừng', py: 'dāng xīn' },
+        { zh: '观察', vi: 'quan sát', py: 'guān chá' },
+        { zh: '不时', vi: 'thỉnh thoảng', py: 'bù shí' },
+        { zh: '良好', vi: 'tốt lành', py: 'liáng hǎo' },
+        { zh: '区域', vi: 'khu vực, vùng', py: 'qū yù' },
+        { zh: '以致', vi: 'cho nên, dẫn đến (kq xấu)', py: 'yǐ zhì' },
+        { zh: '排', vi: 'hàng, dãy', py: 'pái' },
+        { zh: '残疾', vi: 'tàn tật', py: 'cán jí' },
+        { zh: '挤', vi: 'chen chúc', py: 'jǐ' },
+        { zh: '大大', vi: 'rất nhiều', py: 'dà dà' },
+        { zh: '保障', vi: 'bảo đảm', py: 'bǎo zhàng' },
+        { zh: '系统', vi: 'hệ thống', py: 'xì tǒng' },
+        { zh: '促使', vi: 'thúc đẩy', py: 'cù shǐ' },
+        { zh: '建设', vi: 'xây dựng', py: 'jiàn shè' },
+        { zh: '参与', vi: 'tham dự', py: 'cān yù' },
+        { zh: '发挥', vi: 'phát huy', py: 'fā huī' }
     ];
 
-    // ─── BẢNG PINYIN (tra cứu nhanh, không cần CDN) ───
-    // Tự động tạo từ danh sách từ vựng bằng cách dùng thư viện pinyin-pro nếu có,
-    // nhưng vì để chắc chắn, ta nhúng sẵn map từ bên ngoài.
-    // Ở đây tôi dùng một object đã được tạo từ trước (bạn có thể tự tạo bằng công cụ).
-    // Để đảm bảo luôn có pinyin, tôi tạo map bằng cách dùng một script khác,
-    // nhưng vì không thể chạy script ngoài, tôi sẽ tạo bằng tay một bảng nhỏ?
-    // Thực tế, để tiết kiệm, tôi dùng thư viện pinyin-pro vẫn là cách tốt nhất,
-    // nhưng sửa lại để bắt lỗi và hiển thị thông báo nếu không tải được.
-    // Vì user đã phàn nàn không có pinyin, tôi sẽ dùng một thư viện pinyin đơn giản hơn:
-    // sử dụng một bảng tra cứu có sẵn cho tất cả từ trong danh sách.
-    // Tôi tạo bảng này bằng cách chạy pinyin-pro offline và copy kết quả.
-    // Nhưng ở đây, tôi sẽ sử dụng một cách: nếu thư viện không load, tôi sẽ dùng một bảng dự phòng 
-    // được tạo từ từng từ một bằng cách sử dụng thư viện pinyin có sẵn trong trình duyệt (nếu có).
-    // Tuy nhiên, cách đơn giản nhất là dùng CDN và đảm bảo nó được tải.
-    // Tôi sẽ thay CDN bằng một link dự phòng và thêm thông báo lỗi nếu không load được.
-
-    // Thay vì phức tạp, tôi sẽ dùng CDN của pinyin-pro với async=false và đặt script ở đầu,
-    // nhưng để không ảnh hưởng, tôi sẽ chuyển sang dùng thư viện khác nhẹ hơn:
-    // Sử dụng bảng pinyin có sẵn từ một file JSON nhúng.
-    // Do không thể nhúng toàn bộ bảng lớn, tôi sẽ dùng một giải pháp đơn giản:
-    // Tôi sẽ tự tạo một object chứa pinyin cho từng từ trong VOCAB bằng cách dùng
-    // thư viện pinyin-pro trong môi trường Node và xuất ra, nhưng ở đây không thể.
-    // Vì vậy, tôi sẽ sửa lỗi bằng cách đảm bảo thư viện được tải đúng cách.
-    // Tôi đổi CDN sang unpkg và thêm sự kiện load để khởi tạo game sau khi thư viện sẵn sàng.
-
-    // Trong code dưới đây, tôi sẽ tạo một hàm getPinyin an toàn,
-    // nếu thư viện chưa sẵn sàng, hiển thị "đang tải..." và thử lại sau.
-    // Đồng thời thêm một bảng dự phòng cho một số từ thông dụng (đủ để test).
-    // Nhưng để đáp ứng nhanh, tôi sẽ đưa ra giải pháp cuối cùng:
-    // Sử dụng thư viện pinyin-pro từ CDN, và delay khởi tạo cho đến khi load xong.
-    // Đây là cách làm chuyên nghiệp nhất.
-</script>
-
-<!-- Load thư viện pinyin-pro với fallback -->
-<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.19.6/dist/pinyin-pro.min.js" 
-        onload="initGame()" 
-        onerror="alert('Không thể tải thư viện Pinyin. Vui lòng kiểm tra kết nối mạng.')">
-</script>
-
-<script>
-    // Hàm khởi tạo game (gọi khi thư viện pinyin đã load)
-    function initGame() {
-        // ─── GAME STATE ───
-        const state = {
+    // ─── GAME ───
+    (function() {
+        var state = {
             words: [],
             currentIndex: 0,
             score: 0,
@@ -565,32 +699,31 @@
             isAnswered: false,
         };
 
-        // DOM refs
-        const wordDisplay = document.getElementById('wordDisplay');
-        const pinyinDisplay = document.getElementById('pinyinDisplay');
-        const hintDisplay = document.getElementById('hintDisplay');
-        const answerInput = document.getElementById('answerInput');
-        const submitBtn = document.getElementById('submitBtn');
-        const hintBtn = document.getElementById('hintBtn');
-        const skipBtn = document.getElementById('skipBtn');
-        const resetBtn = document.getElementById('resetBtn');
-        const feedback = document.getElementById('feedback');
-        const scoreDisplay = document.getElementById('scoreDisplay');
-        const progressFill = document.getElementById('progressFill');
-        const progressLabel = document.getElementById('progressLabel');
-        const correctCountEl = document.getElementById('correctCount');
-        const wrongCountEl = document.getElementById('wrongCount');
+        var wordDisplay = document.getElementById('wordDisplay');
+        var pinyinDisplay = document.getElementById('pinyinDisplay');
+        var hintDisplay = document.getElementById('hintDisplay');
+        var answerInput = document.getElementById('answerInput');
+        var submitBtn = document.getElementById('submitBtn');
+        var hintBtn = document.getElementById('hintBtn');
+        var skipBtn = document.getElementById('skipBtn');
+        var resetBtn = document.getElementById('resetBtn');
+        var feedback = document.getElementById('feedback');
+        var scoreDisplay = document.getElementById('scoreDisplay');
+        var progressFill = document.getElementById('progressFill');
+        var progressLabel = document.getElementById('progressLabel');
+        var correctCountEl = document.getElementById('correctCount');
+        var wrongCountEl = document.getElementById('wrongCount');
 
-        // ─── HELPERS ───
         function normalize(s) {
             return s.trim().toLowerCase().replace(/\s+/g, ' ');
         }
 
         function splitMeanings(vi) {
-            const parts = vi.split(/[,，、/;；]/).map(s => s.trim()).filter(Boolean);
-            const expanded = [];
-            for (const p of parts) {
-                const m = p.match(/^([^()]+)/);
+            var parts = vi.split(/[,，、/;；]/).map(function(s) { return s.trim(); }).filter(Boolean);
+            var expanded = [];
+            for (var i = 0; i < parts.length; i++) {
+                var p = parts[i];
+                var m = p.match(/^([^()]+)/);
                 if (m) expanded.push(m[1].trim());
                 expanded.push(p);
             }
@@ -598,14 +731,18 @@
         }
 
         function isCorrect(input, vi) {
-            const normalizedInput = normalize(input);
+            var normalizedInput = normalize(input);
             if (!normalizedInput) return false;
-            const candidates = splitMeanings(vi);
-            const unique = [...new Set(candidates)];
-            for (const cand of unique) {
+            var candidates = splitMeanings(vi);
+            var unique = [];
+            for (var i = 0; i < candidates.length; i++) {
+                if (unique.indexOf(candidates[i]) === -1) unique.push(candidates[i]);
+            }
+            for (var j = 0; j < unique.length; j++) {
+                var cand = unique[j];
                 if (normalizedInput === cand) return true;
-                if (cand.length > 2 && normalizedInput.includes(cand)) return true;
-                if (normalizedInput.length > 2 && cand.includes(normalizedInput)) return true;
+                if (cand.length > 2 && normalizedInput.indexOf(cand) !== -1) return true;
+                if (normalizedInput.length > 2 && cand.indexOf(normalizedInput) !== -1) return true;
             }
             return false;
         }
@@ -614,21 +751,8 @@
             return state.words[state.currentIndex] || null;
         }
 
-        // ─── PINYIN (sử dụng thư viện đã load) ───
-        function getPinyin(zh) {
-            if (typeof pinyin === 'function') {
-                try {
-                    return pinyin(zh, { toneType: 'symbol' }).join(' ');
-                } catch (e) {
-                    return '';
-                }
-            }
-            return '';
-        }
-
-        // ─── UI UPDATE ───
         function renderWord() {
-            const word = getCurrentWord();
+            var word = getCurrentWord();
             if (!word) {
                 wordDisplay.textContent = '🎉 Hoàn thành!';
                 pinyinDisplay.textContent = '';
@@ -642,8 +766,8 @@
             void wordDisplay.offsetWidth;
             wordDisplay.classList.add('pop');
 
-            const py = getPinyin(word.zh);
-            pinyinDisplay.textContent = py || '(không có pinyin)';
+            // Hiển thị pinyin từ dữ liệu hardcode
+            pinyinDisplay.textContent = word.py || '';
 
             hintDisplay.textContent = '✍️ Nhập nghĩa tiếng Việt';
             answerInput.disabled = false;
@@ -654,11 +778,11 @@
         }
 
         function updateProgress() {
-            const total = state.words.length;
-            const done = state.currentIndex;
-            const pct = total > 0 ? Math.min(100, (done / total) * 100) : 0;
+            var total = state.words.length;
+            var done = state.currentIndex;
+            var pct = total > 0 ? Math.min(100, (done / total) * 100) : 0;
             progressFill.style.width = pct + '%';
-            progressLabel.textContent = `${done} / ${total}`;
+            progressLabel.textContent = done + ' / ' + total;
         }
 
         function updateStats() {
@@ -667,18 +791,17 @@
             wrongCountEl.textContent = state.wrongCount;
         }
 
-        function setFeedback(message, type, extra = '') {
+        function setFeedback(message, type, extra) {
             feedback.className = 'feedback';
             if (type) feedback.classList.add(type);
-            let emoji = '✏️';
+            var emoji = '✏️';
             if (type === 'correct') emoji = '🎉';
             else if (type === 'wrong') emoji = '😅';
-            let html = `<span class="fb-emoji">${emoji}</span> ${message}`;
-            if (extra) html += ` <span class="fb-answer">${extra}</span>`;
+            var html = '<span class="fb-emoji">' + emoji + '</span> ' + message;
+            if (extra) html += ' <span class="fb-answer">' + extra + '</span>';
             feedback.innerHTML = html;
         }
 
-        // ─── GAME LOGIC ───
         function nextWord() {
             state.currentIndex++;
             updateProgress();
@@ -699,10 +822,10 @@
                 setFeedback('⏳ Bạn đã trả lời từ này rồi, hãy sang từ tiếp theo.', '');
                 return;
             }
-            const word = getCurrentWord();
+            var word = getCurrentWord();
             if (!word) return;
 
-            const input = answerInput.value.trim();
+            var input = answerInput.value.trim();
             if (!input) {
                 setFeedback('✍️ Vui lòng nhập câu trả lời!', '');
                 return;
@@ -714,9 +837,9 @@
                 state.totalAnswered += 1;
                 state.isAnswered = true;
                 updateStats();
-                setFeedback('✅ Chính xác!', 'correct', `👉 ${word.vi}`);
+                setFeedback('✅ Chính xác!', 'correct', '👉 ' + word.vi);
                 spawnConfetti();
-                setTimeout(() => {
+                setTimeout(function() {
                     if (state.currentIndex < state.words.length - 1) nextWord();
                     else nextWord();
                 }, 900);
@@ -726,10 +849,10 @@
                 state.totalAnswered += 1;
                 state.isAnswered = true;
                 updateStats();
-                setFeedback('❌ Sai rồi!', 'wrong', `👉 ${word.vi}`);
+                setFeedback('❌ Sai rồi!', 'wrong', '👉 ' + word.vi);
                 wordDisplay.classList.add('shake');
-                setTimeout(() => wordDisplay.classList.remove('shake'), 500);
-                setTimeout(() => {
+                setTimeout(function() { wordDisplay.classList.remove('shake'); }, 500);
+                setTimeout(function() {
                     if (state.currentIndex < state.words.length - 1) nextWord();
                     else nextWord();
                 }, 1600);
@@ -739,46 +862,48 @@
         function handleSkip() {
             if (state.isAnswered) {
                 setFeedback('⏳ Bạn đã trả lời rồi, chuyển tiếp thôi.', '');
-                setTimeout(() => {
+                setTimeout(function() {
                     if (state.currentIndex < state.words.length - 1) nextWord();
                     else nextWord();
                 }, 400);
                 return;
             }
-            const word = getCurrentWord();
+            var word = getCurrentWord();
             if (!word) return;
             state.score -= 1;
             state.wrongCount += 1;
             state.totalAnswered += 1;
             state.isAnswered = true;
             updateStats();
-            setFeedback('⏭ Bỏ qua', 'wrong', `👉 ${word.vi}`);
+            setFeedback('⏭ Bỏ qua', 'wrong', '👉 ' + word.vi);
             wordDisplay.classList.add('shake');
-            setTimeout(() => wordDisplay.classList.remove('shake'), 400);
-            setTimeout(() => {
+            setTimeout(function() { wordDisplay.classList.remove('shake'); }, 400);
+            setTimeout(function() {
                 if (state.currentIndex < state.words.length - 1) nextWord();
                 else nextWord();
             }, 1200);
         }
 
         function handleHint() {
-            const word = getCurrentWord();
+            var word = getCurrentWord();
             if (!word) return;
             if (state.isAnswered) {
-                setFeedback(`💡 Đáp án: ${word.vi}`, '');
+                setFeedback('💡 Đáp án: ' + word.vi, '');
                 return;
             }
-            const vi = word.vi;
-            const firstPart = vi.split(/[,，、/;；]/)[0].trim();
-            const hint = firstPart.length > 6 ? firstPart.slice(0, 6) + '…' : firstPart;
-            setFeedback(`💡 Gợi ý: "${hint}"`, '');
+            var vi = word.vi;
+            var firstPart = vi.split(/[,，、/;；]/)[0].trim();
+            var hint = firstPart.length > 6 ? firstPart.slice(0, 6) + '…' : firstPart;
+            setFeedback('💡 Gợi ý: "' + hint + '"', '');
         }
 
         function resetGame() {
-            const shuffled = [...VOCAB];
-            for (let i = shuffled.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            var shuffled = VOCAB.slice();
+            for (var i = shuffled.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = shuffled[i];
+                shuffled[i] = shuffled[j];
+                shuffled[j] = temp;
             }
             state.words = shuffled;
             state.currentIndex = 0;
@@ -796,11 +921,10 @@
             answerInput.focus();
         }
 
-        // ─── CONFETTI ───
         function spawnConfetti() {
-            const colors = ['#e67e22', '#c0392b', '#f1c40f', '#2ecc71', '#3498db', '#9b59b6'];
-            for (let i = 0; i < 18; i++) {
-                const dot = document.createElement('div');
+            var colors = ['#e67e22', '#c0392b', '#f1c40f', '#2ecc71', '#3498db', '#9b59b6'];
+            for (var i = 0; i < 18; i++) {
+                var dot = document.createElement('div');
                 dot.className = 'confetti-dot';
                 dot.style.background = colors[Math.floor(Math.random() * colors.length)];
                 dot.style.left = (20 + Math.random() * 60) + 'vw';
@@ -809,12 +933,12 @@
                 dot.style.height = dot.style.width;
                 dot.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
                 document.body.appendChild(dot);
-                setTimeout(() => dot.remove(), 800);
+                setTimeout(function() { dot.remove(); }, 800);
             }
         }
 
-        // ─── EVENTS ───
-        answerInput.addEventListener('keydown', (e) => {
+        // ─── Sự kiện ───
+        answerInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 submitBtn.click();
@@ -826,28 +950,9 @@
         skipBtn.addEventListener('click', handleSkip);
         resetBtn.addEventListener('click', resetGame);
 
-        // ─── START ───
+        // ─── Khởi động ───
         resetGame();
-    }
-
-    // Nếu thư viện pinyin-pro đã load trước khi script này chạy (do cache),
-    // thì gọi initGame ngay, nếu không thì chờ sự kiện load.
-    if (typeof pinyin === 'function') {
-        initGame();
-    } else {
-        window.addEventListener('load', function() {
-            // Kiểm tra lại sau khi load
-            if (typeof pinyin === 'function') {
-                initGame();
-            } else {
-                // Vẫn khởi tạo nhưng không có pinyin (hiển thị thông báo)
-                // Ta sẽ tạo một hàm pinyin giả để không bị lỗi
-                window.pinyin = function(text) { return text.split('').map(() => ''); };
-                initGame();
-                document.getElementById('pinyinDisplay').textContent = '⚠️ Không tải được pinyin, kiểm tra mạng.';
-            }
-        });
-    }
+    })();
 </script>
 </body>
 </html>
