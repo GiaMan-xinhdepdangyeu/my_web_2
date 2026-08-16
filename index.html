@@ -1,795 +1,1094 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trắc nghiệm Đất Nước Học – Dữ liệu thật</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luyện từ vựng Trung - Việt</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* ── Reset & base ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
-            background: #f0f2f5;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            background: radial-gradient(ellipse at 50% 30%, #2d1b1b, #0d0808);
             padding: 20px;
         }
-        .container {
-            max-width: 820px;
+
+        /* ── Main card ── */
+        .game-container {
             width: 100%;
-            background: #fff;
-            border-radius: 32px;
-            box-shadow: 0 12px 48px rgba(0,0,0,0.12);
-            padding: 28px 30px 36px;
+            max-width: 580px;
+            background: rgba(255, 248, 240, 0.96);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 40px 32px 36px;
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(255, 200, 150, 0.15) inset;
+            transition: transform 0.25s ease;
+            position: relative;
+            overflow: hidden;
         }
-        header {
+
+        .game-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 70% 20%, rgba(255, 120, 80, 0.06), transparent 60%);
+            pointer-events: none;
+        }
+
+        /* ── Header ── */
+        .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 20px;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 16px;
-            border-bottom: 2px solid #e8ecf0;
-            padding-bottom: 14px;
+            gap: 10px;
         }
-        header h1 {
-            font-size: 24px;
+
+        .title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title-group h1 {
+            font-size: 20px;
             font-weight: 700;
-            color: #0b2a44;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #c0392b, #e67e22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
-        header h1 small {
-            font-size: 15px;
-            font-weight: 400;
-            color: #5a6f82;
-            margin-left: 8px;
-        }
-        .score-box {
-            background: #0b2a44;
+
+        .title-group .badge {
+            background: #e67e22;
             color: #fff;
-            padding: 6px 24px;
-            border-radius: 40px;
+            font-size: 11px;
             font-weight: 700;
+            padding: 2px 12px;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+            -webkit-text-fill-color: #fff;
+        }
+
+        .score-box {
+            background: rgba(0, 0, 0, 0.06);
+            padding: 6px 18px 6px 16px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 18px;
+            color: #2d1b1b;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .score-box span:first-child {
             font-size: 20px;
         }
-        .score-box span { margin: 0 2px; }
 
-        .subinfo {
-            background: #f7f9fc;
-            padding: 10px 18px;
-            border-radius: 16px;
-            border-left: 5px solid #0b2a44;
-            font-size: 14px;
-            color: #2c3e50;
-            margin-bottom: 20px;
+        .score-box .score-num {
+            min-width: 36px;
+            text-align: center;
         }
 
+        /* ── Progress bar ── */
         .progress-wrap {
+            margin-bottom: 22px;
             display: flex;
             align-items: center;
             gap: 14px;
-            margin-bottom: 22px;
         }
-        .progress-bar {
+
+        .progress-track {
             flex: 1;
-            height: 8px;
-            background: #e1e6ec;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.08);
             border-radius: 20px;
             overflow: hidden;
+            position: relative;
         }
+
         .progress-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #0b2a44, #2d6a9f);
-            transition: width 0.3s;
+            background: linear-gradient(90deg, #e67e22, #c0392b);
+            border-radius: 20px;
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .progress-text {
+
+        .progress-label {
+            font-size: 14px;
             font-weight: 600;
-            color: #0b2a44;
-            font-size: 15px;
-            min-width: 60px;
+            color: #5d3a2a;
+            white-space: nowrap;
+            min-width: 70px;
             text-align: right;
         }
 
-        .question-card {
-            background: #f9fcff;
-            border-radius: 24px;
-            padding: 24px 26px 20px;
-            border: 1px solid #e9edf4;
-            margin-bottom: 20px;
-        }
-        .q-number {
-            display: inline-block;
-            background: #0b2a44;
-            color: #fff;
-            font-weight: 600;
-            font-size: 13px;
-            padding: 2px 16px;
-            border-radius: 30px;
-            margin-bottom: 10px;
-        }
-        .q-text {
-            font-size: 18px;
-            font-weight: 600;
-            color: #0b1e2f;
-            line-height: 1.5;
-            margin-bottom: 6px;
-        }
-        .q-source {
-            font-size: 13px;
-            color: #6b7f94;
-            margin-bottom: 16px;
-            border-bottom: 1px dashed #dce3ec;
-            padding-bottom: 10px;
-            font-style: italic;
+        /* ── Word display ── */
+        .word-section {
+            text-align: center;
+            margin: 12px 0 28px;
+            padding: 12px 0 6px;
+            position: relative;
         }
 
-        .options {
+        .word-chinese {
+            font-size: 64px;
+            font-weight: 700;
+            color: #1f0f0a;
+            letter-spacing: 4px;
+            line-height: 1.2;
+            transition: transform 0.2s ease;
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+        }
+
+        .word-chinese.pop {
+            animation: popWord 0.35s ease;
+        }
+
+        @keyframes popWord {
+            0% {
+                transform: scale(0.7);
+                opacity: 0.3;
+            }
+            60% {
+                transform: scale(1.08);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .word-hint {
+            font-size: 14px;
+            color: #8a6b5a;
+            margin-top: 6px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        /* ── Input & actions ── */
+        .input-group {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-        }
-        .option {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            background: #fff;
-            border: 2px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 12px 18px;
-            cursor: pointer;
-            transition: 0.15s;
-            font-size: 15px;
-            font-weight: 500;
-            color: #1a2a3a;
-        }
-        .option:hover:not(.disabled) {
-            border-color: #8ab4d8;
-            background: #f4f9ff;
-        }
-        .option .letter {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: #eef2f8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: #0b2a44;
-            flex-shrink: 0;
-            font-size: 14px;
-        }
-        .option.correct {
-            border-color: #1a8b4c;
-            background: #e5f6ec;
-        }
-        .option.correct .letter {
-            background: #1a8b4c;
-            color: #fff;
-        }
-        .option.wrong {
-            border-color: #b13e3e;
-            background: #fdeaea;
-        }
-        .option.wrong .letter {
-            background: #b13e3e;
-            color: #fff;
-        }
-        .option.show-correct {
-            border-color: #1a8b4c;
-            background: #e5f6ec;
-        }
-        .option.show-correct .letter {
-            background: #1a8b4c;
-            color: #fff;
-        }
-        .option.disabled {
-            cursor: default;
-            opacity: 0.85;
+            gap: 12px;
+            margin: 10px 0 14px;
         }
 
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-row input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid rgba(0, 0, 0, 0.06);
+            border-radius: 30px;
+            font-size: 18px;
+            background: #fffdfa;
+            color: #1f0f0a;
+            outline: none;
+            transition: border 0.25s, box-shadow 0.25s;
+            font-weight: 500;
+        }
+
+        .input-row input:focus {
+            border-color: #e67e22;
+            box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.15);
+        }
+
+        .input-row input::placeholder {
+            color: #b99a88;
+            font-weight: 400;
+            font-size: 16px;
+        }
+
+        .input-row button {
+            padding: 16px 28px;
+            border: none;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.25s;
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(211, 84, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .input-row button:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 8px 24px rgba(211, 84, 0, 0.35);
+        }
+
+        .input-row button:active {
+            transform: scale(0.96);
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-row button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            background: rgba(0, 0, 0, 0.04);
+            color: #4d3428;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-row button:hover {
+            background: rgba(0, 0, 0, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .action-row button.hint-btn {
+            background: rgba(230, 126, 34, 0.10);
+            color: #b85e1a;
+        }
+        .action-row button.hint-btn:hover {
+            background: rgba(230, 126, 34, 0.20);
+        }
+
+        .action-row button.skip-btn {
+            background: rgba(200, 60, 60, 0.08);
+            color: #a04040;
+        }
+        .action-row button.skip-btn:hover {
+            background: rgba(200, 60, 60, 0.16);
+        }
+
+        /* ── Feedback ── */
         .feedback {
             margin-top: 16px;
-            padding: 12px 18px;
-            border-radius: 14px;
-            font-weight: 500;
-            font-size: 15px;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            line-height: 1.5;
-        }
-        .feedback.correct {
-            display: flex;
-            background: #e5f6ec;
-            color: #0f5c32;
-            border-left: 5px solid #1a8b4c;
-        }
-        .feedback.wrong {
-            display: flex;
-            background: #fdeaea;
-            color: #8f2a2a;
-            border-left: 5px solid #b13e3e;
-        }
-        .feedback .bold-answer {
-            font-weight: 700;
-            background: rgba(0,0,0,0.06);
-            padding: 1px 12px;
-            border-radius: 8px;
-        }
-
-        .actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 8px;
-        }
-        .btn {
-            border: none;
-            background: #e2e8f0;
-            padding: 10px 28px;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 15px;
-            color: #1a2a3a;
-            cursor: pointer;
-            transition: 0.15s;
-        }
-        .btn-primary {
-            background: #0b2a44;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(11,42,68,0.25);
-        }
-        .btn-primary:hover:not(:disabled) {
-            background: #061d30;
-            transform: translateY(-2px);
-        }
-        .btn-primary:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #cbd5e1;
-        }
-        .btn-outline:hover {
-            background: #f1f5f9;
-            border-color: #94a3b8;
-        }
-
-        .result-screen {
-            text-align: center;
-            padding: 20px 10px;
-        }
-        .result-screen .big-icon { font-size: 68px; margin-bottom: 6px; }
-        .result-screen h2 { font-size: 28px; color: #0b1e2f; }
-        .result-screen .score-final {
-            font-size: 48px;
-            font-weight: 800;
-            color: #0b2a44;
-            background: #eef4fc;
-            display: inline-block;
-            padding: 4px 40px;
-            border-radius: 60px;
-            margin: 12px 0 8px;
-        }
-        .result-screen .stats {
-            display: flex;
-            justify-content: center;
-            gap: 32px;
-            flex-wrap: wrap;
-            margin: 16px 0 24px;
-        }
-        .result-screen .stats div { font-size: 15px; color: #475569; }
-        .result-screen .stats strong { font-size: 24px; display: block; color: #0b1e2f; }
-        .result-screen .stats .correct-stat strong { color: #1a8b4c; }
-        .result-screen .stats .wrong-stat strong { color: #b13e3e; }
-        .btn-restart {
-            background: #0b2a44;
-            color: #fff;
-            padding: 12px 44px;
-            border-radius: 40px;
-            font-weight: 700;
+            padding: 14px 20px;
+            border-radius: 30px;
             font-size: 17px;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 16px rgba(11,42,68,0.25);
-            transition: 0.15s;
-        }
-        .btn-restart:hover {
-            background: #061d30;
-            transform: translateY(-2px);
-        }
-
-        .footer {
-            margin-top: 22px;
-            font-size: 13px;
-            color: #6b7f94;
+            font-weight: 600;
             text-align: center;
-            border-top: 1px solid #e9edf4;
-            padding-top: 16px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid transparent;
         }
-        .footer strong { color: #0b2a44; }
 
-        @media (max-width: 600px) {
-            .container { padding: 18px 14px 24px; }
-            header h1 { font-size: 19px; }
-            .score-box { font-size: 17px; padding: 4px 16px; }
-            .q-text { font-size: 16px; }
-            .option { font-size: 14px; padding: 10px 14px; }
-            .option .letter { width: 28px; height: 28px; font-size: 13px; }
-            .btn { padding: 8px 20px; font-size: 14px; }
+        .feedback.correct {
+            background: rgba(46, 204, 113, 0.12);
+            border-color: rgba(46, 204, 113, 0.30);
+            color: #1a7a4a;
+        }
+
+        .feedback.wrong {
+            background: rgba(231, 76, 60, 0.10);
+            border-color: rgba(231, 76, 60, 0.25);
+            color: #a93226;
+        }
+
+        .feedback .fb-emoji {
+            font-size: 26px;
+        }
+        .feedback .fb-answer {
+            font-weight: 400;
+            color: #4d3428;
+            background: rgba(0, 0, 0, 0.04);
+            padding: 2px 16px;
+            border-radius: 40px;
+            font-size: 16px;
+        }
+
+        /* ── Reset / stats ── */
+        .footer-stats {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #8a6b5a;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+            padding-top: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .footer-stats .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-stats .stat-item strong {
+            color: #4d3428;
+        }
+
+        .reset-btn {
+            background: none;
+            border: none;
+            color: #8a6b5a;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 30px;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .reset-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: #4d3428;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 500px) {
+            .game-container {
+                padding: 28px 18px 26px;
+                border-radius: 32px;
+            }
+            .word-chinese {
+                font-size: 48px;
+            }
+            .input-row input {
+                font-size: 16px;
+                padding: 14px 16px;
+            }
+            .input-row button {
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+            .title-group h1 {
+                font-size: 17px;
+            }
+            .score-box {
+                font-size: 16px;
+                padding: 4px 14px 4px 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .word-chinese {
+                font-size: 38px;
+            }
+            .input-row {
+                flex-wrap: wrap;
+            }
+            .input-row button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ── Shake animation for wrong ── */
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-10px);
+            }
+            40% {
+                transform: translateX(10px);
+            }
+            60% {
+                transform: translateX(-6px);
+            }
+            80% {
+                transform: translateX(6px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+
+        /* ── Confetti tiny dots for correct ── */
+        @keyframes confettiPop {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+        .confetti-dot {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: confettiPop 0.7s ease forwards;
         }
     </style>
 </head>
 <body>
-    <div class="container" id="app">
-        <header>
-            <h1>🏮 Đất Nước Học <small>dữ liệu thật</small></h1>
-            <div class="score-box">🎯 <span id="scoreDisplay">0</span></div>
-        </header>
 
-        <div class="subinfo">
-            📘 <strong>100% từ file PDF</strong> – toàn bộ câu hỏi và đáp án được trích xuất trực tiếp, không dùng dữ liệu ảo.
+    <div class="game-container" id="app">
+        <!-- Header -->
+        <div class="header">
+            <div class="title-group">
+                <h1>📚 Trung · Việt</h1>
+                <span class="badge">từ vựng</span>
+            </div>
+            <div class="score-box">
+                <span>⭐</span>
+                <span class="score-num" id="scoreDisplay">0</span>
+            </div>
         </div>
 
+        <!-- Progress -->
         <div class="progress-wrap">
-            <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-            <div class="progress-text" id="progressText">0 / 0</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-label" id="progressLabel">0 / 0</span>
         </div>
 
-        <div id="gameArea"></div>
+        <!-- Word -->
+        <div class="word-section">
+            <div class="word-chinese" id="wordDisplay">—</div>
+            <div class="word-hint" id="hintDisplay">Nhập nghĩa tiếng Việt</div>
+        </div>
 
-        <div class="footer">
-            ✅ <strong>Đáp án in đậm</strong> · Tổng hợp từ bài trắc nghiệm Đất Nước Học
+        <!-- Input -->
+        <div class="input-group">
+            <div class="input-row">
+                <input
+                type="text"
+                id="answerInput"
+                placeholder="Nghĩa là …"
+                autofocus
+                />
+                <button id="submitBtn">✔ Kiểm tra</button>
+            </div>
+            <div class="action-row">
+                <button class="hint-btn" id="hintBtn">💡 Gợi ý</button>
+                <button class="skip-btn" id="skipBtn">⏭ Bỏ qua</button>
+            </div>
+        </div>
+
+        <!-- Feedback -->
+        <div class="feedback" id="feedback">
+            <span>✏️</span> Hãy nhập câu trả lời của bạn
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-stats">
+            <span class="stat-item">
+                ✅ Đúng: <strong id="correctCount">0</strong>
+            </span>
+            <span class="stat-item">
+                ❌ Sai: <strong id="wrongCount">0</strong>
+            </span>
+            <button class="reset-btn" id="resetBtn">⟳ Bắt đầu lại</button>
         </div>
     </div>
 
     <script>
-        // ================================================================
-        // DỮ LIỆU THẬT – TRÍCH TỪ FILE "Đất Nước Học.pdf"
-        // Mỗi câu: { question, options, correct (index), source (ghi chú) }
-        // Đáp án đúng được đánh dấu bằng chỉ số index (0-based)
-        // ================================================================
-        const questions = [
-            // 1–10
-            { q: '中国的 分成3个阶梯。', opts: ['面积', '河流', '地势', '海岛'], ans: 2, note: 'Trang 1' },
-            { q: '中国的主要粮食作物有水稻、小麦、玉米和', opts: ['绿豆', '红豆', '黑豆', '黄豆'], ans: 3, note: 'Trang 1' },
-            { q: '中国的地形分成 个阶梯。', opts: ['6', '5', '3', '4'], ans: 2, note: 'Trang 1' },
-            { q: '中国的少数民族分布地区广大，约占全国总面积的64%，主要分布在内蒙古、新疆、广西、宁夏、西藏、青海、甘肃、___、广东、辽宁、黑龙江等省、自治区。', opts: ['云南', '北京', '广州', '上海'], ans: 0, note: 'Trang 1' },
-            { q: '中国的计划生育目的为控制人口数量和提高人口 ___ 两个方面。', opts: ['素质', '质量', '数量', '健康'], ans: 0, note: 'Trang 1' },
-            { q: '中国的边界线长约22800公里，周围与 ___ 个国家接壤。', opts: ['11', '12', '10', '14'], ans: 3, note: 'Trang 1' },
-            { q: '中国规定：首都北京所在时区（东8时区）的标准时为全国统一时间，称为___时间。', opts: ['国际', '国家', '北京', '中国'], ans: 2, note: 'Trang 1' },
-            { q: '中国面积约 ___ 万平方公里，排在世界第 ___ 位。', opts: ['690、3', '960、1', '960、3', '690、2'], ans: 2, note: 'Trang 1' },
-            { q: '俗话说：“上有天堂，下有苏杭”。“苏杭”分别是指 ___ 和 ___。', opts: ['桂林、杭州', '北京、上海', '苏州、桂林', '苏州、杭州'], ans: 3, note: 'Trang 1' },
-            { q: '关于中国人口的地理分布，哪个是正确的？', opts: ['南多北少', '北多南少', '西多东少', '东多西少'], ans: 3, note: 'Trang 1' },
-            // 11–20
-            { q: '各少数民族的风俗习惯大不一样，比如，回族、维吾尔族禁忌吃 ___。', opts: ['鸡鸭肉', '猪肉', '牛肉', '羊肉'], ans: 1, note: 'Trang 1' },
-            { q: '在55个少数民族中，除了回族、满族，其余53个民族都有自己的 ___，但是只有一部分有自己的文字。', opts: ['语言', '历史', '文化', '风俗习惯'], ans: 0, note: 'Trang 1' },
-            { q: '在中国的各种地形当中，哪个部分的比例最大？', opts: ['丘陵', '山地', '平原', '盆地'], ans: 1, note: 'Trang 1' },
-            { q: '少数民族中，人口最多的是 ___，有约1500多万人，人口最少的是珞巴族。', opts: ['藏族', '壮族', '回族', '蒙古族'], ans: 1, note: 'Trang 2' },
-            { q: '少生就是一对夫妇只生一个孩子，这个政策是从 ___ 年开始实行的。', opts: ['1972', '1980', '1971', '1981'], ans: 1, note: 'Trang 2' },
-            { q: '按照现行中国婚姻法的规定，中国男性公民的结婚年龄为 ___ 周岁，女性公民的结婚年龄为 ___ 周岁。', opts: ['20/22', '18/18', '20/20', '18/20'], ans: 0, note: 'Trang 2' },
-            { q: '据1990年全国人口调查，男女比例不平衡，', opts: ['女性比男性多', '男性比女性多', '女生比男生多', '男生比女生多'], ans: 1, note: 'Trang 2' },
-            { q: '据1990年全国的人口调查，男女比例不平衡，___ 占48.4%、___ 占51.96%。', opts: ['老年人、年轻人', '年轻人、老年人', '男、女', '女、男'], ans: 3, note: 'Trang 2' },
-            { q: '熊猫是中国的 ___，它的栖息为 ___。', opts: ['宝物/台湾', '国宝/四川', '动物/天津', '宝贵/桂林'], ans: 1, note: 'Trang 2' },
-            { q: '现在的中华民族包括 ___ 个民族，数量最多是汉族，占全国人口90%以上。', opts: ['55', '53', '54', '56'], ans: 3, note: 'Trang 2' },
-            // 21–30
-            { q: '除了汉族以外还有 ___ 个少数民族。', opts: ['53', '56', '54', '55'], ans: 3, note: 'Trang 2' },
-            { q: '青藏高原地区有喜马拉雅山上的珠穆朗玛峰，海拔8846米，是世界上最高峰，被称为“世界___”。', opts: ['屋脊', '冰山', '冰川', '圣地'], ans: 0, note: 'Trang 2' },
-            { q: '中国五大传统民居指的是北京四合院、西北窑洞、蒙古包、傣族竹楼和客家土楼。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 2 (đúng)' },
-            { q: '道教是由春秋时期的老子创立的。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 2' },
-            { q: '中国共产党是中华人民共和国唯一的党派。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 2' },
-            { q: '中国除了天然河流外，还有许多人工开凿的运河，北京运河是世界上开凿最早、最长的运河，全长1801公里。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 2 (phải là京杭大运河)' },
-            { q: '在奴隶社会的商朝代出现了知识分子，他们的能力为（）', opts: ['懂天文、宇宙…', '有权利', '有体力'], ans: 0, note: 'Trang 2' },
-            { q: '旧中国是个农业国，工业极其落后。新中国成立后，工业是发展国民 ___ 的重点。', opts: ['经济', '行业', '生活', '文明'], ans: 0, note: 'Trang 2' },
-            { q: '在中国的封建皇朝之中，对中国文化有很大的贡献是，代表的是李白、杜甫大诗人。', opts: ['唐朝', '汉朝', '明朝'], ans: 0, note: 'Trang 3' },
-            { q: '中国朝鲜族人文化特色，最有名的是（）。', opts: ['长鼓舞', '孔雀舞', '芦笙舞'], ans: 0, note: 'Trang 3' },
-            // 31–40
-            { q: '汉武帝统治是最强的时期，他打通了去西域的路，这条路被称为“___”。', opts: ['黄金之路', '丝绸之路', '伟大之路'], ans: 1, note: 'Trang 3' },
-            { q: '1206年，北方蒙古族成吉思汗打败了周围的国家。1271年，他的 ___ 忽必烈建了元朝。', opts: ['孩子', '孙子', '父亲'], ans: 1, note: 'Trang 3' },
-            { q: '关于中国少数民族的文化艺术，下面哪个正确？', opts: ['都善于歌舞', '经济发达、生活繁荣', '都有自己的文字'], ans: 0, note: 'Trang 3' },
-            { q: '新中国的政治体制有三个根本制度，一是人民代表大会制度，二是共产党领导下的多党合作制度，三是 ___ 制度。', opts: ['经济协商', '政治协商', '外贸协商', '政治指导'], ans: 1, note: 'Trang 3' },
-            { q: '中国古代历史经过（）个社会制度。', opts: ['3', '4', '5'], ans: 2, note: 'Trang 3 (原始、奴隶、封建、半殖民地半封建、社会主义)' },
-            { q: '中华人民共和国是工人阶级领导的、以 ___ 联盟为基础的人民民主专政的社会主义国家。', opts: ['工人', '人民', '工农联盟', '领导'], ans: 2, note: 'Trang 3' },
-            { q: '原始社会经历过两个时期，为（）。', opts: ['旧石器和新石器', '猿人和现代人', '母系氏族和父系氏族'], ans: 2, note: 'Trang 3' },
-            { q: '在中国封建社会时代之中，第一位皇帝为。', opts: ['皇帝', '炎帝', '秦始皇'], ans: 2, note: 'Trang 3' },
-            { q: '孔子被称为教育家、思想家，他代表（）学派。', opts: ['儒家', '道家', '墨家'], ans: 0, note: 'Trang 3' },
-            { q: '伊斯兰教在唐朝初期通过商业和外交从 ___ 地区传入中国。', opts: ['西方', '印度', '阿拉伯', '欧洲'], ans: 2, note: 'Trang 3' },
-            // 41–50
-            { q: '被称为中国的“四大名著”中，“红楼梦”还有其他的名字为', opts: ['石头记', '红色的楼层', '大唐三藏取经记', '西厢记'], ans: 0, note: 'Trang 3' },
-            { q: '汉朝末期，曹丕建立魏国、刘备建立蜀国，孙权建立 ___，形成三国鼎立。', opts: ['秦国', '吴国', '赵国'], ans: 1, note: 'Trang 3' },
-            { q: '中国最大的港口是 ___，改革开放以来第一个经济特区是深圳，法定货币是 ___。', opts: ['上海港/人民币', '深圳港/人民', '大连港/人民币', '天津港/民币'], ans: 0, note: 'Trang 4 (kết hợp)' },
-            { q: '关于中国人口的地理分布，哪个是正确的？', opts: ['北多南少', '东多西少', '东少西多'], ans: 1, note: 'Trang 4' },
-            { q: '中国大部分河流 ___ 入海，主要受地势的影响。', opts: ['自西向东奔流', '自西向南奔流', '自北向南奔流'], ans: 0, note: 'Trang 4' },
-            { q: '中国最大的河流是 ___，其次是 ___。', opts: ['黑龙江/黄河', '黄河/长江', '长江/黄河'], ans: 2, note: 'Trang 4' },
-            { q: '中国地形分成3个阶梯，其中第三个阶梯这个地带上有中国的 ___ 和 ___。', opts: ['高原/盆地', '高原/丘陵', '丘陵/平原'], ans: 2, note: 'Trang 4' },
-            { q: '中国少数民族占全国人口的10%左右，其中最多的是 ___ 族、最少的是 ___ 族。', opts: ['壮族/蒙古族', '回族/裕固族', '壮族/珞巴'], ans: 2, note: 'Trang 4' },
-            { q: '关于中国少数民族的问题，下面哪一个是错误的？', opts: ['都善于歌舞', '经济发达、生活繁荣', '靠近边疆地区生活'], ans: 1, note: 'Trang 4' },
-            { q: '下面哪种说法是错误的？', opts: ['长江是中国的第一大河，长度居世界第三位，俗称扬子江。', '黄河是中国最大的河流，被称为中华民族的摇篮。', '新疆的塔里木河是中国最大的内流河，流过干旱的沙漠，被称为“生命之河”。'], ans: 1, note: 'Trang 4' },
-            // 51–60
-            { q: '中国四大海洋不包括', opts: ['东海', '南海', '北海'], ans: 2, note: 'Trang 4' },
-            { q: '中国的主要粮食作物有水稻、小麦、玉米和（）。', opts: ['黄豆', '绿豆', '黑豆'], ans: 0, note: 'Trang 4' },
-            { q: '中国有5个少数民族自治区，（）不是少数民族自治区。', opts: ['内蒙古', '南京', '宁夏'], ans: 1, note: 'Trang 4' },
-            { q: '中国地形分成3个阶梯，其中第1个阶梯主要是 ___ 和 ___。', opts: ['山地/高原', '港口/岛屿', '盆地/港口'], ans: 0, note: 'Trang 4' },
-            { q: '被称为“四大海洋”是渤海、黄海、东海、南海，其中（）被称为内海。', opts: ['渤海', '黄海', '东海'], ans: 0, note: 'Trang 5' },
-            { q: '在中国的各种地形当中，哪个部分的比例最大？', opts: ['山地', '平原', '盆地'], ans: 0, note: 'Trang 5' },
-            { q: '普通高中学制为三年。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 5' },
-            { q: '医科大学全部是七年学制。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 5' },
-            { q: '中等专业学校学制为4年。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 5' },
-            { q: '中国80%的人口生活在农村。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 5' },
-            // 61–70
-            { q: '新中国农业的发展没有解决温饱问题。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 5' },
-            { q: '中国的粮食产量居世界第一。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 5' },
-            { q: '中国大部分河流自西向东奔流入海，主要受地势西高东低的影响。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 5' },
-            { q: '中国民族分布地区的特点之一是靠着边疆地域生活。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 5' },
-            { q: '长江是中国的第一大河，长度居世界第三位，俗称扬子江。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 5' },
-            { q: '黄河是中国最大的河流，被称为中华民族的摇篮。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 5' },
-            { q: '中国电影《西游记》中的火焰山是指今天的新疆吐鲁番高原。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 5 (是盆地)' },
-            { q: '现在的中华民族包括 ___ 个民族。', opts: ['55', '53', '54', '56'], ans: 3, note: 'Trang 6' },
-            { q: '1271年，成吉思汗的 ___ 忽必烈建立元朝。', opts: ['孩子', '孙子', '父亲', '表哥'], ans: 1, note: 'Trang 6' },
-            { q: '把战国时期各国修建的长城连接起来的是 ___。', opts: ['唐太宗', '汉高祖', '秦始皇', '汉武帝'], ans: 2, note: 'Trang 6' },
-            // 71–80
-            { q: '还出现了中国历史独一无二的一个女皇帝——武则天。', opts: ['元代', '唐代', '汉代', '明清代'], ans: 1, note: 'Trang 6' },
-            { q: '皇帝派郑和在三十年内七次坐大船到过南洋、印度洋和地区与国际联系。', opts: ['清朝', '汉朝', '唐朝', '明朝'], ans: 3, note: 'Trang 6' },
-            { q: '东周的国都在现在的洛阳，东周时期也叫做春秋、 ___ 时期。', opts: ['战国', '战争', '分割', '战斗'], ans: 0, note: 'Trang 6' },
-            { q: '东汉时期，蔡伦改进了中国古代“四大发明”之一的 ___。', opts: ['火药', '指南针', '印刷术', '造纸术'], ans: 3, note: 'Trang 7' },
-            { q: '中华人民共和国是工人阶级领导的、以 ___ 为基础的人民民主专政的社会主义国家。', opts: ['工农联盟', '骨干联盟', '国务院', '农民'], ans: 0, note: 'Trang 7' },
-            { q: '中华人民共和国的法定货币是 ___。', opts: ['人民', '人民币', '人民钱', '民币'], ans: 1, note: 'Trang 7' },
-            { q: '中国原始人类经历过 ___ 石器时代和 ___ 石器时代。', opts: ['老、新', '古、新', '大、小', '旧、新'], ans: 3, note: 'Trang 7' },
-            { q: '中国原始人类经历过两个社会为母系氏族社会和 ___ 氏族社会。', opts: ['封建', '父系', '半封建', '奴隶'], ans: 1, note: 'Trang 7' },
-            { q: '中国古代史包括：原始社会阶段、___ 社会阶段和封建社会阶段。', opts: ['半封建', '母系', '奴隶', '父系'], ans: 2, note: 'Trang 7' },
-            { q: '中国早在古代时出现了 ___ 崇拜、鬼神崇拜、祖先崇拜等。', opts: ['人民', '人类', '民族', '自然'], ans: 3, note: 'Trang 7' },
-            // 81–90
-            { q: '中国是世界 ___ 大古国之一，有着五千多年的文明史。', opts: ['4', '3', '6', '2'], ans: 0, note: 'Trang 7' },
-            { q: '除了共产党外还有 ___ 个党派。', opts: ['6', '5', '10', '8'], ans: 3, note: 'Trang 7' },
-            { q: '京杭被称为中国最大的一 ___。', opts: ['湖泊', '河流', '港口', '人工河流'], ans: 3, note: 'Trang 7' },
-            { q: '伊斯兰教的回族、维吾尔族等禁忌吃 ___。', opts: ['猪肉', '羊肉', '鸡肉', '牛肉'], ans: 0, note: 'Trang 8' },
-            { q: '元朝被灭亡后，1368年，明朝就建立，中国恢复了 ___ 建立的政权。', opts: ['汉族', '满族人', '少数民族人', '蒙古人'], ans: 0, note: 'Trang 8' },
-            { q: '司马迁写的“史记”是在哪个朝代出现的？', opts: ['唐代', '汉代', '明清代', '元代'], ans: 1, note: 'Trang 8' },
-            { q: '商朝的文字是现在可以看到的中国最古的文字，这就是著名的 ___。', opts: ['甲骨文', '篆字', '象形字', '象声字'], ans: 0, note: 'Trang 8' },
-            { q: '在中国封建社会时代之中，第一位皇帝为 ___，最后的皇帝为 ___。', opts: ['朱元璋、乾隆', '秦始皇、薄仪', '薄仪、汉武帝', '曹操、刘备'], ans: 1, note: 'Trang 8' },
-            { q: '孔子的故乡是山东省曲阜，其中最著名是曲阜三孔为 ___、孔府、孔林。', opts: ['孔家', '孔子', '孔街', '孔庙'], ans: 3, note: 'Trang 8' },
-            { q: '宗教对中国人的思想、文化、生活习俗产生了重要的 ___。', opts: ['作用', '影响', '贡献', '利益'], ans: 1, note: 'Trang 8' },
-            // 91–100
-            { q: '封建社会的第一位帝王为 ___。', opts: ['诸葛亮', '炎帝', '秦始皇', '皇帝'], ans: 2, note: 'Trang 8' },
-            { q: '中国是个 ___ 的国家，宗教对中国人的思想、文化、生活习俗产生了重要的影响。', opts: ['多教育', '多文化', '多宗教', '多思想'], ans: 2, note: 'Trang 8' },
-            { q: '春秋战国时期，___ 被称为中国的教育家、思想家，他代表 ___ 学派。', opts: ['孔子/儒家', '老子/道家', '孟子/哲学家', '韩非子/墨家'], ans: 0, note: 'Trang 8' },
-            { q: '佛教认为现实世界是虚无的，佛教宣扬的因果报应、轮回转世等思想深深影响到了众多百姓的 ___ 生活、习俗。', opts: ['精神', '日常', '物质', '社会'], ans: 0, note: 'Trang 8' },
-            { q: '伊斯兰教在唐朝初期通过商业和外交从 ___ 地区传入中国。', opts: ['阿拉伯', '欧洲', '西方', '印度'], ans: 0, note: 'Trang 9' },
-            { q: '儒家思想的核心是：', opts: ['法', '无为', '兼爱', '仁'], ans: 3, note: 'Trang 9' },
-            { q: '于唐朝初期经阿拉伯商人通过丝绸之路传入中国的是 ___。', opts: ['天主教', '基督教', '伊斯兰教', '佛教'], ans: 2, note: 'Trang 9' },
-            { q: '道教是在 ___ 思想基础上形成的。', opts: ['老子', '孔子', '墨子', '孟子'], ans: 0, note: 'Trang 9' },
-            { q: '下列哪一项属于儒家经典？', opts: ['唐诗三百首', '四书', '楚辞', '四大名著'], ans: 1, note: 'Trang 9' },
-            { q: '佛教是自 ___ 时从印度传入中国。', opts: ['唐代', '西汉', '后唐代', '东汉'], ans: 3, note: 'Trang 10' },
-            // 101–110
-            { q: '佛教宣扬的 ___ 报应、轮回转世等思想影响到了众多百姓的道德生活。', opts: ['果然', '当然', '结果', '因果'], ans: 3, note: 'Trang 10' },
-            { q: '道教认为，只有保持身体健康、精神愉快，灵魂才能实现宗教目的是 ___。', opts: ['成仙', '成佛', '都对', '成神'], ans: 0, note: 'Trang 10' },
-            { q: '佛教是自东汉时从 ___ 传入中国。', opts: ['泰国', '印度', '越南', '西方国家'], ans: 1, note: 'Trang 10' },
-            { q: '中国早在古时代出现了 ___ 崇拜、鬼神崇拜、祖先崇拜等。', opts: ['自然', '人类', '人民', '民族'], ans: 0, note: 'Trang 10' },
-            { q: '根据 ___ 材料，大约一百万年以前，中国就有了原始人类。', opts: ['调查', '考古', '转口', '书籍'], ans: 1, note: 'Trang 10' },
-            { q: '中国是个辽阔的国家，陆地上的邻国为 ___，海上的邻国为 ___。', opts: ['14/8', '10/10', '11/6', '15/9'], ans: 0, note: 'Trang 10' },
-            { q: '东汉时期，蔡伦改进了中国古代“四大发明”之一的 ___。', opts: ['指南针', '印刷术', '火药', '造纸术'], ans: 3, note: 'Trang 10' },
-            { q: '中国最大的港口是 ___。', opts: ['深圳港', '大连港', '上海港', '天津港'], ans: 2, note: 'Trang 11' },
-            { q: '春秋战国时期，孔子被称为中国的教育家、___，他代表儒家学派。', opts: ['军事家', '政治家', '思想家', '道德家'], ans: 2, note: 'Trang 11' },
-            { q: '中国地势西高东低，是 ___ 的。', opts: ['分散状', '均衡状', '阶梯状', '平原状'], ans: 2, note: 'Trang 11' },
-            // 111–120
-            { q: '中国少数民族的文化艺术特点为：', opts: ['历史灿烂', '多风俗习惯', '能歌善舞', '多信仰'], ans: 2, note: 'Trang 11' },
-            { q: '中国少数民族占全国人口的10%左右，其中最多的是 ___ 族、最少的是 ___ 族。', opts: ['回/裕固', '蒙古/黎', '壮/珞巴', '壮/蒙古'], ans: 2, note: 'Trang 11' },
-            { q: '中国少数民族分布的特点有四类，其中特点之一是', opts: ['分布地区广，占的面积大', '分布地区小，占的面积小', '分布地区广，占的面积小', '分布地区小，占的面积大'], ans: 0, note: 'Trang 11' },
-            { q: '还出现了中国历史独一无二的一个女皇帝——武则天。', opts: ['明清代', '汉代', '唐代', '元代'], ans: 2, note: 'Trang 11' },
-            { q: '中国政府的行政单位有 ___ 个省，___ 个直辖市，___ 个自治区和 ___ 个特别行政区。', opts: ['30/5/5/2', '20/4/4/3', '34/4/5/4', '23/4/5/2'], ans: 3, note: 'Trang 11' },
-            { q: '东周的国都在现在的洛阳，东周时期也叫做春秋、___ 时期。', opts: ['战国', '战争', '分割', '战斗'], ans: 0, note: 'Trang 11' },
-            { q: '中国原始人类经历过 ___ 石器时代和 ___ 石器时代。', opts: ['老、新', '大、小', '古、新', '旧、新'], ans: 3, note: 'Trang 11' },
-            { q: '中国古代史包括原始社会阶段、___ 社会阶段和封建社会阶段。', opts: ['母系', '半封建', '父系', '奴隶'], ans: 3, note: 'Trang 11' },
-            { q: '中国大陆地形的突出特点是 ___，复杂多样。', opts: ['西高东低', '北高南低', '东高西低', '南高北低'], ans: 0, note: 'Trang 12' },
-            { q: '___ 在这里人口稠密，交通方便，是经济比较发达的地区。', opts: ['高原', '新疆', '平原', '盆地'], ans: 2, note: 'Trang 12' },
-            // 121–130
-            { q: '中国人常自称自己是“炎黄子孙”，炎黄即是炎帝与黄帝，人们把他们两个作为自己的 ___。', opts: ['父母', '师傅', '祖先', '兄弟'], ans: 2, note: 'Trang 12' },
-            { q: '中国位于东半球，亚洲大陆的 ___，太平洋的 ___。', opts: ['东部、东岸', '西部、西岸', '北部、南岸', '东部、西岸'], ans: 0, note: 'Trang 12' },
-            { q: '中国原始人类经历过母系氏族社会和 ___ 氏族社会。', opts: ['奴隶', '封建', '半封建', '父系'], ans: 3, note: 'Trang 12' },
-            { q: '中国位于 ___，亚洲大陆的东部，太平洋的西岸。', opts: ['南半球', '东半球', '北半球', '西半球'], ans: 1, note: 'Trang 12' },
-            { q: '中国有 ___ 个时间区，目前中国各地使用的时间是 ___ 时间。', opts: ['5/北京', '7/北京', '4/上海', '6/天津'], ans: 0, note: 'Trang 12' },
-            { q: '中国开始实行一胎计划生育政策于 ___ 年，结束于 ___ 年。', opts: ['1960/2010', '1965/2015', '1980/2015', '1970/2016'], ans: 2, note: 'Trang 12' },
-            { q: '中国人口的特点为：', opts: ['实行计划生育之前，是世界上人口最多的国家', '上面的三个特点都对', '人口分布不平衡', '男性比女性多'], ans: 1, note: 'Trang 12' },
-            { q: '中国开始实行计划生育政策于 ___ 年，严格实行于 ___ 年。', opts: ['1970/1980', '1971/1980', '1965/1970', '1960/1965'], ans: 1, note: 'Trang 12' },
-            { q: '中国具有5000多个岛屿，___ 岛是最大的两个。', opts: ['台湾、澳门', '香港、长沙', '台湾、香港', '台湾、海南'], ans: 3, note: 'Trang 12' },
-            { q: '中国早在古时代出现了 ___ 崇拜、鬼神崇拜、祖先崇拜等。', opts: ['民族', '人类', '人民', '自然'], ans: 3, note: 'Trang 13' },
-            // 131–140
-            { q: '中国是世界 ___ 大古国之一，有着五千多年的文明史。', opts: ['2', '6', '4', '3'], ans: 2, note: 'Trang 13' },
-            { q: '中国地形分成4个阶梯，其中第三个阶梯主要是 ___ 和 ___。', opts: ['平原、山地', '平原、丘陵', '高原、盆地', '平原、盆地'], ans: 1, note: 'Trang 13' },
-            { q: '中国据世界第 ___ 位，居亚洲第 ___ 位，接近于整个欧洲的面积。', opts: ['1、2', '3、1', '2、1', '1、1'], ans: 1, note: 'Trang 13' },
-            { q: '中国少数民族最多的省级行政区为', opts: ['新疆', '内蒙古', '云南', '广西'], ans: 2, note: 'Trang 13' },
-            { q: '中华人民共和国的法定货币是 ___。', opts: ['人民币', '人民', '人民钱', '民币'], ans: 0, note: 'Trang 13' },
-            { q: '把战国时期各国修建的长城连接起来的是 ___。', opts: ['汉高祖', '秦始皇', '汉武帝', '唐太宗'], ans: 1, note: 'Trang 13' },
-            { q: '中国 ___ 最多的省份是云南省。', opts: ['蒙古族', '壮族', '少数民族', '汉族'], ans: 2, note: 'Trang 13' },
-            { q: '《西游记》中的火焰山是指今天的 ___。', opts: ['吐鲁番盆地', '四川盆地', '柴达木盆地', '塔里木盆地'], ans: 0, note: 'Trang 13' },
-            { q: '中国地形分成4个阶梯，其中第二个阶梯这个地带上有中国的“四大___”和“五大___”。', opts: ['高原、盆地', '高原、平原', '平原、盆地', '沙漠、盆地'], ans: 0, note: 'Trang 13' },
-            { q: '中华人民共和国是工人阶级领导的、以 ___ 为基础的人民民主专政的社会主义国家。', opts: ['骨干联盟', '工农联盟', '农民', '国务院'], ans: 1, note: 'Trang 13' },
-            // 141–150
-            { q: '中国有5个少数民族自治区，___ 不是少数民族自治区。', opts: ['广西', '云南', '宁夏', '内蒙古'], ans: 1, note: 'Trang 14' },
-            { q: '中国平均身高最高的省级行政区为', opts: ['内蒙古', '山东', '新疆', '云南'], ans: 1, note: 'Trang 14' },
-            { q: '皇帝派郑和在三十年内七次坐大船到过南洋、印度洋和地区与国际联系。', opts: ['唐朝', '汉朝', '清朝', '明朝'], ans: 3, note: 'Trang 14' },
-            { q: '中国总面积约960万平方公里，仅次于俄罗斯和 ___。', opts: ['加拿大', '印度', '巴西', '美国'], ans: 0, note: 'Trang 14' },
-            { q: '中国有隔海相望的邻居 ___ 个国家。', opts: ['5', '15', '6', '10'], ans: 2, note: 'Trang 14 (实际6个)' },
-            { q: '建筑万里长城的最早目的是为了防御匈奴的进攻。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 14' },
-            { q: '中国五大传统民居指的是北京四合院、西北窑洞、蒙古包、傣族竹楼和客家土楼。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 14' },
-            { q: '道教是由春秋时期的老子创立的。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 14' },
-            { q: '中国共产党是中华人民共和国唯一的党派。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 14' },
-            { q: '中国除了天然河流外，还有许多人工开凿的运河，北京运河是世界上开凿最早、最长的运河。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 14' },
-            // 151–160
-            { q: '在奴隶社会的商朝代出现了知识分子，他们的能力为（）', opts: ['懂天文、宇宙…', '有权利', '有体力'], ans: 0, note: 'Trang 15' },
-            { q: '旧中国是个农业国，工业极其落后。新中国成立后，工业是发展国民 ___ 的重点。', opts: ['经济', '行业', '生活', '文明'], ans: 0, note: 'Trang 15' },
-            { q: '在中国的封建皇朝之中，对中国文化有很大的贡献是，代表的是李白、杜甫大诗人。', opts: ['唐朝', '汉朝', '明朝'], ans: 0, note: 'Trang 15' },
-            { q: '中国朝鲜族人文化特色，最有名的是（）。', opts: ['长鼓舞', '孔雀舞', '芦笙舞'], ans: 0, note: 'Trang 15' },
-            { q: '汉武帝统治是最强的时期，他打通了去西域的路，这条路被称为“___”。', opts: ['黄金之路', '丝绸之路', '伟大之路'], ans: 1, note: 'Trang 16' },
-            { q: '1206年，北方蒙古族成吉思汗打败了周围的国家。1271年，他的 ___ 忽必烈建了元朝。', opts: ['孩子', '孙子', '父亲'], ans: 1, note: 'Trang 16' },
-            { q: '关于中国少数民族的文化艺术，下面哪个正确？', opts: ['都善于歌舞', '经济发达、生活繁荣', '都有自己的文字'], ans: 0, note: 'Trang 16' },
-            { q: '新中国的政治体制有三个根本制度，一是人民代表大会制度，二是共产党领导下的多党合作制度，三是 ___ 制度。', opts: ['经济协商', '政治协商', '外贸协商', '政治指导'], ans: 1, note: 'Trang 16' },
-            { q: '中国古代历史经过（）个社会制度。', opts: ['3', '4', '5'], ans: 2, note: 'Trang 16' },
-            { q: '中华人民共和国是工人阶级领导的、以 ___ 联盟为基础的人民民主专政的社会主义国家。', opts: ['工人', '人民', '工农联盟', '领导'], ans: 2, note: 'Trang 16' },
-            // 161–170
-            { q: '原始社会经历过两个时期，为（）。', opts: ['旧石器和新石器', '猿人和现代人', '母系氏族和父系氏族'], ans: 2, note: 'Trang 16' },
-            { q: '在中国封建社会时代之中，第一位皇帝为。', opts: ['皇帝', '炎帝', '秦始皇'], ans: 2, note: 'Trang 16' },
-            { q: '孔子被称为教育家、思想家，他代表（）学派。', opts: ['儒家', '道家', '墨家'], ans: 0, note: 'Trang 16' },
-            { q: '伊斯兰教在唐朝初期通过商业和外交从 ___ 地区传入中国。', opts: ['西方', '印度', '阿拉伯', '欧洲'], ans: 2, note: 'Trang 16' },
-            { q: '被称为中国的“四大名著”中，“红楼梦”还有其他的名字为', opts: ['石头记', '红色的楼层', '大唐三藏取经记', '西厢记'], ans: 0, note: 'Trang 17' },
-            { q: '汉朝末期，曹丕建立魏国、刘备建立蜀国，孙权建立 ___，形成三国鼎立。', opts: ['秦国', '吴国', '赵国'], ans: 1, note: 'Trang 17' },
-            { q: '原始社会经历过两个时期，为（）。', opts: ['旧石器和新石器', '猿人和现代人', '母系氏族和父系氏族'], ans: 2, note: 'Trang 17' },
-            { q: '中国的棉花产量不到100万吨。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 17 (实际451万吨)' },
-            { q: '医科大学全部是七年学制。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 17' },
-            { q: '农业的生产条件没有什么改善。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 17' },
-            // 171–180
-            { q: '中国80%的人口生活在农村。', opts: ['Đúng', 'Sai'], ans: 0, note: 'Trang 17' },
-            { q: '新中国农业的发展没有解决温饱问题。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 17' },
-            { q: '中国约960万平方公里，排在第 ___ 位。', opts: ['面积/亚洲', '地理/亚洲', '面积/世界'], ans: 0, note: 'Trang 17' },
-            { q: '现在中国农村只生产粮食，不发展其他产业。', opts: ['Đúng', 'Sai'], ans: 1, note: 'Trang 18' },
-            { q: '关于中国人口的地理分布，哪个是正确的？', opts: ['北多南少', '东多西少', '东少西多'], ans: 1, note: 'Trang 18' },
-            { q: '中国大部分河流 ___ 入海，主要受地势的影响。', opts: ['自西向东奔流', '自西向南奔流', '自北向南奔流'], ans: 0, note: 'Trang 18' },
-            { q: '中国最大的河流是 ___，其次是 ___。', opts: ['黑龙江/黄河', '黄河/长江', '长江/黄河'], ans: 2, note: 'Trang 18' },
-            { q: '中国地形分成3个阶梯，其中第三个阶梯这个地带上有中国的 ___ 和 ___。', opts: ['高原/盆地', '高原/丘陵', '丘陵/平原'], ans: 2, note: 'Trang 18' },
-            { q: '中国少数民族占全国人口的10%左右，其中最多的是 ___ 族、最少的是 ___ 族。', opts: ['壮族/蒙古族', '回族/裕固族', '壮族/珞巴'], ans: 2, note: 'Trang 18' },
-            { q: '关于中国少数民族的问题，下面哪一个是错误的？', opts: ['都善于歌舞', '经济发达、生活繁荣', '靠近边疆地区生活'], ans: 1, note: 'Trang 18' },
-            // 181–190
-            { q: '下面哪种说法是错误的？', opts: ['长江是中国的第一大河，长度居世界第三位，俗称扬子江。', '黄河是中国最大的河流，被称为中华民族的摇篮。', '新疆的塔里木河是中国最大的内流河，流过干旱的沙漠，被称为“生命之河”。'], ans: 1, note: 'Trang 18' },
-            { q: '中国四大海洋不包括', opts: ['东海', '南海', '北海'], ans: 2, note: 'Trang 18' },
-            { q: '中国的主要粮食作物有水稻、小麦、玉米和（）。', opts: ['黄豆', '绿豆', '黑豆'], ans: 0, note: 'Trang 18' },
-            { q: '中国有5个少数民族自治区，（）不是少数民族自治区。', opts: ['内蒙古', '南京', '宁夏'], ans: 1, note: 'Trang 18' },
-            { q: '中国地形分成3个阶梯，其中第1个阶梯主要是 ___ 和 ___。', opts: ['山地/高原', '港口/岛屿', '盆地/港口'], ans: 0, note: 'Trang 19' },
-            { q: '被称为“四大海洋”是渤海、黄海、东海、南海，其中（）被称为内海。', opts: ['渤海', '黄海', '东海'], ans: 0, note: 'Trang 19' },
-            { q: '在中国的各种地形当中，哪个部分的比例最大？', opts: ['山地', '平原', '盆地'], ans: 0, note: 'Trang 19' },
-            { q: '现在的中华民族包括 ___ 个民族。', opts: ['55', '53', '54', '56'], ans: 3, note: 'Trang 19' },
-            { q: '第三阶梯以东，是中国的 ___，这里的海水比较浅，不到200米，算作第四阶梯。', opts: ['港口', '大陆架', '岛屿', '平原'], ans: 1, note: 'Trang 20' },
-            { q: '越过第二阶梯，向东直达海岸，平均海拔500—1000米，主要是 ___ 和丘陵，是第三阶梯。', opts: ['海岛', '盆地', '平原', '高原'], ans: 2, note: 'Trang 20' },
-            // 191–200
-            { q: '长江的另外一个名称为', opts: ['扬子江', '大江', '老大江', '母亲河'], ans: 0, note: 'Trang 20' },
-            { q: '除了汉族以外还有 ___ 个少数民族。', opts: ['54', '55', '53', '56'], ans: 1, note: 'Trang 20' },
-            { q: '青稞麦是高原上的主要农作物，牦牛是高原牧民的重要交通工具，被称为“___”。', opts: ['高原之车', '高原之路', '高原之船', '高原之舟'], ans: 3, note: 'Trang 20' },
-            { q: '青藏高原地区有珠穆朗玛峰，海拔8846米，被称为“世界___”。', opts: ['屋脊', '冰川', '圣地', '冰山'], ans: 0, note: 'Trang 20' },
-            { q: '青藏高原湖区湖泊面积约占我国湖泊总面积的', opts: ['三分之一', '四分之三', '二分之一', '四分之一'], ans: 0, note: 'Trang 20' },
-            { q: '黄河的另外一个名称为', opts: ['母亲河', '扬子江', '大江', '老大江'], ans: 0, note: 'Trang 20' },
-            { q: '京杭被称为中国最大的一', opts: ['河流', '湖泊', '人工河流', '港口'], ans: 2, note: 'Trang 20' },
-            { q: '各少数民族的风俗习惯大不一样，回族、维吾尔族禁忌吃', opts: ['猪肉', '牛肉', '鸡鸭肉', '羊肉'], ans: 0, note: 'Trang 20' },
-            { q: '在 ___ 省南部有中国最大的沙漠 塔克拉玛干沙漠。', opts: ['贵州', '青海', '新疆', '西藏'], ans: 2, note: 'Trang 20' },
-            { q: '在中国的各种地形当中，哪个部分的比例最大？', opts: ['山地', '丘陵', '平原', '盆地'], ans: 0, note: 'Trang 21' },
-            // 201–210
-            { q: '在第三阶梯有中国的“三大平原”是东北平原、华北平原、___ 平原。', opts: ['长江中下游', '长江中游', '长江上游', '长江下游'], ans: 0, note: 'Trang 21' },
-            { q: '山东、山西中的“山”是指', opts: ['黄山', '峨眉山', '太行山', '泰山'], ans: 2, note: 'Trang 21' },
-            { q: '新疆的南部有中国最大的沙漠，沙漠中有水的地方，生长着高大的', opts: ['松树', '竹树', '白杨树', '花草'], ans: 2, note: 'Trang 21' },
-            { q: '中国人常自称自己是“炎黄子孙”，炎黄即是炎帝与黄帝，人们把他们两个作为自己的', opts: ['兄弟', '师傅', '父母', '祖先'], ans: 3, note: 'Trang 21' },
-            { q: '中国少数民族占全国人口的10%左右，其中最多的是 ___ 族、最少的是 ___ 族。', opts: ['蒙古/黎', '回/裕固', '壮/蒙古', '壮/珞巴'], ans: 3, note: 'Trang 21' },
-            { q: '中国政府的行政单位有 ___ 个省，___ 个直辖市，___ 个自治区和 ___ 个特别行政区。', opts: ['30/5/5/2', '20/4/4/3', '34/4/5/4', '23/4/5/2'], ans: 3, note: 'Trang 21' },
-            { q: '下列关于长江的叙述正确的是（）。', opts: ['发源于青藏高原，注入东海，被称为“黄金水道”', '发源于青藏高原，注入南海，被称为“母亲河”', '发源于黄土高原，注入黄海，被称为“母亲河”', '发源于云贵高原，注入东海，被称为“黄金水道”'], ans: 0, note: 'Trang 21' },
-            { q: '中国长度最长的两条河流分别是（）。', opts: ['长江、珠江', '长江、黑龙江', '长江、黄河', '黄河、黑龙江'], ans: 2, note: 'Trang 21' },
-            { q: '下列河流中，被称为“黄金水道”的是（）。', opts: ['珠江', '黑龙江', '黄河', '长江'], ans: 3, note: 'Trang 21' },
-            { q: '下列河流中，被称为中华民族“母亲河”的是（）。', opts: ['黑龙江', '黄河', '长江', '珠江'], ans: 1, note: 'Trang 22' },
-            // 211–220
-            { q: '下列关于中国河流流向的说法正确的是（）。', opts: ['大多数河流自西向东流', '大多数河流自北向南流', '大多数河流自南向北流', '大多数河流自东向西流'], ans: 0, note: 'Trang 22' },
-            { q: '中国大多数河流自西向东流的主要原因是（）。', opts: ['地势西高东低', '降水分布', '河流众多', '季风气候'], ans: 0, note: 'Trang 22' },
-            { q: '下列关于长江和珠江的共同点正确的是（）。', opts: ['都位于东北地区', '都属于外流河', '都注入南海', '都发源于青藏高原'], ans: 1, note: 'Trang 22' },
-            { q: '下列关于黄河和长江的不同点正确的是（）。', opts: ['黄河长度超过长江', '长江长度超过黄河', '都被称为黄金水道', '都注入渤海'], ans: 1, note: 'Trang 22' },
-            { q: '下列河流中，航运价值最高的是（）。', opts: ['黑龙江', '长江', '珠江', '黄河'], ans: 1, note: 'Trang 22' },
-            { q: '中国四大河流中，流经东北地区的是（）。', opts: ['长江', '黑龙江', '珠江', '黄河'], ans: 1, note: 'Trang 22' },
-            { q: '中国最大的淡水湖是（）', opts: ['巢湖', '洞庭湖', '青海湖', '鄱阳湖'], ans: 3, note: 'Trang 22' },
-            { q: '下列关于黄河的叙述正确的是（）。', opts: ['中国第一长河，注入东海', '发源于西藏，注入渤海', '中国第二长河，被称为“母亲河”', '中国第三长河，被称为“黄金水道”'], ans: 2, note: 'Trang 22' },
-            { q: '中国最大的湖泊是（）', opts: ['洞庭湖', '青海湖', '洪泽湖', '纳木错'], ans: 1, note: 'Trang 22' },
-            { q: '长江和黄河的共同特点是（）。', opts: ['都流经东北地区', '都注入东海', '都被称为“母亲河”', '都发源于青藏高原'], ans: 3, note: 'Trang 23' },
-            // 221–230
-            { q: '下列河流与其注入海洋搭配正确的是（）。', opts: ['黄河——东海', '长江——黄海', '黑龙江——渤海', '珠江——南海'], ans: 3, note: 'Trang 23' },
-            { q: '下列河流与其所在地区搭配正确的是（）。', opts: ['珠江——华南地区', '黄河——东北地区', '黑龙江——华南地区', '珠江——东北地区'], ans: 0, note: 'Trang 23' },
-            { q: '下列河流与其特点搭配正确的是（）。', opts: ['黄河——黄金水道', '珠江——中国最长河流', '长江——母亲河', '黑龙江——中俄界河'], ans: 3, note: 'Trang 23' },
-            { q: '中国四大河流中，位于最北和最南的分别是（）。', opts: ['黑龙江、长江', '黄河、珠江', '长江、黄河', '黑龙江、珠江'], ans: 3, note: 'Trang 23' },
-            { q: '下列关于黑龙江的叙述正确的是（）。', opts: ['注入南海', '发源于青藏高原', '是中国与俄罗斯的界河', '位于中国华南地区'], ans: 2, note: 'Trang 23' },
-            { q: '下列关于珠江的叙述正确的是（）。', opts: ['位于华北地区，注入渤海', '位于东北地区，注入黄海', '位于华东地区，注入东海', '位于华南地区，注入南海'], ans: 3, note: 'Trang 23' },
+        // ───────────────────────────────────────────────
+        //  DỮ LIỆU TỪ VỰNG (264 cặp) – LẤY TRỰC TIẾP TỪ FILE BẠN CUNG CẤP
+        // ───────────────────────────────────────────────
+        const VOCAB = [
+            { zh: '至今', vi: 'đến nay' },
+            { zh: '幸运', vi: 'may mắn' },
+            { zh: '到达', vi: 'đến nơi' },
+            { zh: '顶', vi: 'đỉnh' },
+            { zh: '要么', vi: 'hoặc là' },
+            { zh: '乘', vi: 'đi (phương tiện)' },
+            { zh: '查询', vi: 'tra hỏi' },
+            { zh: '路线', vi: 'tuyến đường' },
+            { zh: '事项', vi: 'đề mục' },
+            { zh: '则', vi: 'thì' },
+            { zh: '不必', vi: 'không cần' },
+            { zh: '要不然', vi: 'nếu không thì' },
+            { zh: '沉', vi: 'nặng' },
+            { zh: '动身', vi: 'khởi hành' },
+            { zh: '热心', vi: 'nhiệt tình' },
+            { zh: '交谈', vi: 'trò chuyện' },
+            { zh: '通常', vi: 'thông thường' },
+            { zh: '壮观', vi: 'hùng vĩ' },
+            { zh: '期待', vi: 'mong đợi' },
+            { zh: '队伍', vi: 'hàng ngũ' },
+            { zh: '起初', vi: 'ban đầu' },
+            { zh: '连续', vi: 'liên tục' },
+            { zh: '要命', vi: 'muốn chết, quá chừng' },
+            { zh: '互相', vi: 'lẫn nhau' },
+            { zh: '拍', vi: 'vỗ, đập' },
+            { zh: '哪怕', vi: 'cho dù' },
+            { zh: '整整', vi: 'trọn, vừa vặn' },
+            { zh: '披', vi: 'khoác (lên vai)' },
+            { zh: '冻', vi: 'lạnh cóng' },
+            { zh: '围', vi: 'vây quanh' },
+            { zh: '运气', vi: 'vận may' },
+            { zh: '火红', vi: 'đỏ như lửa' },
+            { zh: '升', vi: 'lên cao' },
+            { zh: '仿佛', vi: 'dường như' },
+            { zh: '如此', vi: 'như vậy' },
+            { zh: '纷纷', vi: 'tới tấp' },
+            { zh: '拍照', vi: 'chụp ảnh' },
+            { zh: '一块儿', vi: 'cùng nhau' },
+            { zh: '合影', vi: 'chụp ảnh chung' },
+            { zh: '留念', vi: 'lưu niệm' },
+            { zh: '返回', vi: 'trở về' },
+            { zh: '欣赏', vi: 'thưởng thức' },
+            { zh: '深刻', vi: 'sâu sắc' },
+            { zh: '完美', vi: 'hoàn mỹ' },
+            { zh: '泰山', vi: 'núi Thái Sơn' },
+            { zh: '国庆节', vi: 'lễ Quốc khánh' },
+            { zh: '据', vi: 'theo' },
+            { zh: '反而', vi: 'ngược lại' },
+            { zh: '趋势', vi: 'xu thế' },
+            { zh: '表示', vi: 'biểu thị' },
+            { zh: '理由', vi: 'lý do' },
+            { zh: '现实', vi: 'thực tế' },
+            { zh: '总共', vi: 'tổng cộng' },
+            { zh: '按', vi: 'theo' },
+            { zh: '并非', vi: 'hoàn toàn không phải' },
+            { zh: '奋斗', vi: 'phấn đấu' },
+            { zh: '再三', vi: 'nhiều lần' },
+            { zh: '征求', vi: 'hỏi (ý kiến)' },
+            { zh: '一致', vi: 'thống nhất, nhất trí' },
+            { zh: '迫切', vi: 'bức thiết (gấp)' },
+            { zh: '进一步', vi: 'thêm 1 bước' },
+            { zh: '提升', vi: 'nâng cao' },
+            { zh: '业余', vi: 'nghiệp dư' },
+            { zh: '培训', vi: 'bồi dưỡng' },
+            { zh: '根本', vi: 'hoàn toàn' },
+            { zh: '多余', vi: 'dư thừa' },
+            { zh: '相对', vi: 'tương đối' },
+            { zh: '自由', vi: 'tự do' },
+            { zh: '辅导', vi: 'phụ đạo' },
+            { zh: '发表', vi: 'đăng (báo), phát biểu' },
+            { zh: '占据', vi: 'chiếm' },
+            { zh: '大量', vi: 'số lượng lớn' },
+            { zh: '说服', vi: 'thuyết phục' },
+            { zh: '付出', vi: 'bỏ ra, trả giá (tgian, công sức), trả (tiền)' },
+            { zh: '惭愧', vi: 'xấu hổ' },
+            { zh: '待', vi: 'ở lại' },
+            { zh: '投入', vi: 'bỏ ra, đưa vào, đầu tư' },
+            { zh: '成长', vi: 'trưởng thành' },
+            { zh: '完整', vi: 'hoàn chỉnh' },
+            { zh: '话', vi: 'hoá' },
+            { zh: '调整', vi: 'điều chỉnh' },
+            { zh: '必然', vi: 'tất nhiên' },
+            { zh: '指出', vi: 'chỉ ra' },
+            { zh: '率', vi: 'tỷ lệ, mức' },
+            { zh: '明显', vi: 'rõ ràng' },
+            { zh: '挑战', vi: 'thách thức' },
+            { zh: '青岛', vi: 'Thanh Đảo' },
+            { zh: '广州', vi: 'Quảng Châu' },
+            { zh: '温柔', vi: 'dịu dàng' },
+            { zh: '相比', vi: 'so sánh' },
+            { zh: '记忆', vi: 'ký ức' },
+            { zh: '亮', vi: 'sáng' },
+            { zh: '等待', vi: 'chờ đợi' },
+            { zh: '潮湿', vi: 'ẩm thấp' },
+            { zh: '冒', vi: 'bốc, toát, toả (ra)' },
+            { zh: '等', vi: 'vân vân' },
+            { zh: '安慰', vi: 'an ủi' },
+            { zh: '据说', vi: 'nghe nói' },
+            { zh: '好奇', vi: 'tò mò' },
+            { zh: '滴', vi: 'giọt' },
+            { zh: '老实', vi: 'thành thật, thật thà' },
+            { zh: '大多数', vi: 'đại đa số' },
+            { zh: '痛苦', vi: 'đau khổ' },
+            { zh: '消失', vi: 'biến mất' },
+            { zh: '显得', vi: 'rõ ra, có vẻ' },
+            { zh: '异常', vi: 'khác thường' },
+            { zh: '平静', vi: 'bình tĩnh' },
+            { zh: '有些', vi: 'vài, hơi' },
+            { zh: '湿润', vi: 'ẩm ướt (mát)' },
+            { zh: '从此', vi: 'từ đó' },
+            { zh: '固定', vi: 'cố định' },
+            { zh: '同样', vi: 'giống nhau' },
+            { zh: '位置', vi: 'vị trí' },
+            { zh: '盼望', vi: 'trông đợi' },
+            { zh: '随身', vi: 'tuỳ thân' },
+            { zh: '初', vi: 'đầu, mới' },
+            { zh: '渐渐', vi: 'từ từ' },
+            { zh: '疑问', vi: 'hỏi, thắc mắc' },
+            { zh: '一带', vi: 'vùng, khu vực' },
+            { zh: '说不定', vi: 'không chừng' },
+            { zh: '实话', vi: 'nói thật' },
+            { zh: '判断', vi: 'phán đoán' },
+            { zh: '某', vi: 'nào đó, nọ' },
+            { zh: '之后', vi: 'sau đó' },
+            { zh: '结账', vi: 'thanh toán' },
+            { zh: '背后', vi: 'sau lưng' },
+            { zh: '去世', vi: 'chết' },
+            { zh: '总算', vi: 'cuối cùng' },
+            { zh: '告别', vi: 'từ biệt' },
+            { zh: '分散', vi: 'phân tán' },
+            { zh: '寂寞', vi: 'cô đơn' },
+            { zh: '温暖', vi: 'ấm áp' },
+            { zh: '项', vi: 'điều, mục' },
+            { zh: '成果', vi: 'thành quả' },
+            { zh: '促进', vi: 'thúc đẩy' },
+            { zh: '加强', vi: 'tăng cường' },
+            { zh: '位于', vi: 'nằm ở' },
+            { zh: '首', vi: 'đầu, đầu tiên' },
+            { zh: '缩短', vi: 'rút ngắn' },
+            { zh: '其', vi: 'của nó, cái đó' },
+            { zh: '往返', vi: 'đi về, khứ hồi' },
+            { zh: '截至', vi: 'cho đến' },
+            { zh: '末', vi: 'cuối' },
+            { zh: '成', vi: 'phần, 10%' },
+            { zh: '居', vi: 'ở, đứng (vị trí nào đó)' },
+            { zh: '建', vi: 'xây, xây dựng' },
+            { zh: '余', vi: 'hơn' },
+            { zh: '扫', vi: 'quét' },
+            { zh: '熟练', vi: 'thành thạo' },
+            { zh: '实用', vi: 'thực tế' },
+            { zh: '较', vi: 'so với' },
+            { zh: '平均', vi: 'chia đều, bình quân' },
+            { zh: '类型', vi: 'loại hình' },
+            { zh: '逐步', vi: 'từng bước' },
+            { zh: '取代', vi: 'thay thế' },
+            { zh: '创造', vi: 'sáng tạo' },
+            { zh: '奇迹', vi: 'kỳ tích' },
+            { zh: '品牌', vi: 'nhãn hiệu' },
+            { zh: '表明', vi: 'cho thấy' },
+            { zh: '营业', vi: 'kinh doanh, mở cửa' },
+            { zh: '鲜明', vi: 'rõ ràng' },
+            { zh: '对比', vi: 'so sánh' },
+            { zh: '巨大', vi: 'to lớn' },
+            { zh: '冲击', vi: 'tấn công, va chạm' },
+            { zh: '底', vi: 'cuối' },
+            { zh: '全体', vi: 'toàn thể' },
+            { zh: '分布', vi: 'phân bố' },
+            { zh: '分别', vi: 'lần lượt' },
+            { zh: '体验', vi: 'trải nghiệm' },
+            { zh: '贡献', vi: 'cống hiến' },
+            { zh: '智慧', vi: 'trí tuệ' },
+            { zh: '反映', vi: 'phản ánh' },
+            { zh: '成就', vi: 'thành tựu' },
+            { zh: '魅力', vi: 'sức hấp dẫn, quyến rũ' },
+            { zh: '转化', vi: 'chuyển hoá' },
+            { zh: '侧', vi: 'bên, phía' },
+            { zh: '求', vi: 'tìm kiếm, đòi hỏi' },
+            { zh: '若干', vi: 'vài, một số' },
+            { zh: '委屈', vi: 'ấm ức' },
+            { zh: '情景', vi: 'tình cảnh' },
+            { zh: '凶', vi: 'hung dữ' },
+            { zh: '使劲儿', vi: 'ra sức' },
+            { zh: '冲', vi: 'xông, về phía, với' },
+            { zh: '一辈子', vi: 'cả đời' },
+            { zh: '阴影', vi: 'bóng râm' },
+            { zh: '相当', vi: 'khá, tương đối' },
+            { zh: '矛盾', vi: 'mâu thuẫn' },
+            { zh: '板', vi: 'đơ cái mặt ra' },
+            { zh: '臭', vi: 'thối' },
+            { zh: '责备', vi: 'trách móc' },
+            { zh: '骂', vi: 'chửi' },
+            { zh: '撒', vi: 'buông, thả' },
+            { zh: '喊', vi: 'quát, la' },
+            { zh: '猛', vi: 'mạnh, đột ngột' },
+            { zh: '套', vi: 'bộ (dành cho những vật thành bộ)' },
+            { zh: '翻', vi: 'lật, úp' },
+            { zh: '碎', vi: 'vỡ nát' },
+            { zh: '欢乐', vi: 'vui sướng' },
+            { zh: '气氛', vi: 'bầu không khí' },
+            { zh: '刻', vi: 'khoảnh khắc, giây phút' },
+            { zh: '交往', vi: 'qua lại, quan hệ' },
+            { zh: '地位', vi: 'địa vị' },
+            { zh: '成员', vi: 'thành viên' },
+            { zh: '状态', vi: 'trạng thái' },
+            { zh: '接下来', vi: 'tiếp theo' },
+            { zh: '整个', vi: 'cả' },
+            { zh: '临', vi: 'gần, sắp' },
+            { zh: '难看', vi: 'xấu' },
+            { zh: '以', vi: 'lấy, với' },
+            { zh: '应当', vi: 'nên' },
+            { zh: '给予', vi: 'cho' },
+            { zh: '摔', vi: 'té, ném' },
+            { zh: '糟糕', vi: 'hỏng bét, tồi tệ' },
+            { zh: '表现', vi: 'biểu hiện' },
+            { zh: '忽视', vi: 'làm lơ' },
+            { zh: '适当', vi: 'thích hợp' },
+            { zh: '缓和', vi: 'dịu đi' },
+            { zh: '如同', vi: 'như thể, giống như' },
+            { zh: '感染', vi: 'lây nhiễm' },
+            { zh: '首因', vi: 'hiệu ứng đầu tiên' },
+            { zh: '效应', vi: 'hiệu ứng' },
+            { zh: '具有', vi: 'có, mang' },
+            { zh: '广大', vi: 'đông đảo' },
+            { zh: '日常', vi: 'thường ngày' },
+            { zh: '阶段', vi: 'giai đoạn' },
+            { zh: '事故', vi: 'tai nạn, sự cố' },
+            { zh: '报道', vi: 'báo cáo' },
+            { zh: '部门', vi: 'ban ngành' },
+            { zh: '将', vi: 'sẽ' },
+            { zh: '加以', vi: 'tiến hành (trước 1 ĐT 2 âm tiết)' },
+            { zh: '属于', vi: 'thuộc về' },
+            { zh: '承受', vi: 'thừa nhận' },
+            { zh: '缓解', vi: 'giảm bớt, dịu đi' },
+            { zh: '一定', vi: 'nhất định' },
+            { zh: '利', vi: 'lợi' },
+            { zh: '弊', vi: 'hại' },
+            { zh: '自觉', vi: 'tự giác' },
+            { zh: '遵守', vi: 'tuân thủ' },
+            { zh: '规则', vi: 'quy tắc' },
+            { zh: '扮演', vi: 'đóng vai' },
+            { zh: '钻', vi: 'chui, luồn' },
+            { zh: '抢', vi: 'tranh, giành giật' },
+            { zh: '违反', vi: 'vi phạm' },
+            { zh: '行为', vi: 'hành vi' },
+            { zh: '扰乱', vi: 'quấy rối' },
+            { zh: '秩序', vi: 'trật tự' },
+            { zh: '抱怨', vi: 'phàn nàn' },
+            { zh: '当心', vi: 'cẩn thận, coi chừng' },
+            { zh: '观察', vi: 'quan sát' },
+            { zh: '不时', vi: 'thỉnh thoảng' },
+            { zh: '良好', vi: 'tốt lành' },
+            { zh: '区域', vi: 'khu vực, vùng' },
+            { zh: '以致', vi: 'cho nên, dẫn đến (kq xấu)' },
+            { zh: '排', vi: 'hàng, dãy' },
+            { zh: '残疾', vi: 'tàn tật' },
+            { zh: '挤', vi: 'chen chúc' },
+            { zh: '大大', vi: 'rất nhiều' },
+            { zh: '保障', vi: 'bảo đảm' },
+            { zh: '系统', vi: 'hệ thống' },
+            { zh: '促使', vi: 'thúc đẩy' },
+            { zh: '建设', vi: 'xây dựng' },
+            { zh: '参与', vi: 'tham dự' },
+            { zh: '发挥', vi: 'phát huy' },
         ];
 
-        // ================================================================
-        //  LOGIC GAME
-        // ================================================================
-        const app = {
+        // ───────────────────────────────────────────────
+        //  GAME STATE
+        // ───────────────────────────────────────────────
+        const state = {
+            words: [], // shuffled copy
             currentIndex: 0,
             score: 0,
-            answered: false,
-            total: questions.length,
-            userAnswers: new Array(questions.length).fill(-1),
             correctCount: 0,
             wrongCount: 0,
-
-            init() {
-                this.renderQuestion();
-                this.updateProgress();
-                this.updateScore();
-            },
-
-            renderQuestion() {
-                const q = questions[this.currentIndex];
-                const area = document.getElementById('gameArea');
-                const isLast = (this.currentIndex === this.total - 1);
-                const letters = ['A', 'B', 'C', 'D', 'E'];
-
-                let optionsHtml = q.opts.map((opt, idx) => {
-                    return `
-                        <div class="option" data-index="${idx}" onclick="app.selectOption(${idx})">
-                            <div class="letter">${letters[idx] || ''}</div>
-                            <span>${opt}</span>
-                        </div>
-                    `;
-                }).join('');
-
-                area.innerHTML = `
-                    <div class="question-card" id="questionCard">
-                        <div class="q-number">Câu ${this.currentIndex + 1} / ${this.total}</div>
-                        <div class="q-text">${q.q}</div>
-                        <div class="q-source">📖 ${q.note || 'Trích từ file'}</div>
-                        <div class="options" id="optionsContainer">${optionsHtml}</div>
-                        <div class="feedback" id="feedback"></div>
-                    </div>
-                    <div class="actions">
-                        <button class="btn btn-outline" onclick="app.resetGame()">⟳ Làm lại</button>
-                        <button class="btn btn-primary" id="nextBtn" disabled onclick="app.nextQuestion()">
-                            ${isLast ? '🏁 Xem kết quả' : 'Tiếp theo →'}
-                        </button>
-                    </div>
-                `;
-
-                const prev = this.userAnswers[this.currentIndex];
-                if (prev !== -1) {
-                    this.restoreAnsweredState(prev);
-                } else {
-                    this.answered = false;
-                    document.getElementById('nextBtn').disabled = true;
-                }
-                this.updateProgress();
-                this.updateScore();
-            },
-
-            restoreAnsweredState(selectedIdx) {
-                const q = questions[this.currentIndex];
-                const options = document.querySelectorAll('.option');
-                const feedback = document.getElementById('feedback');
-                const nextBtn = document.getElementById('nextBtn');
-
-                options.forEach((el, idx) => {
-                    el.classList.add('disabled');
-                    if (idx === q.ans) el.classList.add('show-correct');
-                    if (idx === selectedIdx && idx !== q.ans) el.classList.add('wrong');
-                    if (idx === selectedIdx && idx === q.ans) el.classList.add('correct');
-                });
-
-                const isCorrect = (selectedIdx === q.ans);
-                feedback.className = `feedback ${isCorrect ? 'correct' : 'wrong'}`;
-                feedback.innerHTML = `
-                    <span>${isCorrect ? '✅' : '❌'}</span>
-                    <span>${isCorrect ? 'Chính xác!' : 'Sai rồi.'} 
-                    <span class="bold-answer">Đáp án đúng: ${q.opts[q.ans]}</span>
-                    </span>
-                `;
-                feedback.style.display = 'flex';
-                this.answered = true;
-                nextBtn.disabled = false;
-            },
-
-            selectOption(index) {
-                if (this.answered) return;
-                const q = questions[this.currentIndex];
-                const options = document.querySelectorAll('.option');
-                const feedback = document.getElementById('feedback');
-                const nextBtn = document.getElementById('nextBtn');
-                const isCorrect = (index === q.ans);
-
-                options.forEach(el => el.classList.add('disabled'));
-                options.forEach((el, idx) => {
-                    if (idx === q.ans) el.classList.add('show-correct');
-                    if (idx === index && idx !== q.ans) el.classList.add('wrong');
-                    if (idx === index && idx === q.ans) el.classList.add('correct');
-                });
-
-                if (isCorrect) {
-                    this.score += 1;
-                    this.correctCount += 1;
-                } else {
-                    this.wrongCount += 1;
-                }
-                this.userAnswers[this.currentIndex] = index;
-                this.updateScore();
-
-                feedback.className = `feedback ${isCorrect ? 'correct' : 'wrong'}`;
-                feedback.innerHTML = `
-                    <span>${isCorrect ? '✅' : '❌'}</span>
-                    <span>${isCorrect ? 'Chính xác!' : 'Sai rồi.'} 
-                    <span class="bold-answer">Đáp án đúng: ${q.opts[q.ans]}</span>
-                    </span>
-                `;
-                feedback.style.display = 'flex';
-
-                this.answered = true;
-                nextBtn.disabled = false;
-            },
-
-            nextQuestion() {
-                if (this.currentIndex < this.total - 1) {
-                    this.currentIndex++;
-                    this.renderQuestion();
-                } else {
-                    this.showResult();
-                }
-            },
-
-            showResult() {
-                const area = document.getElementById('gameArea');
-                const pct = Math.round((this.score / this.total) * 100);
-                let emoji = '😢';
-                if (pct >= 80) emoji = '🌟';
-                else if (pct >= 60) emoji = '👍';
-
-                area.innerHTML = `
-                    <div class="result-screen">
-                        <div class="big-icon">${emoji}</div>
-                        <h2>${pct >= 70 ? 'Chúc mừng!' : 'Học thêm nhé!'}</h2>
-                        <div class="score-final">${this.score} / ${this.total}</div>
-                        <div class="stats">
-                            <div class="correct-stat"><strong>✅ ${this.correctCount}</strong> Đúng</div>
-                            <div class="wrong-stat"><strong>❌ ${this.wrongCount}</strong> Sai</div>
-                            <div><strong>🎯 ${pct}%</strong> Tỷ lệ</div>
-                        </div>
-                        <button class="btn-restart" onclick="app.resetGame()">🔄 Làm lại từ đầu</button>
-                    </div>
-                `;
-                document.getElementById('progressFill').style.width = '100%';
-                document.getElementById('progressText').textContent = `${this.total} / ${this.total}`;
-                document.getElementById('scoreDisplay').textContent = this.score;
-            },
-
-            resetGame() {
-                this.currentIndex = 0;
-                this.score = 0;
-                this.correctCount = 0;
-                this.wrongCount = 0;
-                this.userAnswers.fill(-1);
-                this.answered = false;
-                this.renderQuestion();
-                this.updateProgress();
-                this.updateScore();
-                document.getElementById('progressFill').style.width = '0%';
-                document.getElementById('progressText').textContent = `0 / ${this.total}`;
-            },
-
-            updateProgress() {
-                const answeredCount = this.userAnswers.filter(a => a !== -1).length;
-                const pct = (answeredCount / this.total) * 100;
-                document.getElementById('progressFill').style.width = `${pct}%`;
-                document.getElementById('progressText').textContent = `${answeredCount} / ${this.total}`;
-            },
-
-            updateScore() {
-                document.getElementById('scoreDisplay').textContent = this.score;
-            }
+            totalAnswered: 0,
+            isAnswered: false,
         };
 
-        document.addEventListener('DOMContentLoaded', () => app.init());
+        // DOM refs
+        const wordDisplay = document.getElementById('wordDisplay');
+        const hintDisplay = document.getElementById('hintDisplay');
+        const answerInput = document.getElementById('answerInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const hintBtn = document.getElementById('hintBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const feedback = document.getElementById('feedback');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const progressFill = document.getElementById('progressFill');
+        const progressLabel = document.getElementById('progressLabel');
+        const correctCountEl = document.getElementById('correctCount');
+        const wrongCountEl = document.getElementById('wrongCount');
+
+        // ───────────────────────────────────────────────
+        //  HELPERS
+        // ───────────────────────────────────────────────
+        function normalize(s) {
+            return s.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function splitMeanings(vi) {
+            // Split by comma, slash, or Chinese comma
+            const parts = vi.split(/[,，、/;；]/).map(s => s.trim()).filter(Boolean);
+            // Also extract main meaning from parentheses: "đăng (báo)" -> "đăng"
+            const expanded = [];
+            for (const p of parts) {
+                const m = p.match(/^([^()]+)/);
+                if (m) expanded.push(m[1].trim());
+                expanded.push(p);
+            }
+            return expanded.map(normalize).filter(Boolean);
+        }
+
+        function isCorrect(input, vi) {
+            const normalizedInput = normalize(input);
+            if (!normalizedInput) return false;
+            const candidates = splitMeanings(vi);
+            // Remove duplicates
+            const unique = [...new Set(candidates)];
+            for (const cand of unique) {
+                if (normalizedInput === cand) return true;
+                // Also allow if input contains the candidate as a whole word
+                if (cand.length > 2 && normalizedInput.includes(cand)) return true;
+                if (normalizedInput.length > 2 && cand.includes(normalizedInput)) return true;
+            }
+            return false;
+        }
+
+        function getCurrentWord() {
+            return state.words[state.currentIndex] || null;
+        }
+
+        // ───────────────────────────────────────────────
+        //  UI UPDATE
+        // ───────────────────────────────────────────────
+        function renderWord() {
+            const word = getCurrentWord();
+            if (!word) {
+                wordDisplay.textContent = '🎉 Hoàn thành!';
+                hintDisplay.textContent = 'Bạn đã học hết từ vựng.';
+                answerInput.disabled = true;
+                submitBtn.disabled = true;
+                return;
+            }
+            wordDisplay.textContent = word.zh;
+            wordDisplay.classList.remove('pop');
+            void wordDisplay.offsetWidth;
+            wordDisplay.classList.add('pop');
+            hintDisplay.textContent = `✍️ Nhập nghĩa tiếng Việt`;
+            answerInput.disabled = false;
+            submitBtn.disabled = false;
+            answerInput.value = '';
+            answerInput.focus();
+            state.isAnswered = false;
+        }
+
+        function updateProgress() {
+            const total = state.words.length;
+            const done = state.currentIndex;
+            const pct = total > 0 ? Math.min(100, (done / total) * 100) : 0;
+            progressFill.style.width = pct + '%';
+            progressLabel.textContent = `${done} / ${total}`;
+        }
+
+        function updateStats() {
+            scoreDisplay.textContent = state.score;
+            correctCountEl.textContent = state.correctCount;
+            wrongCountEl.textContent = state.wrongCount;
+        }
+
+        function setFeedback(message, type, extra = '') {
+            feedback.className = 'feedback';
+            if (type) feedback.classList.add(type);
+            let emoji = '✏️';
+            if (type === 'correct') emoji = '🎉';
+            else if (type === 'wrong') emoji = '😅';
+            let html = `<span class="fb-emoji">${emoji}</span> ${message}`;
+            if (extra) html += ` <span class="fb-answer">${extra}</span>`;
+            feedback.innerHTML = html;
+        }
+
+        // ───────────────────────────────────────────────
+        //  GAME LOGIC
+        // ───────────────────────────────────────────────
+        function nextWord() {
+            state.currentIndex++;
+            updateProgress();
+            if (state.currentIndex >= state.words.length) {
+                // Game complete
+                renderWord();
+                setFeedback('🎊 Chúc mừng! Bạn đã hoàn thành toàn bộ từ vựng!', 'correct');
+                answerInput.disabled = true;
+                submitBtn.disabled = true;
+                return;
+            }
+            renderWord();
+            setFeedback('📝 Nhập nghĩa rồi nhấn "Kiểm tra"');
+            updateStats();
+        }
+
+        function handleSubmit() {
+            if (state.isAnswered) {
+                setFeedback('⏳ Bạn đã trả lời từ này rồi, hãy sang từ tiếp theo.', '');
+                return;
+            }
+            const word = getCurrentWord();
+            if (!word) return;
+
+            const input = answerInput.value.trim();
+            if (!input) {
+                setFeedback('✍️ Vui lòng nhập câu trả lời!', '');
+                return;
+            }
+
+            if (isCorrect(input, word.vi)) {
+                // Correct
+                state.score += 1;
+                state.correctCount += 1;
+                state.totalAnswered += 1;
+                state.isAnswered = true;
+                updateStats();
+                setFeedback('✅ Chính xác!', 'correct', `👉 ${word.vi}`);
+                // Confetti effect
+                spawnConfetti();
+                // Auto advance after delay
+                setTimeout(() => {
+                    if (state.currentIndex < state.words.length - 1) {
+                        nextWord();
+                    } else {
+                        // Last word, mark complete
+                        nextWord(); // will trigger completion
+                    }
+                }, 900);
+            } else {
+                // Wrong
+                state.score -= 1;
+                state.wrongCount += 1;
+                state.totalAnswered += 1;
+                state.isAnswered = true;
+                updateStats();
+                setFeedback('❌ Sai rồi!', 'wrong', `👉 ${word.vi}`);
+                // Shake the word
+                wordDisplay.classList.add('shake');
+                setTimeout(() => wordDisplay.classList.remove('shake'), 500);
+                // Auto advance after delay
+                setTimeout(() => {
+                    if (state.currentIndex < state.words.length - 1) {
+                        nextWord();
+                    } else {
+                        nextWord();
+                    }
+                }, 1600);
+            }
+        }
+
+        function handleSkip() {
+            if (state.isAnswered) {
+                setFeedback('⏳ Bạn đã trả lời rồi, chuyển tiếp thôi.', '');
+                setTimeout(() => {
+                    if (state.currentIndex < state.words.length - 1) {
+                        nextWord();
+                    } else {
+                        nextWord();
+                    }
+                }, 400);
+                return;
+            }
+            const word = getCurrentWord();
+            if (!word) return;
+            state.score -= 1;
+            state.wrongCount += 1;
+            state.totalAnswered += 1;
+            state.isAnswered = true;
+            updateStats();
+            setFeedback('⏭ Bỏ qua', 'wrong', `👉 ${word.vi}`);
+            wordDisplay.classList.add('shake');
+            setTimeout(() => wordDisplay.classList.remove('shake'), 400);
+            setTimeout(() => {
+                if (state.currentIndex < state.words.length - 1) {
+                    nextWord();
+                } else {
+                    nextWord();
+                }
+            }, 1200);
+        }
+
+        function handleHint() {
+            const word = getCurrentWord();
+            if (!word) return;
+            if (state.isAnswered) {
+                setFeedback(`💡 Đáp án: ${word.vi}`, '');
+                return;
+            }
+            // Show first few characters of the Vietnamese meaning
+            const vi = word.vi;
+            const firstPart = vi.split(/[,，、/;；]/)[0].trim();
+            const hint = firstPart.length > 6 ? firstPart.slice(0, 6) + '…' : firstPart;
+            setFeedback(`💡 Gợi ý: "${hint}"`, '');
+        }
+
+        function resetGame() {
+            // Shuffle words
+            const shuffled = [...VOCAB];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            state.words = shuffled;
+            state.currentIndex = 0;
+            state.score = 0;
+            state.correctCount = 0;
+            state.wrongCount = 0;
+            state.totalAnswered = 0;
+            state.isAnswered = false;
+            answerInput.disabled = false;
+            submitBtn.disabled = false;
+            renderWord();
+            updateProgress();
+            updateStats();
+            setFeedback('🔄 Bắt đầu lại! Hãy nhập nghĩa tiếng Việt.', '');
+            answerInput.focus();
+        }
+
+        // ───────────────────────────────────────────────
+        //  CONFETTI
+        // ───────────────────────────────────────────────
+        function spawnConfetti() {
+            const colors = ['#e67e22', '#c0392b', '#f1c40f', '#2ecc71', '#3498db', '#9b59b6'];
+            for (let i = 0; i < 18; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'confetti-dot';
+                dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+                dot.style.left = (20 + Math.random() * 60) + 'vw';
+                dot.style.top = (20 + Math.random() * 40) + 'vh';
+                dot.style.width = (6 + Math.random() * 10) + 'px';
+                dot.style.height = dot.style.width;
+                dot.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(dot);
+                setTimeout(() => dot.remove(), 800);
+            }
+        }
+
+        // ───────────────────────────────────────────────
+        //  KEYBOARD SHORTCUTS
+        // ───────────────────────────────────────────────
+        answerInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                submitBtn.click();
+            }
+        });
+
+        // ───────────────────────────────────────────────
+        //  EVENT BINDING
+        // ───────────────────────────────────────────────
+        submitBtn.addEventListener('click', handleSubmit);
+        hintBtn.addEventListener('click', handleHint);
+        skipBtn.addEventListener('click', handleSkip);
+        resetBtn.addEventListener('click', resetGame);
+
+        // ───────────────────────────────────────────────
+        //  INIT
+        // ───────────────────────────────────────────────
+        resetGame();
     </script>
+
 </body>
 </html>
