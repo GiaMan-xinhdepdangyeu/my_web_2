@@ -32,7 +32,6 @@
             transition: all 0.3s ease;
         }
 
-        /* Header */
         .header {
             display: flex;
             flex-wrap: wrap;
@@ -99,7 +98,6 @@
             background: #1f3a5a;
         }
 
-        /* Controls */
         .controls {
             display: flex;
             justify-content: flex-end;
@@ -169,7 +167,6 @@
             background: #eef4fa;
         }
 
-        /* Questions */
         .question-card {
             background: white;
             border-radius: 28px;
@@ -334,7 +331,6 @@
             margin-left: 6px;
         }
 
-        /* result message */
         .result-banner {
             margin-top: 14px;
             padding: 12px 20px;
@@ -360,7 +356,6 @@
             border: 1px solid #f5c8c4;
         }
 
-        /* empty state */
         .empty-message {
             text-align: center;
             padding: 40px 20px;
@@ -368,46 +363,37 @@
             font-size: 18px;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
             .app {
                 padding: 18px 16px 30px;
                 border-radius: 28px;
             }
-
             .logo h1 {
                 font-size: 20px;
             }
-
             .lesson-tab {
                 padding: 6px 14px;
                 font-size: 13px;
             }
-
             .question-card {
                 padding: 18px 16px 22px;
             }
-
             .question-text {
                 font-size: 15px;
             }
-
             .slot {
                 min-width: 44px;
                 min-height: 40px;
                 font-size: 13px;
                 padding: 2px 8px;
             }
-
             .answer-item {
                 font-size: 13px;
                 padding: 6px 14px;
             }
-
             .controls {
                 justify-content: center;
             }
-
             .btn {
                 padding: 8px 18px;
                 font-size: 13px;
@@ -420,44 +406,36 @@
                 align-items: stretch;
                 gap: 12px;
             }
-
             .lesson-tabs {
                 justify-content: center;
             }
-
             .question-text {
                 font-size: 14px;
                 line-height: 1.7;
             }
-
             .slot {
                 min-width: 36px;
                 min-height: 34px;
                 font-size: 12px;
                 padding: 2px 6px;
             }
-
             .answer-item {
                 font-size: 12px;
                 padding: 5px 12px;
             }
         }
 
-        /* Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
         }
-
         ::-webkit-scrollbar-track {
             background: #eef2f7;
             border-radius: 10px;
         }
-
         ::-webkit-scrollbar-thumb {
             background: #b8ccdd;
             border-radius: 10px;
         }
-
         ::-webkit-scrollbar-thumb:hover {
             background: #9bb7d0;
         }
@@ -466,145 +444,170 @@
 <body>
 
     <div class="app" id="app">
-        <!-- Header -->
         <div class="header">
             <div class="logo">
                 <span>📚</span>
                 <h1>Kéo thả ứng văn</h1>
             </div>
-            <div class="lesson-tabs" id="lessonTabs">
-                <!-- dynamic tabs -->
-            </div>
+            <div class="lesson-tabs" id="lessonTabs"></div>
         </div>
 
-        <!-- Controls -->
         <div class="controls">
             <button class="btn btn-success" id="checkAllBtn">✅ Kiểm tra tất cả</button>
             <button class="btn btn-warning" id="resetAllBtn">🔄 Làm lại tất cả</button>
         </div>
 
-        <!-- Main content -->
-        <div id="content">
-            <!-- dynamic questions -->
-        </div>
+        <div id="content"></div>
     </div>
 
     <script>
-        // =============== DATA ===============
+        // ============================================================
+        // DỮ LIỆU THẬT – ĐÃ CHỈNH SỬA SỐ LƯỢNG SLOT KHỚP VỚI ĐÁP ÁN
+        // ============================================================
         const allData = {
             "Bài 1": [{
                 id: "b1c1",
-                text: "应用文是我们日常生活中经常用到的一种文体。它包括 [blank], [blank], [blank], [blank], [blank].",
-                answers: ["介绍自己的实验或研究的结果", "写一份申请报告", "给我们的研究提供基金", "一些说明性的文章",
+                text: "应用文是我们日常生活中经常用到的一种文体。它包括 — , — , — , — , —",
+                answers: [
+                    "介绍自己的实验或研究的结果",
+                    "写一份申请报告",
+                    "给我们的研究提供基金",
+                    "一些说明性的文章",
                     "为自己的产品写一些广告介绍"
                 ]
             }, {
                 id: "b1c2",
-                text: "学科学和工程的人可以用应用文的形式来 [blank], [blank] 写 [blank] 来 [blank]，或 [blank].",
+                text: "学科学和工程的人可以用应用文的形式来 — , — 写 — 来 —，或 —",
                 answers: ["介绍实验结果", "写申请报告", "提供基金", "说明性文章", "广告介绍"]
             }, {
                 id: "b1c3",
-                text: "学商业的人可以学着用应用文的形式来写 [blank], [blank], [blank] 和 [blank] 等等",
+                text: "学商业的人可以学着用应用文的形式来写 — , — , — 和 — 等等",
                 answers: ["调查研究", "市场报告", "经济合同", "商业文件"]
+            }, {
+                id: "b1c4",
+                text: "应用文的基本特点是 — 。它强调 — 和 — 。此外，应用文还有很强的 — ，应用文的另一个特点是它的 —",
+                // ⚠️ ĐÁP ÁN TẠM (bạn có thể sửa lại theo ý mình)
+                answers: ["tính thực dụng", "tính chân thực", "tính kịp thời", "tính hiệu quả", "tính quy phạm"]
             }],
             "Bài 2": [{
                 id: "b2c1",
-                text: "名片的好处在于 [blank], [blank], [blank].",
+                text: "名片的好处在于 — , — , —",
+                // Đáp án gốc từ dữ liệu (lấy 3 cái đầu)
                 answers: ["介绍实验结果", "写申请报告", "提供基金"]
             }, {
                 id: "b2c2",
-                text: "个人履历一般是为了 [blank]、[blank]、[blank] 或 [blank] 而写作的。",
+                text: "个人履历一般是为了 — 、 — 、 — 或 — 而写作的。",
                 answers: ["求职", "升学", "请求升级", "其他特殊需要"]
             }, {
                 id: "b2c3",
-                text: "要想写好一份出色的个人履历，首先 [blank]。其次 [blank]。第三 [blank]。",
-                answers: ["首先，写作者本人应该针对工作的要求不断学习新知识，努力充实自己，以适应所申请的工作的需要。",
+                text: "要想写好一份出色的个人履历，首先 — 。其次 — 。第三 — 。",
+                answers: [
+                    "首先，写作者本人应该针对工作的要求不断学习新知识，努力充实自己，以适应所申请的工作的需要。",
                     "其次，写作者应该熟悉个人履历的写作格式，了解它的组织结构。",
                     "第三，写作个人履历的时候，还要注意写作技巧和编排合理，使它的内容突出、醒目。"
                 ]
             }, {
                 id: "b2c4",
-                text: "一般来说，写作个人履历大致按照 [blank] 和 [blank] 这两种规范来写。",
+                text: "一般来说，写作个人履历大致按照 — 和 — 这两种规范来写。",
                 answers: ["时序性", "功能性"]
             }, {
                 id: "b2c5",
-                text: "个人履历的主要内容有 a. [blank]；b. [blank]；c. [blank]；d. [blank]；e. [blank]；f. [blank]。",
-                answers: ["全名、通信地址、电话", "工作的历史和工作经验", "学历或教育背景", "特殊技能", "发表文章或专业贡献",
+                text: "个人履历的主要内容有 a. — ；b. — ；c. — ；d. — ；e. — ；f. — 。",
+                answers: [
+                    "全名、通信地址、电话",
+                    "工作的历史和工作经验",
+                    "学历或教育背景",
+                    "特殊技能",
+                    "发表文章或专业贡献",
                     "可提供的推荐人或单位"
                 ]
             }, {
                 id: "b2c6",
-                text: "写作个人履历时应该注意 a. [blank]，b. [blank]，c. [blank]，d. [blank] 等几个方面的问题。",
+                text: "写作个人履历时应该注意 a. — ，b. — ，c. — ，d. — 等几个方面的问题。",
                 answers: ["时间顺序", "详细和省略", "格式要求", "避免使用的词语"]
             }],
             "Bài 3": [{
                 id: "b3c1",
-                text: "一般的信函是由 [blank] 和 [blank] 两部分组成。",
+                text: "一般的信函是由 — 和 — 两部分组成。",
                 answers: ["信文", "信封"]
             }, {
                 id: "b3c2",
-                text: "信文的格式一般包括 [blank]、[blank]、[blank]、[blank]、[blank] 和 [blank] 等组成。有时候写信人觉得写完了信还有事情要补充，还可以写 [blank]。",
+                text: "信文的格式一般包括 — 、 — 、 — 、 — 、 — 和 — 等组成。有时候写信人觉得写完了信还有事情要补充，还可以写 — 。",
                 answers: ["称谓", "问候语段", "正文", "祝颂语", "署名", "日期", "附言"]
             }, {
                 id: "b3c3",
-                text: "私人写信的称谓一般由写信人和收信人之间的关系而定。一般的称谓类型包括 a. [blank] b. [blank] c. [blank] d. [blank] 几种。",
+                text: "私人写信的称谓一般由写信人和收信人之间的关系而定。一般的称谓类型包括 a. — b. — c. — d. — 几种。",
                 answers: ["家人或亲属", "师友", "熟人", "未见过面的人"]
             }, {
                 id: "b3c4",
-                text: "写中文信和英文信最大的不同在于，中文信有一个专门的问候语段。问候语段一般包括 a. [blank] b. [blank] 和 c. [blank] 等。",
+                text: "写中文信和英文信最大的不同在于，中文信有一个专门的问候语段。问候语段一般包括 a. — b. — 和 c. — 等。",
                 answers: ["一般性问候", "节日、气候或季节性的问候", "特殊性问候或就事论事的问候"]
             }, {
                 id: "b3c5",
-                text: "中文书信的正文有大约下面几种类型：a. [blank] b. [blank] c. [blank] d. [blank] e. [blank] f. [blank]。",
-                answers: ["叙述性的书信正文", "解释性的书信正文", "议论性的书信正文", "应酬性的书信正文",
-                    "表达感情性的书信正文", "其他"
+                text: "中文书信的正文有大约下面几种类型：a. — b. — c. — d. — e. — f. — 。",
+                answers: [
+                    "叙述性的书信正文",
+                    "解释性的书信正文",
+                    "议论性的书信正文",
+                    "应酬性的书信正文",
+                    "表达感情性的书信正文",
+                    "其他"
                 ]
             }],
             "Bài 4": [{
                 id: "b4c1",
-                text: "事务性信函一般是在 [blank], [blank], [blank] 几种情况下使用：",
+                text: "事务性信函一般是在 — , — , — 几种情况下使用：",
                 answers: ["公司机构和公司机构之间", "私人之间谈公务", "公司机构和私人之间"]
             }, {
                 id: "b4c2",
-                text: "在社会生活中，人们常常会被：[blank]、[blank]、[blank]、[blank] 要求写推荐信。有时候也会为了 [blank]。",
+                text: "在社会生活中，人们常常会被： — 、 — 、 — 、 — 要求写推荐信。有时候也会为了 — 。",
                 answers: ["雇员", "学生", "助手", "朋友", "表扬一个人的学习和工作成就"]
             }, {
                 id: "b4c3",
-                text: "求职信的重要性是 1. [blank]，2. [blank]，3. [blank]，4. [blank]。",
-                answers: ["给别人较深刻和醒目的印象", "展示自己在简历上不能展示出来的长处",
-                    "展示自己的聪明才智、抱负、计划等", "显示应用语言和写作的能力"
+                text: "求职信的重要性是 1. — ，2. — ，3. — ，4. — 。",
+                answers: [
+                    "给别人较深刻和醒目的印象",
+                    "展示自己在简历上不能展示出来的长处",
+                    "展示自己的聪明才智、抱负、计划等",
+                    "显示应用语言和写作的能力"
                 ]
             }, {
                 id: "b4c4",
-                text: "求职信一般要写得 [blank]，[blank]，[blank]。它的长度一般在 [blank] 比较合适。",
+                text: "求职信一般要写得 — ， — ， — 。它的长度一般在 — 比较合适。",
                 answers: ["清晰明了", "诚恳自信", "不要写得太长", "2/3或一张纸"]
             }, {
                 id: "b4c5",
-                text: "求职信和简历的不同是 1. [blank]，2. [blank]，3. [blank]，4. [blank]。",
-                answers: ["求职信没有固定格式，简历有自己特定的格式", "求职信可以展示简历上不能展示的长处",
-                    "求职信可以写自己的看法、见解、抱负、计划", "求职信可以显示语言和写作能力"
+                text: "求职信和简历的不同是 1. — ，2. — ，3. — ，4. — 。",
+                answers: [
+                    "求职信没有固定格式，简历有自己特定的格式",
+                    "求职信可以展示简历上不能展示的长处",
+                    "求职信可以写自己的看法、见解、抱负、计划",
+                    "求职信可以显示语言和写作能力"
                 ]
             }, {
                 id: "b4c6",
-                text: "事务性信函不像私人信函那么 [blank]，也不像商业信函那么 [blank]。",
+                text: "事务性信函不像私人信函那么 — ，也不像商业信函那么 — 。",
                 answers: ["亲切和随便", "正规和严肃"]
             }],
             "Bài 5": [{
                 id: "b5c1",
-                text: "便条实际上是 [blank] 或 [blank]。",
+                text: "便条实际上是 — 或 — 。",
                 answers: ["最简单的信", "信的浓缩"]
             }, {
                 id: "b5c2",
-                text: "虽然便条是一种非正式的书信，但便条除了可以 [blank]，也可以 [blank]。",
+                text: "虽然便条是一种非正式的书信，但便条除了可以 — ，也可以 — 。",
                 answers: ["用于私人和朋友之间", "用于公务和商务活动"]
             }, {
                 id: "b5c3",
-                text: "写便条时要注意：A. [blank]。B. [blank]。C. [blank]。D. [blank]。",
+                text: "写便条时要注意：A. — 。B. — 。C. — 。D. — 。",
                 answers: ["写给谁的", "写的是什么事", "谁写的", "什么时候写的"]
             }, {
                 id: "b5c4",
-                text: "便条的限制性是 [blank]，[blank]，[blank]，[blank]，所以对长辈或不太熟悉的人最好写正式的信函。",
-                answers: ["省略客气话", "一般都不用信封", "不通过邮局寄达而是放在公开处或通过别人转送",
+                text: "便条的限制性是 — ， — ， — ， — ，所以对长辈或不太熟悉的人最好写正式的信函。",
+                answers: [
+                    "省略客气话",
+                    "一般都不用信封",
+                    "不通过邮局寄达而是放在公开处或通过别人转送",
                     "不讲究形式和礼节"
                 ]
             }]
@@ -617,7 +620,7 @@
         function initState() {
             for (const [lessonName, questions] of Object.entries(allData)) {
                 for (const q of questions) {
-                    const slotCount = (q.text.match(/\[blank\]/g) || []).length;
+                    const slotCount = (q.text.match(/—/g) || []).length;
                     state[q.id] = {
                         slotAnswers: new Array(slotCount).fill(null),
                         availableAnswers: q.answers.map((_, i) => i)
@@ -650,18 +653,17 @@
 
                 const label = document.createElement('div');
                 label.className = 'question-label';
-                const slotCount = (q.text.match(/\[blank\]/g) || []).length;
+                const slotCount = (q.text.match(/—/g) || []).length;
                 label.innerHTML = `
                     <span>📌 ${q.id.toUpperCase()}</span>
                     <span class="badge">${slotCount} chỗ trống</span>
                 `;
                 card.appendChild(label);
 
-                // Question text with slots
                 const textDiv = document.createElement('div');
                 textDiv.className = 'question-text';
 
-                const parts = q.text.split(/\[blank\]/);
+                const parts = q.text.split(/—/);
                 const s = state[q.id];
                 for (let i = 0; i < parts.length; i++) {
                     const span = document.createElement('span');
@@ -694,7 +696,6 @@
 
                 card.appendChild(textDiv);
 
-                // Answers container
                 const ansContainer = document.createElement('div');
                 ansContainer.className = 'answers-container';
                 ansContainer.dataset.questionId = q.id;
@@ -720,7 +721,6 @@
 
                 card.appendChild(ansContainer);
 
-                // Result banner
                 const banner = document.createElement('div');
                 banner.className = 'result-banner';
                 banner.id = `result-${q.id}`;
@@ -729,10 +729,6 @@
                 content.appendChild(card);
             }
 
-            // Attach drag & drop events
-            setupDragDrop();
-
-            // Update tabs
             updateTabs(lessonName);
         }
 
@@ -751,350 +747,10 @@
             }
         }
 
-        // =============== DRAG & DROP ===============
-        function setupDragDrop() {
-            // Drag start for answer items and filled slots
-            document.querySelectorAll('.answer-item, .slot.filled').forEach(el => {
-                el.addEventListener('dragstart', handleDragStart);
-                el.addEventListener('dragend', handleDragEnd);
-            });
-
-            // Drag over / drop on slots
-            document.querySelectorAll('.slot').forEach(el => {
-                el.addEventListener('dragover', handleDragOver);
-                el.addEventListener('dragenter', handleDragEnter);
-                el.addEventListener('dragleave', handleDragLeave);
-                el.addEventListener('drop', handleDropOnSlot);
-            });
-
-            // Drop on answers container (to return)
-            document.querySelectorAll('.answers-container').forEach(el => {
-                el.addEventListener('dragover', handleDragOver);
-                el.addEventListener('drop', handleDropOnContainer);
-            });
-
-            // Also drop on question card (for returning)
-            document.querySelectorAll('.question-card').forEach(el => {
-                el.addEventListener('dragover', handleDragOver);
-                el.addEventListener('drop', handleDropOnCard);
-            });
-        }
-
+        // =============== DRAG & DROP (DELEGATION) ===============
         let draggedData = null;
 
-        function handleDragStart(e) {
-            const el = e.target;
-            let questionId, answerId, slotIndex = null;
-            let type = 'available';
-
-            if (el.classList.contains('answer-item')) {
-                questionId = el.dataset.questionId;
-                answerId = parseInt(el.dataset.answerId);
-                type = 'available';
-            } else if (el.classList.contains('slot') && el.classList.contains('filled')) {
-                questionId = el.dataset.questionId;
-                answerId = parseInt(el.dataset.answerId);
-                slotIndex = parseInt(el.dataset.slotIndex);
-                type = 'slot';
-            } else {
-                e.preventDefault();
-                return;
-            }
-
-            draggedData = { questionId, answerId, slotIndex, type };
-            e.dataTransfer.setData('text/plain', JSON.stringify(draggedData));
-            e.dataTransfer.effectAllowed = 'move';
-
-            // Visual feedback
-            setTimeout(() => {
-                el.classList.add('dragging');
-            }, 0);
-        }
-
-        function handleDragEnd(e) {
-            e.target.classList.remove('dragging');
-            document.querySelectorAll('.slot.dragover').forEach(el => el.classList.remove('dragover'));
-            document.querySelectorAll('.answers-container.droppable').forEach(el => el.classList.remove('droppable'));
-        }
-
-        function handleDragOver(e) {
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'move';
-            const target = e.target.closest('.slot') || e.target.closest('.answers-container');
-            if (target) {
-                target.classList.add('dragover');
-            }
-        }
-
-        function handleDragEnter(e) {
-            e.preventDefault();
-        }
-
-        function handleDragLeave(e) {
-            const target = e.target.closest('.slot') || e.target.closest('.answers-container');
-            if (target) {
-                target.classList.remove('dragover');
-            }
-        }
-
-        function handleDropOnSlot(e) {
-            e.preventDefault();
-            const slot = e.target.closest('.slot');
-            if (!slot) return;
-            slot.classList.remove('dragover');
-
-            const raw = e.dataTransfer.getData('text/plain');
-            if (!raw) return;
-            const src = JSON.parse(raw);
-
-            const qId = slot.dataset.questionId;
-            const targetIdx = parseInt(slot.dataset.slotIndex);
-            const s = state[qId];
-
-            if (!s) return;
-
-            // If target slot is filled, we need to handle swap
-            const targetAnswerId = s.slotAnswers[targetIdx];
-
-            // Case: drag from available
-            if (src.type === 'available' && src.questionId === qId) {
-                const srcAnswerId = src.answerId;
-                // Check if srcAnswerId is still available
-                if (!s.availableAnswers.includes(srcAnswerId)) return;
-
-                if (targetAnswerId !== null) {
-                    // Swap: put targetAnswer back to available, srcAnswer into slot
-                    s.availableAnswers.push(targetAnswerId);
-                    s.availableAnswers = s.availableAnswers.filter(id => id !== srcAnswerId);
-                    s.slotAnswers[targetIdx] = srcAnswerId;
-                } else {
-                    // Just place
-                    s.availableAnswers = s.availableAnswers.filter(id => id !== srcAnswerId);
-                    s.slotAnswers[targetIdx] = srcAnswerId;
-                }
-                reRenderQuestion(qId);
-                return;
-            }
-
-            // Case: drag from slot (same or different question)
-            if (src.type === 'slot') {
-                const srcQId = src.questionId;
-                const srcSlotIdx = src.slotIndex;
-                const srcAnswerId = src.answerId;
-
-                if (srcQId === qId && srcSlotIdx === targetIdx) return; // drop on itself
-
-                const srcState = state[srcQId];
-                if (!srcState) return;
-
-                // Get the answer from source slot
-                if (srcState.slotAnswers[srcSlotIdx] !== srcAnswerId) return; // stale
-
-                if (targetAnswerId !== null) {
-                    // Swap: put targetAnswer into source slot, srcAnswer into target slot
-                    srcState.slotAnswers[srcSlotIdx] = targetAnswerId;
-                    s.slotAnswers[targetIdx] = srcAnswerId;
-                    // available unchanged
-                } else {
-                    // Move srcAnswer to target, source becomes null
-                    srcState.slotAnswers[srcSlotIdx] = null;
-                    s.slotAnswers[targetIdx] = srcAnswerId;
-                    // If source and target are different questions, we need to update available
-                    if (srcQId !== qId) {
-                        // Remove srcAnswer from target's available if present (shouldn't be)
-                        s.availableAnswers = s.availableAnswers.filter(id => id !== srcAnswerId);
-                        // Add srcAnswer back to source's available? No, because it's now in target slot.
-                        // Actually, since it was in a slot, it wasn't in available.
-                        // Nothing to add back.
-                    }
-                }
-
-                // If source and target are different, ensure source state consistency
-                if (srcQId !== qId) {
-                    // If targetAnswer was null, source slot becomes null, no available change.
-                    // If targetAnswer not null, targetAnswer is now in source slot, it should be removed from target's available if it was there? 
-                    // But targetAnswer was in target slot, so it wasn't in available.
-                    // So no change to available.
-                }
-
-                reRenderQuestion(srcQId);
-                reRenderQuestion(qId);
-                return;
-            }
-
-            // Case: drag from answer of another question? Not allowed.
-        }
-
-        function handleDropOnContainer(e) {
-            e.preventDefault();
-            const container = e.target.closest('.answers-container');
-            if (!container) return;
-            container.classList.remove('droppable');
-
-            const raw = e.dataTransfer.getData('text/plain');
-            if (!raw) return;
-            const src = JSON.parse(raw);
-
-            // Only allow returning if dragging from a slot
-            if (src.type !== 'slot') return;
-
-            const qId = src.questionId;
-            const s = state[qId];
-            if (!s) return;
-
-            const slotIdx = src.slotIndex;
-            const answerId = src.answerId;
-
-            if (s.slotAnswers[slotIdx] !== answerId) return;
-
-            // Return to available
-            s.slotAnswers[slotIdx] = null;
-            if (!s.availableAnswers.includes(answerId)) {
-                s.availableAnswers.push(answerId);
-                s.availableAnswers.sort((a, b) => a - b);
-            }
-
-            reRenderQuestion(qId);
-        }
-
-        function handleDropOnCard(e) {
-            // If drop on card but not on slot or container, treat as return
-            const target = e.target.closest('.slot') || e.target.closest('.answers-container');
-            if (target) return; // already handled
-
-            e.preventDefault();
-            const card = e.target.closest('.question-card');
-            if (!card) return;
-
-            const raw = e.dataTransfer.getData('text/plain');
-            if (!raw) return;
-            const src = JSON.parse(raw);
-
-            if (src.type !== 'slot') return;
-
-            const qId = src.questionId;
-            const s = state[qId];
-            if (!s) return;
-
-            const slotIdx = src.slotIndex;
-            const answerId = src.answerId;
-            if (s.slotAnswers[slotIdx] !== answerId) return;
-
-            s.slotAnswers[slotIdx] = null;
-            if (!s.availableAnswers.includes(answerId)) {
-                s.availableAnswers.push(answerId);
-                s.availableAnswers.sort((a, b) => a - b);
-            }
-
-            reRenderQuestion(qId);
-        }
-
-        // =============== HELPERS ===============
-        function reRenderQuestion(qId) {
-            const card = document.querySelector(`.question-card[data-question-id="${qId}"]`);
-            if (!card) return;
-
-            const q = getQuestionData(qId);
-            if (!q) return;
-
-            const s = state[qId];
-            const slotCount = (q.text.match(/\[blank\]/g) || []).length;
-
-            // Update slots
-            const slots = card.querySelectorAll('.slot');
-            const parts = q.text.split(/\[blank\]/);
-            // Rebuild text div
-            const textDiv = card.querySelector('.question-text');
-            textDiv.innerHTML = '';
-
-            for (let i = 0; i < parts.length; i++) {
-                const span = document.createElement('span');
-                span.className = 'text-part';
-                span.textContent = parts[i];
-                textDiv.appendChild(span);
-
-                if (i < slotCount) {
-                    const slot = document.createElement('span');
-                    slot.className = 'slot';
-                    slot.dataset.questionId = qId;
-                    slot.dataset.slotIndex = i;
-
-                    const answerId = s.slotAnswers[i];
-                    if (answerId !== null) {
-                        slot.classList.add('filled');
-                        const ansSpan = document.createElement('span');
-                        ansSpan.className = 'slot-answer';
-                        ansSpan.textContent = q.answers[answerId];
-                        slot.appendChild(ansSpan);
-                        slot.draggable = true;
-                        slot.dataset.answerId = answerId;
-                    } else {
-                        slot.textContent = '⬜';
-                        slot.draggable = false;
-                    }
-                    textDiv.appendChild(slot);
-                }
-            }
-
-            // Update answers container
-            const ansContainer = card.querySelector('.answers-container');
-            ansContainer.innerHTML = '';
-            const available = s.availableAnswers;
-            for (const idx of available) {
-                const ansDiv = document.createElement('div');
-                ansDiv.className = 'answer-item';
-                ansDiv.textContent = q.answers[idx];
-                ansDiv.draggable = true;
-                ansDiv.dataset.questionId = qId;
-                ansDiv.dataset.answerId = idx;
-                ansContainer.appendChild(ansDiv);
-            }
-
-            if (available.length === 0) {
-                const empty = document.createElement('div');
-                empty.style.cssText =
-                    'color:#8aa0b8; font-size:14px; padding:8px 0; width:100%; text-align:center;';
-                empty.textContent = '✅ Tất cả đáp án đã được sử dụng';
-                ansContainer.appendChild(empty);
-            }
-
-            // Re-attach events
-            card.querySelectorAll('.answer-item, .slot.filled').forEach(el => {
-                el.addEventListener('dragstart', handleDragStart);
-                el.addEventListener('dragend', handleDragEnd);
-            });
-            card.querySelectorAll('.slot').forEach(el => {
-                el.addEventListener('dragover', handleDragOver);
-                el.addEventListener('dragenter', handleDragEnter);
-                el.addEventListener('dragleave', handleDragLeave);
-                el.addEventListener('drop', handleDropOnSlot);
-            });
-            // Container and card events already attached via delegation? We'll reattach to be safe.
-            // But we use event listeners on the elements directly, so we need to re-add.
-            // Actually, we already have global listeners? No, we attached to specific elements.
-            // We'll just re-run setupDragDrop to cover everything, but that might duplicate.
-            // Better to just reattach to the new elements.
-            // Since we use direct listeners, we need to re-add.
-            // I'll just re-run setupDragDrop for all.
-            // But to avoid duplicates, we can remove old listeners first? Not easy.
-            // We'll use a different approach: use event delegation on document for drag events.
-            // Let's switch to delegation to simplify.
-
-            // After re-render, re-run full setup (it will attach to all current elements)
-            // But we need to remove old listeners to avoid duplicates.
-            // We'll use a flag to prevent duplicate, or just use a single setup.
-            // For simplicity, I'll re-run setupDragDrop which will attach to all current elements.
-            // But it will attach multiple times if called repeatedly. We can clear all listeners by cloning? 
-            // A cleaner way: use event delegation on document.
-            // I'll refactor to use delegation.
-        }
-
-        // =============== DELEGATION-BASED EVENTS ===============
-        // We'll use document-level delegation to handle all drag/drop events.
-        // This avoids re-attaching after re-render.
-
         function initDragDropDelegation() {
-            // Drag start
             document.addEventListener('dragstart', function(e) {
                 const el = e.target;
                 if (!el.classList.contains('answer-item') && !(el.classList.contains('slot') && el.classList.contains(
@@ -1160,23 +816,18 @@
                 if (!raw) return;
                 const src = JSON.parse(raw);
 
-                // If drop on slot
                 if (slot) {
                     e.preventDefault();
                     slot.classList.remove('dragover');
                     handleSlotDrop(slot, src);
                     return;
                 }
-
-                // If drop on container (answers area)
                 if (container) {
                     e.preventDefault();
                     container.classList.remove('dragover');
                     handleContainerDrop(container, src);
                     return;
                 }
-
-                // If drop on card (outside slot/container)
                 if (card) {
                     e.preventDefault();
                     const qId = card.dataset.questionId;
@@ -1193,7 +844,6 @@
                         }
                         reRenderQuestion(qId);
                     }
-                    return;
                 }
             });
         }
@@ -1205,7 +855,6 @@
             if (!s) return;
             const targetAnswerId = s.slotAnswers[targetIdx];
 
-            // Drag from available
             if (src.type === 'available' && src.questionId === qId) {
                 const srcAnswerId = src.answerId;
                 if (!s.availableAnswers.includes(srcAnswerId)) return;
@@ -1221,7 +870,6 @@
                 return;
             }
 
-            // Drag from slot
             if (src.type === 'slot') {
                 const srcQId = src.questionId;
                 const srcSlotIdx = src.slotIndex;
@@ -1232,7 +880,6 @@
                 if (srcState.slotAnswers[srcSlotIdx] !== srcAnswerId) return;
 
                 if (targetAnswerId !== null) {
-                    // Swap
                     srcState.slotAnswers[srcSlotIdx] = targetAnswerId;
                     s.slotAnswers[targetIdx] = srcAnswerId;
                 } else {
@@ -1242,9 +889,7 @@
                         s.availableAnswers = s.availableAnswers.filter(id => id !== srcAnswerId);
                     }
                 }
-                if (srcQId !== qId) {
-                    reRenderQuestion(srcQId);
-                }
+                if (srcQId !== qId) reRenderQuestion(srcQId);
                 reRenderQuestion(qId);
                 return;
             }
@@ -1265,6 +910,67 @@
                 s.availableAnswers.sort((a, b) => a - b);
             }
             reRenderQuestion(qId);
+        }
+
+        function reRenderQuestion(qId) {
+            const card = document.querySelector(`.question-card[data-question-id="${qId}"]`);
+            if (!card) return;
+            const q = getQuestionData(qId);
+            if (!q) return;
+            const s = state[qId];
+            const slotCount = (q.text.match(/—/g) || []).length;
+            const textDiv = card.querySelector('.question-text');
+            textDiv.innerHTML = '';
+
+            const parts = q.text.split(/—/);
+            for (let i = 0; i < parts.length; i++) {
+                const span = document.createElement('span');
+                span.className = 'text-part';
+                span.textContent = parts[i];
+                textDiv.appendChild(span);
+
+                if (i < slotCount) {
+                    const slot = document.createElement('span');
+                    slot.className = 'slot';
+                    slot.dataset.questionId = qId;
+                    slot.dataset.slotIndex = i;
+
+                    const answerId = s.slotAnswers[i];
+                    if (answerId !== null) {
+                        slot.classList.add('filled');
+                        const ansSpan = document.createElement('span');
+                        ansSpan.className = 'slot-answer';
+                        ansSpan.textContent = q.answers[answerId];
+                        slot.appendChild(ansSpan);
+                        slot.draggable = true;
+                        slot.dataset.answerId = answerId;
+                    } else {
+                        slot.textContent = '⬜';
+                        slot.draggable = false;
+                    }
+                    textDiv.appendChild(slot);
+                }
+            }
+
+            const ansContainer = card.querySelector('.answers-container');
+            ansContainer.innerHTML = '';
+            const available = s.availableAnswers;
+            for (const idx of available) {
+                const ansDiv = document.createElement('div');
+                ansDiv.className = 'answer-item';
+                ansDiv.textContent = q.answers[idx];
+                ansDiv.draggable = true;
+                ansDiv.dataset.questionId = qId;
+                ansDiv.dataset.answerId = idx;
+                ansContainer.appendChild(ansDiv);
+            }
+            if (available.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.cssText =
+                    'color:#8aa0b8; font-size:14px; padding:8px 0; width:100%; text-align:center;';
+                empty.textContent = '✅ Tất cả đáp án đã được sử dụng';
+                ansContainer.appendChild(empty);
+            }
         }
 
         // =============== CHECK & RESET ===============
@@ -1314,7 +1020,6 @@
         initDragDropDelegation();
         renderLesson("Bài 1");
 
-        // Buttons
         document.getElementById('checkAllBtn').addEventListener('click', checkAll);
         document.getElementById('resetAllBtn').addEventListener('click', resetAll);
     </script>
