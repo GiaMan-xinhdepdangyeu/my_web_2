@@ -2,957 +2,1570 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Luyện từ vựng Trung - Việt (có Pinyin)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>MINI GAME ỨNG DỤNG VĂN</title>
     <style>
-        * {
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
-
         body {
-            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f0f4f9;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: radial-gradient(ellipse at 50% 30%, #2d1b1b, #0d0808);
-            padding: 20px;
+            padding: 16px;
+            margin: 0;
         }
-
-        .game-container {
+        #app {
+            max-width: 820px;
             width: 100%;
-            max-width: 580px;
-            background: rgba(255, 248, 240, 0.96);
-            backdrop-filter: blur(8px);
-            border-radius: 48px;
-            padding: 40px 32px 36px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 200, 150, 0.15) inset;
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.12);
+            padding: 28px 24px 32px;
+            transition: all 0.2s;
             position: relative;
-            overflow: hidden;
+        }
+        @media (max-width: 600px) {
+            #app {
+                padding: 16px 14px 20px;
+                border-radius: 24px;
+            }
         }
 
-        .game-container::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 70% 20%, rgba(255, 120, 80, 0.06), transparent 60%);
-            pointer-events: none;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .title-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .title-group h1 {
-            font-size: 20px;
+        /* ===== TYPOGRAPHY ===== */
+        h1,
+        h2,
+        h3 {
             font-weight: 700;
-            background: linear-gradient(135deg, #c0392b, #e67e22);
+            letter-spacing: -0.01em;
+        }
+        .title-main {
+            font-size: 28px;
+            color: #1a2a4a;
+            text-align: center;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .title-main span {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
-        .title-group .badge {
-            background: #e67e22;
-            color: #fff;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 2px 12px;
-            border-radius: 40px;
-            -webkit-text-fill-color: #fff;
+        .subtitle {
+            text-align: center;
+            color: #5b6f8c;
+            font-size: 15px;
+            margin-bottom: 22px;
+            border-bottom: 2px dashed #e2e8f0;
+            padding-bottom: 16px;
         }
-
-        .score-box {
-            background: rgba(0, 0, 0, 0.06);
-            padding: 6px 18px 6px 16px;
-            border-radius: 60px;
+        .section-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2563eb;
+            letter-spacing: 0.3px;
             display: flex;
             align-items: center;
+            gap: 6px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             gap: 8px;
+            padding: 12px 26px;
+            border-radius: 60px;
+            border: none;
             font-weight: 600;
-            font-size: 18px;
-            color: #2d1b1b;
-            border: 1px solid rgba(0, 0, 0, 0.04);
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #eef2f6;
+            color: #1a2a4a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            text-decoration: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.30);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.30);
+        }
+        .btn-success:hover {
+            box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #d0d9e6;
+            color: #1a2a4a;
+        }
+        .btn-outline:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            background: rgba(37, 99, 235, 0.04);
+        }
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 13px;
+        }
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            transform: none !important;
         }
 
-        .score-box .score-num {
-            min-width: 36px;
+        /* ===== MENU ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+            margin: 18px 0 10px;
+        }
+        .menu-card {
+            background: #f8faff;
+            border-radius: 20px;
+            padding: 18px 8px 14px;
             text-align: center;
+            border: 2px solid #e9eef6;
+            transition: all 0.2s;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+        .menu-card:hover {
+            border-color: #2563eb;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.10);
+        }
+        .menu-card:active {
+            transform: scale(0.96);
+        }
+        .menu-card .icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .menu-card .label {
+            font-weight: 700;
+            font-size: 16px;
+            color: #1a2a4a;
+        }
+        .menu-card .count {
+            font-size: 12px;
+            color: #7b8ba5;
+            margin-top: 2px;
+        }
+        .menu-card .badge {
+            display: inline-block;
+            background: #2563eb10;
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 12px;
+            border-radius: 30px;
+            margin-top: 4px;
+        }
+        .menu-card.special {
+            border-color: #7c3aed40;
+            background: #f5f0ff;
+        }
+        .menu-card.special:hover {
+            border-color: #7c3aed;
         }
 
-        .progress-wrap {
-            margin-bottom: 22px;
+        /* ===== GAME HEADER ===== */
+        .game-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 14px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f4f9;
+        }
+        .game-header .left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .game-header .right {
             display: flex;
             align-items: center;
             gap: 14px;
-        }
-
-        .progress-track {
-            flex: 1;
-            height: 6px;
-            background: rgba(0, 0, 0, 0.08);
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #e67e22, #c0392b);
-            border-radius: 20px;
-            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .progress-label {
+            flex-wrap: wrap;
             font-size: 14px;
             font-weight: 600;
-            color: #5d3a2a;
-            white-space: nowrap;
-            min-width: 70px;
-            text-align: right;
+            color: #1a2a4a;
         }
-
-        .word-section {
-            text-align: center;
-            margin: 12px 0 20px;
-            padding: 12px 0 6px;
-        }
-
-        .word-chinese {
-            font-size: 64px;
-            font-weight: 700;
-            color: #1f0f0a;
-            letter-spacing: 4px;
-            line-height: 1.2;
-            font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-            transition: transform 0.2s ease;
-        }
-
-        .word-chinese.pop {
-            animation: popWord 0.35s ease;
-        }
-
-        @keyframes popWord {
-            0% { transform: scale(0.7); opacity: 0.3; }
-            60% { transform: scale(1.08); }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .word-pinyin {
-            font-size: 22px;
-            font-weight: 500;
-            color: #5d3a2a;
-            letter-spacing: 2px;
-            margin-top: 6px;
-            opacity: 0.85;
-            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-            min-height: 30px;
-        }
-
-        .word-hint {
-            font-size: 14px;
-            color: #8a6b5a;
-            margin-top: 6px;
-        }
-
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin: 10px 0 14px;
-        }
-
-        .input-row {
-            display: flex;
-            gap: 10px;
-        }
-
-        .input-row input {
-            flex: 1;
-            padding: 16px 20px;
-            border: 2px solid rgba(0, 0, 0, 0.06);
+        .game-header .right .score-item {
+            background: #f0f4f9;
+            padding: 4px 14px;
             border-radius: 30px;
-            font-size: 18px;
-            background: #fffdfa;
-            color: #1f0f0a;
-            outline: none;
-            transition: border 0.25s, box-shadow 0.25s;
-            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
-
-        .input-row input:focus {
-            border-color: #e67e22;
-            box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.15);
-        }
-
-        .input-row input::placeholder {
-            color: #b99a88;
-            font-weight: 400;
-            font-size: 16px;
-        }
-
-        .input-row button {
-            padding: 16px 28px;
-            border: none;
-            border-radius: 30px;
+        .game-header .right .score-item .num {
+            color: #2563eb;
             font-size: 17px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #e67e22, #d35400);
-            color: #fff;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.25s;
-            white-space: nowrap;
-            box-shadow: 0 4px 14px rgba(211, 84, 0, 0.3);
+        }
+        .progress-wrap {
+            width: 100%;
+            height: 6px;
+            background: #e9eef6;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 4px 0 10px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+            width: 0%;
         }
 
-        .input-row button:hover {
-            transform: translateY(-2px) scale(1.01);
-            box-shadow: 0 8px 24px rgba(211, 84, 0, 0.35);
+        /* ===== QUESTION ===== */
+        .question-container {
+            padding: 6px 0 4px;
         }
-        .input-row button:active {
+        .question-text {
+            font-size: 18px;
+            line-height: 2;
+            color: #0f1a2e;
+            padding: 16px 18px;
+            background: #f8faff;
+            border-radius: 18px;
+            border: 1px solid #e9eef6;
+            margin-bottom: 18px;
+            min-height: 80px;
+        }
+        .question-text .drop-zone {
+            display: inline-block;
+            min-width: 80px;
+            padding: 2px 8px;
+            margin: 2px 2px;
+            border-bottom: 3px dashed #94a3b8;
+            background: #ffffff;
+            border-radius: 6px 6px 0 0;
+            transition: all 0.15s;
+            vertical-align: bottom;
+            min-height: 34px;
+            line-height: 32px;
+            font-weight: 500;
+            color: #0f1a2e;
+            position: relative;
+            cursor: pointer;
+        }
+        .question-text .drop-zone.dropped {
+            border-bottom-color: #22c55e;
+            background: #ecfdf5;
+            border-bottom-width: 3px;
+            border-bottom-style: solid;
+            animation: popCorrect 0.3s ease;
+        }
+        .question-text .drop-zone.dropped-wrong {
+            border-bottom-color: #ef4444;
+            background: #fef2f2;
+            animation: shake 0.35s ease;
+        }
+        .question-text .drop-zone.highlight {
+            border-bottom-color: #2563eb;
+            background: #eff6ff;
+            border-bottom-width: 3px;
+        }
+        @keyframes popCorrect {
+            0% {
+                transform: scale(0.92);
+            }
+            50% {
+                transform: scale(1.06);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+
+        /* ===== ANSWERS POOL ===== */
+        .answers-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px 14px;
+            background: #f8faff;
+            border-radius: 20px;
+            border: 2px dashed #dbe3ef;
+            min-height: 72px;
+            align-items: center;
+            justify-content: center;
+            margin: 6px 0 18px;
+            transition: all 0.2s;
+        }
+        .answers-pool.empty {
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+            opacity: 0.6;
+        }
+        .answer-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 18px;
+            background: #ffffff;
+            border-radius: 40px;
+            border: 2px solid #d0d9e6;
+            font-size: 15px;
+            font-weight: 500;
+            color: #0f1a2e;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            transition: all 0.15s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            min-height: 44px;
+            min-width: 60px;
+            text-align: center;
+            position: relative;
+        }
+        .answer-tag:hover {
+            border-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+        }
+        .answer-tag:active {
+            cursor: grabbing;
             transform: scale(0.96);
         }
-
-        .action-row {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
+        .answer-tag.dragging {
+            opacity: 0.4;
+            transform: scale(0.92);
+            border-color: #94a3b8;
         }
-
-        .action-row button {
-            padding: 10px 22px;
+        .answer-tag.used {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.8);
+            width: 0;
+            min-width: 0;
+            padding: 0;
+            margin: 0;
             border: none;
+            overflow: hidden;
+            flex: 0 0 0;
+        }
+        .answer-tag.correct-placed {
+            border-color: #22c55e;
+            background: #ecfdf5;
+            color: #15803d;
+        }
+        /* drag ghost */
+        .drag-ghost {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            background: #ffffff;
+            border: 2px solid #2563eb;
             border-radius: 40px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-            background: rgba(0, 0, 0, 0.04);
-            color: #4d3428;
+            padding: 8px 20px;
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+            transform: translate(-50%, -50%) scale(1.04);
+            opacity: 0.92;
+            white-space: nowrap;
+            color: #0f1a2e;
+        }
+
+        /* ===== BOTTOM BAR ===== */
+        .game-actions {
             display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .action-row button:hover {
-            background: rgba(0, 0, 0, 0.08);
-            transform: translateY(-1px);
-        }
-
-        .action-row button.hint-btn {
-            background: rgba(230, 126, 34, 0.10);
-            color: #b85e1a;
-        }
-        .action-row button.hint-btn:hover {
-            background: rgba(230, 126, 34, 0.20);
-        }
-        .action-row button.skip-btn {
-            background: rgba(200, 60, 60, 0.08);
-            color: #a04040;
-        }
-        .action-row button.skip-btn:hover {
-            background: rgba(200, 60, 60, 0.16);
-        }
-
-        .feedback {
-            margin-top: 16px;
-            padding: 14px 20px;
-            border-radius: 30px;
-            font-size: 17px;
-            font-weight: 600;
-            text-align: center;
-            min-height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: rgba(0, 0, 0, 0.02);
-            border: 1px solid transparent;
-            transition: 0.3s;
-        }
-
-        .feedback.correct {
-            background: rgba(46, 204, 113, 0.12);
-            border-color: rgba(46, 204, 113, 0.30);
-            color: #1a7a4a;
-        }
-
-        .feedback.wrong {
-            background: rgba(231, 76, 60, 0.10);
-            border-color: rgba(231, 76, 60, 0.25);
-            color: #a93226;
-        }
-
-        .feedback .fb-emoji { font-size: 26px; }
-        .feedback .fb-answer {
-            font-weight: 400;
-            color: #4d3428;
-            background: rgba(0, 0, 0, 0.04);
-            padding: 2px 16px;
-            border-radius: 40px;
-            font-size: 16px;
-        }
-
-        .footer-stats {
-            margin-top: 20px;
-            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
             justify-content: space-between;
             align-items: center;
-            font-size: 13px;
-            color: #8a6b5a;
-            border-top: 1px solid rgba(0, 0, 0, 0.04);
-            padding-top: 16px;
+            margin-top: 12px;
+            padding-top: 14px;
+            border-top: 2px solid #f0f4f9;
+        }
+        .game-actions .left-btns {
+            display: flex;
+            gap: 10px;
             flex-wrap: wrap;
-            gap: 8px;
+        }
+        .game-actions .right-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
-        .footer-stats .stat-item {
+        /* ===== RESULTS ===== */
+        .results-container {
+            text-align: center;
+            padding: 24px 8px 12px;
+        }
+        .results-container .big-icon {
+            font-size: 68px;
+            margin-bottom: 4px;
+        }
+        .results-container .title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a2a4a;
+            margin-bottom: 6px;
+        }
+        .results-container .sub {
+            color: #5b6f8c;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            max-width: 480px;
+            margin: 12px auto 24px;
+        }
+        .results-stats .stat {
+            background: #f8faff;
+            border-radius: 16px;
+            padding: 14px 8px;
+            border: 1px solid #e9eef6;
+        }
+        .results-stats .stat .num {
+            font-size: 30px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        .results-stats .stat .label {
+            font-size: 13px;
+            color: #5b6f8c;
+            margin-top: 2px;
+        }
+        .results-stats .stat .num.green {
+            color: #16a34a;
+        }
+        .results-stats .stat .num.purple {
+            color: #7c3aed;
+        }
+        .results-actions {
             display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .title-main {
+                font-size: 22px;
+            }
+            .question-text {
+                font-size: 16px;
+                padding: 12px 14px;
+                line-height: 1.9;
+            }
+            .question-text .drop-zone {
+                min-width: 56px;
+                font-size: 14px;
+                min-height: 30px;
+                line-height: 28px;
+            }
+            .answer-tag {
+                font-size: 14px;
+                padding: 6px 14px;
+                min-height: 38px;
+                min-width: 50px;
+            }
+            .menu-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            .menu-card {
+                padding: 12px 4px 10px;
+            }
+            .menu-card .icon {
+                font-size: 26px;
+            }
+            .menu-card .label {
+                font-size: 14px;
+            }
+            .game-header .right {
+                font-size: 13px;
+                gap: 8px;
+            }
+            .game-header .right .score-item {
+                padding: 2px 10px;
+            }
+            .btn {
+                padding: 10px 18px;
+                font-size: 13px;
+            }
+            .btn-sm {
+                padding: 6px 14px;
+                font-size: 12px;
+            }
+            .results-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .results-stats .stat .num {
+                font-size: 24px;
+            }
+            .game-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .game-actions .left-btns,
+            .game-actions .right-btns {
+                justify-content: center;
+            }
+        }
+        @media (max-width: 420px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            #app {
+                padding: 12px 10px 16px;
+            }
+            .question-text .drop-zone {
+                min-width: 44px;
+                font-size: 13px;
+                min-height: 26px;
+                line-height: 24px;
+                padding: 0 4px;
+            }
+            .answer-tag {
+                font-size: 13px;
+                padding: 4px 10px;
+                min-height: 34px;
+                min-width: 40px;
+            }
+        }
+
+        /* ===== UTILITIES ===== */
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* scrollbar nice */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f4f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* feedback toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a2a4a;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.20);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+            max-width: 90%;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.success {
+            background: #16a34a;
+        }
+        .toast.error {
+            background: #dc2626;
+        }
+        .toast.info {
+            background: #2563eb;
+        }
+
+        /* bài label in header */
+        .bai-label {
+            font-weight: 700;
+            font-size: 18px;
+            color: #1a2a4a;
+            background: #eef2f6;
+            padding: 2px 16px;
+            border-radius: 30px;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
         }
-        .footer-stats .stat-item strong { color: #4d3428; }
-
-        .reset-btn {
-            background: none;
-            border: none;
-            color: #8a6b5a;
-            font-size: 13px;
-            cursor: pointer;
-            padding: 4px 12px;
-            border-radius: 30px;
-            transition: 0.2s;
-            font-weight: 500;
-        }
-        .reset-btn:hover {
-            background: rgba(0, 0, 0, 0.05);
-            color: #4d3428;
-        }
-
-        @media (max-width: 500px) {
-            .game-container { padding: 28px 18px 26px; border-radius: 32px; }
-            .word-chinese { font-size: 48px; }
-            .word-pinyin { font-size: 18px; }
-            .input-row input { font-size: 16px; padding: 14px 16px; }
-            .input-row button { padding: 14px 20px; font-size: 15px; }
-            .title-group h1 { font-size: 17px; }
-            .score-box { font-size: 16px; padding: 4px 14px 4px 12px; }
-        }
-
-        @media (max-width: 400px) {
-            .word-chinese { font-size: 38px; }
-            .word-pinyin { font-size: 16px; }
-            .input-row { flex-wrap: wrap; }
-            .input-row button { width: 100%; justify-content: center; }
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-10px); }
-            40% { transform: translateX(10px); }
-            60% { transform: translateX(-6px); }
-            80% { transform: translateX(6px); }
-        }
-        .shake { animation: shake 0.4s ease; }
-
-        @keyframes confettiPop {
-            0% { transform: scale(0); opacity: 1; }
-            100% { transform: scale(1.6); opacity: 0; }
-        }
-        .confetti-dot {
-            position: fixed;
-            width: 10px; height: 10px;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: confettiPop 0.7s ease forwards;
+        .bai-label .qnum {
+            color: #2563eb;
+            font-weight: 600;
         }
     </style>
 </head>
 <body>
-<div class="game-container" id="app">
-    <div class="header">
-        <div class="title-group"><h1>📚 Trung · Việt</h1><span class="badge">pinyin</span></div>
-        <div class="score-box"><span>⭐</span><span class="score-num" id="scoreDisplay">0</span></div>
-    </div>
-    <div class="progress-wrap">
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-        <span class="progress-label" id="progressLabel">0 / 0</span>
-    </div>
-    <div class="word-section">
-        <div class="word-chinese" id="wordDisplay">—</div>
-        <div class="word-pinyin" id="pinyinDisplay"></div>
-        <div class="word-hint" id="hintDisplay">Nhập nghĩa tiếng Việt</div>
-    </div>
-    <div class="input-group">
-        <div class="input-row">
-            <input type="text" id="answerInput" placeholder="Nghĩa là …" autofocus />
-            <button id="submitBtn">✔ Kiểm tra</button>
-        </div>
-        <div class="action-row">
-            <button class="hint-btn" id="hintBtn">💡 Gợi ý</button>
-            <button class="skip-btn" id="skipBtn">⏭ Bỏ qua</button>
-        </div>
-    </div>
-    <div class="feedback" id="feedback"><span>✏️</span> Hãy nhập câu trả lời của bạn</div>
-    <div class="footer-stats">
-        <span class="stat-item">✅ Đúng: <strong id="correctCount">0</strong></span>
-        <span class="stat-item">❌ Sai: <strong id="wrongCount">0</strong></span>
-        <button class="reset-btn" id="resetBtn">⟳ Bắt đầu lại</button>
-    </div>
-</div>
 
-<script>
-    // ─── DỮ LIỆU TỪ VỰNG (264 từ, có pinyin hardcode) ───
-    // Mỗi từ gồm: zh (chữ Hán), vi (nghĩa tiếng Việt), py (pinyin có dấu)
-    var VOCAB = [
-        { zh: '至今', vi: 'đến nay', py: 'zhì jīn' },
-        { zh: '幸运', vi: 'may mắn', py: 'xìng yùn' },
-        { zh: '到达', vi: 'đến nơi', py: 'dào dá' },
-        { zh: '顶', vi: 'đỉnh', py: 'dǐng' },
-        { zh: '要么', vi: 'hoặc là', py: 'yào me' },
-        { zh: '乘', vi: 'đi (phương tiện)', py: 'chéng' },
-        { zh: '查询', vi: 'tra hỏi', py: 'chá xún' },
-        { zh: '路线', vi: 'tuyến đường', py: 'lù xiàn' },
-        { zh: '事项', vi: 'đề mục', py: 'shì xiàng' },
-        { zh: '则', vi: 'thì', py: 'zé' },
-        { zh: '不必', vi: 'không cần', py: 'bù bì' },
-        { zh: '要不然', vi: 'nếu không thì', py: 'yào bù rán' },
-        { zh: '沉', vi: 'nặng', py: 'chén' },
-        { zh: '动身', vi: 'khởi hành', py: 'dòng shēn' },
-        { zh: '热心', vi: 'nhiệt tình', py: 'rè xīn' },
-        { zh: '交谈', vi: 'trò chuyện', py: 'jiāo tán' },
-        { zh: '通常', vi: 'thông thường', py: 'tōng cháng' },
-        { zh: '壮观', vi: 'hùng vĩ', py: 'zhuàng guān' },
-        { zh: '期待', vi: 'mong đợi', py: 'qī dài' },
-        { zh: '队伍', vi: 'hàng ngũ', py: 'duì wǔ' },
-        { zh: '起初', vi: 'ban đầu', py: 'qǐ chū' },
-        { zh: '连续', vi: 'liên tục', py: 'lián xù' },
-        { zh: '要命', vi: 'muốn chết, quá chừng', py: 'yào mìng' },
-        { zh: '互相', vi: 'lẫn nhau', py: 'hù xiāng' },
-        { zh: '拍', vi: 'vỗ, đập', py: 'pāi' },
-        { zh: '哪怕', vi: 'cho dù', py: 'nǎ pà' },
-        { zh: '整整', vi: 'trọn, vừa vặn', py: 'zhěng zhěng' },
-        { zh: '披', vi: 'khoác (lên vai)', py: 'pī' },
-        { zh: '冻', vi: 'lạnh cóng', py: 'dòng' },
-        { zh: '围', vi: 'vây quanh', py: 'wéi' },
-        { zh: '运气', vi: 'vận may', py: 'yùn qì' },
-        { zh: '火红', vi: 'đỏ như lửa', py: 'huǒ hóng' },
-        { zh: '升', vi: 'lên cao', py: 'shēng' },
-        { zh: '仿佛', vi: 'dường như', py: 'fǎng fú' },
-        { zh: '如此', vi: 'như vậy', py: 'rú cǐ' },
-        { zh: '纷纷', vi: 'tới tấp', py: 'fēn fēn' },
-        { zh: '拍照', vi: 'chụp ảnh', py: 'pāi zhào' },
-        { zh: '一块儿', vi: 'cùng nhau', py: 'yī kuài er' },
-        { zh: '合影', vi: 'chụp ảnh chung', py: 'hé yǐng' },
-        { zh: '留念', vi: 'lưu niệm', py: 'liú niàn' },
-        { zh: '返回', vi: 'trở về', py: 'fǎn huí' },
-        { zh: '欣赏', vi: 'thưởng thức', py: 'xīn shǎng' },
-        { zh: '深刻', vi: 'sâu sắc', py: 'shēn kè' },
-        { zh: '完美', vi: 'hoàn mỹ', py: 'wán měi' },
-        { zh: '泰山', vi: 'núi Thái Sơn', py: 'tài shān' },
-        { zh: '国庆节', vi: 'lễ Quốc khánh', py: 'guó qìng jié' },
-        { zh: '据', vi: 'theo', py: 'jù' },
-        { zh: '反而', vi: 'ngược lại', py: 'fǎn ér' },
-        { zh: '趋势', vi: 'xu thế', py: 'qū shì' },
-        { zh: '表示', vi: 'biểu thị', py: 'biǎo shì' },
-        { zh: '理由', vi: 'lý do', py: 'lǐ yóu' },
-        { zh: '现实', vi: 'thực tế', py: 'xiàn shí' },
-        { zh: '总共', vi: 'tổng cộng', py: 'zǒng gòng' },
-        { zh: '按', vi: 'theo', py: 'àn' },
-        { zh: '并非', vi: 'hoàn toàn không phải', py: 'bìng fēi' },
-        { zh: '奋斗', vi: 'phấn đấu', py: 'fèn dòu' },
-        { zh: '再三', vi: 'nhiều lần', py: 'zài sān' },
-        { zh: '征求', vi: 'hỏi (ý kiến)', py: 'zhēng qiú' },
-        { zh: '一致', vi: 'thống nhất, nhất trí', py: 'yī zhì' },
-        { zh: '迫切', vi: 'bức thiết (gấp)', py: 'pò qiè' },
-        { zh: '进一步', vi: 'thêm 1 bước', py: 'jìn yī bù' },
-        { zh: '提升', vi: 'nâng cao', py: 'tí shēng' },
-        { zh: '业余', vi: 'nghiệp dư', py: 'yè yú' },
-        { zh: '培训', vi: 'bồi dưỡng', py: 'péi xùn' },
-        { zh: '根本', vi: 'hoàn toàn', py: 'gēn běn' },
-        { zh: '多余', vi: 'dư thừa', py: 'duō yú' },
-        { zh: '相对', vi: 'tương đối', py: 'xiāng duì' },
-        { zh: '自由', vi: 'tự do', py: 'zì yóu' },
-        { zh: '辅导', vi: 'phụ đạo', py: 'fǔ dǎo' },
-        { zh: '发表', vi: 'đăng (báo), phát biểu', py: 'fā biǎo' },
-        { zh: '占据', vi: 'chiếm', py: 'zhàn jù' },
-        { zh: '大量', vi: 'số lượng lớn', py: 'dà liàng' },
-        { zh: '说服', vi: 'thuyết phục', py: 'shuō fú' },
-        { zh: '付出', vi: 'bỏ ra, trả giá (tgian, công sức), trả (tiền)', py: 'fù chū' },
-        { zh: '惭愧', vi: 'xấu hổ', py: 'cán kuì' },
-        { zh: '待', vi: 'ở lại', py: 'dài' },
-        { zh: '投入', vi: 'bỏ ra, đưa vào, đầu tư', py: 'tóu rù' },
-        { zh: '成长', vi: 'trưởng thành', py: 'chéng zhǎng' },
-        { zh: '完整', vi: 'hoàn chỉnh', py: 'wán zhěng' },
-        { zh: '话', vi: 'hoá', py: 'huà' },
-        { zh: '调整', vi: 'điều chỉnh', py: 'tiáo zhěng' },
-        { zh: '必然', vi: 'tất nhiên', py: 'bì rán' },
-        { zh: '指出', vi: 'chỉ ra', py: 'zhǐ chū' },
-        { zh: '率', vi: 'tỷ lệ, mức', py: 'lǜ' },
-        { zh: '明显', vi: 'rõ ràng', py: 'míng xiǎn' },
-        { zh: '挑战', vi: 'thách thức', py: 'tiǎo zhàn' },
-        { zh: '青岛', vi: 'Thanh Đảo', py: 'qīng dǎo' },
-        { zh: '广州', vi: 'Quảng Châu', py: 'guǎng zhōu' },
-        { zh: '温柔', vi: 'dịu dàng', py: 'wēn róu' },
-        { zh: '相比', vi: 'so sánh', py: 'xiāng bǐ' },
-        { zh: '记忆', vi: 'ký ức', py: 'jì yì' },
-        { zh: '亮', vi: 'sáng', py: 'liàng' },
-        { zh: '等待', vi: 'chờ đợi', py: 'děng dài' },
-        { zh: '潮湿', vi: 'ẩm thấp', py: 'cháo shī' },
-        { zh: '冒', vi: 'bốc, toát, toả (ra)', py: 'mào' },
-        { zh: '等', vi: 'vân vân', py: 'děng' },
-        { zh: '安慰', vi: 'an ủi', py: 'ān wèi' },
-        { zh: '据说', vi: 'nghe nói', py: 'jù shuō' },
-        { zh: '好奇', vi: 'tò mò', py: 'hào qí' },
-        { zh: '滴', vi: 'giọt', py: 'dī' },
-        { zh: '老实', vi: 'thành thật, thật thà', py: 'lǎo shi' },
-        { zh: '大多数', vi: 'đại đa số', py: 'dà duō shù' },
-        { zh: '痛苦', vi: 'đau khổ', py: 'tòng kǔ' },
-        { zh: '消失', vi: 'biến mất', py: 'xiāo shī' },
-        { zh: '显得', vi: 'rõ ra, có vẻ', py: 'xiǎn de' },
-        { zh: '异常', vi: 'khác thường', py: 'yì cháng' },
-        { zh: '平静', vi: 'bình tĩnh', py: 'píng jìng' },
-        { zh: '有些', vi: 'vài, hơi', py: 'yǒu xiē' },
-        { zh: '湿润', vi: 'ẩm ướt (mát)', py: 'shī rùn' },
-        { zh: '从此', vi: 'từ đó', py: 'cóng cǐ' },
-        { zh: '固定', vi: 'cố định', py: 'gù dìng' },
-        { zh: '同样', vi: 'giống nhau', py: 'tóng yàng' },
-        { zh: '位置', vi: 'vị trí', py: 'wèi zhì' },
-        { zh: '盼望', vi: 'trông đợi', py: 'pàn wàng' },
-        { zh: '随身', vi: 'tuỳ thân', py: 'suí shēn' },
-        { zh: '初', vi: 'đầu, mới', py: 'chū' },
-        { zh: '渐渐', vi: 'từ từ', py: 'jiàn jiàn' },
-        { zh: '疑问', vi: 'hỏi, thắc mắc', py: 'yí wèn' },
-        { zh: '一带', vi: 'vùng, khu vực', py: 'yī dài' },
-        { zh: '说不定', vi: 'không chừng', py: 'shuō bu dìng' },
-        { zh: '实话', vi: 'nói thật', py: 'shí huà' },
-        { zh: '判断', vi: 'phán đoán', py: 'pàn duàn' },
-        { zh: '某', vi: 'nào đó, nọ', py: 'mǒu' },
-        { zh: '之后', vi: 'sau đó', py: 'zhī hòu' },
-        { zh: '结账', vi: 'thanh toán', py: 'jié zhàng' },
-        { zh: '背后', vi: 'sau lưng', py: 'bèi hòu' },
-        { zh: '去世', vi: 'chết', py: 'qù shì' },
-        { zh: '总算', vi: 'cuối cùng', py: 'zǒng suàn' },
-        { zh: '告别', vi: 'từ biệt', py: 'gào bié' },
-        { zh: '分散', vi: 'phân tán', py: 'fēn sàn' },
-        { zh: '寂寞', vi: 'cô đơn', py: 'jì mò' },
-        { zh: '温暖', vi: 'ấm áp', py: 'wēn nuǎn' },
-        { zh: '项', vi: 'điều, mục', py: 'xiàng' },
-        { zh: '成果', vi: 'thành quả', py: 'chéng guǒ' },
-        { zh: '促进', vi: 'thúc đẩy', py: 'cù jìn' },
-        { zh: '加强', vi: 'tăng cường', py: 'jiā qiáng' },
-        { zh: '位于', vi: 'nằm ở', py: 'wèi yú' },
-        { zh: '首', vi: 'đầu, đầu tiên', py: 'shǒu' },
-        { zh: '缩短', vi: 'rút ngắn', py: 'suō duǎn' },
-        { zh: '其', vi: 'của nó, cái đó', py: 'qí' },
-        { zh: '往返', vi: 'đi về, khứ hồi', py: 'wǎng fǎn' },
-        { zh: '截至', vi: 'cho đến', py: 'jié zhì' },
-        { zh: '末', vi: 'cuối', py: 'mò' },
-        { zh: '成', vi: 'phần, 10%', py: 'chéng' },
-        { zh: '居', vi: 'ở, đứng (vị trí nào đó)', py: 'jū' },
-        { zh: '建', vi: 'xây, xây dựng', py: 'jiàn' },
-        { zh: '余', vi: 'hơn', py: 'yú' },
-        { zh: '扫', vi: 'quét', py: 'sǎo' },
-        { zh: '熟练', vi: 'thành thạo', py: 'shú liàn' },
-        { zh: '实用', vi: 'thực tế', py: 'shí yòng' },
-        { zh: '较', vi: 'so với', py: 'jiào' },
-        { zh: '平均', vi: 'chia đều, bình quân', py: 'píng jūn' },
-        { zh: '类型', vi: 'loại hình', py: 'lèi xíng' },
-        { zh: '逐步', vi: 'từng bước', py: 'zhú bù' },
-        { zh: '取代', vi: 'thay thế', py: 'qǔ dài' },
-        { zh: '创造', vi: 'sáng tạo', py: 'chuàng zào' },
-        { zh: '奇迹', vi: 'kỳ tích', py: 'qí jì' },
-        { zh: '品牌', vi: 'nhãn hiệu', py: 'pǐn pái' },
-        { zh: '表明', vi: 'cho thấy', py: 'biǎo míng' },
-        { zh: '营业', vi: 'kinh doanh, mở cửa', py: 'yíng yè' },
-        { zh: '鲜明', vi: 'rõ ràng', py: 'xiān míng' },
-        { zh: '对比', vi: 'so sánh', py: 'duì bǐ' },
-        { zh: '巨大', vi: 'to lớn', py: 'jù dà' },
-        { zh: '冲击', vi: 'tấn công, va chạm', py: 'chōng jī' },
-        { zh: '底', vi: 'cuối', py: 'dǐ' },
-        { zh: '全体', vi: 'toàn thể', py: 'quán tǐ' },
-        { zh: '分布', vi: 'phân bố', py: 'fēn bù' },
-        { zh: '分别', vi: 'lần lượt', py: 'fēn bié' },
-        { zh: '体验', vi: 'trải nghiệm', py: 'tǐ yàn' },
-        { zh: '贡献', vi: 'cống hiến', py: 'gòng xiàn' },
-        { zh: '智慧', vi: 'trí tuệ', py: 'zhì huì' },
-        { zh: '反映', vi: 'phản ánh', py: 'fǎn yìng' },
-        { zh: '成就', vi: 'thành tựu', py: 'chéng jiù' },
-        { zh: '魅力', vi: 'sức hấp dẫn, quyến rũ', py: 'mèi lì' },
-        { zh: '转化', vi: 'chuyển hoá', py: 'zhuǎn huà' },
-        { zh: '侧', vi: 'bên, phía', py: 'cè' },
-        { zh: '求', vi: 'tìm kiếm, đòi hỏi', py: 'qiú' },
-        { zh: '若干', vi: 'vài, một số', py: 'ruò gān' },
-        { zh: '委屈', vi: 'ấm ức', py: 'wěi qū' },
-        { zh: '情景', vi: 'tình cảnh', py: 'qíng jǐng' },
-        { zh: '凶', vi: 'hung dữ', py: 'xiōng' },
-        { zh: '使劲儿', vi: 'ra sức', py: 'shǐ jìn er' },
-        { zh: '冲', vi: 'xông, về phía, với', py: 'chōng' },
-        { zh: '一辈子', vi: 'cả đời', py: 'yī bèi zi' },
-        { zh: '阴影', vi: 'bóng râm', py: 'yīn yǐng' },
-        { zh: '相当', vi: 'khá, tương đối', py: 'xiāng dāng' },
-        { zh: '矛盾', vi: 'mâu thuẫn', py: 'máo dùn' },
-        { zh: '板', vi: 'đơ cái mặt ra', py: 'bǎn' },
-        { zh: '臭', vi: 'thối', py: 'chòu' },
-        { zh: '责备', vi: 'trách móc', py: 'zé bèi' },
-        { zh: '骂', vi: 'chửi', py: 'mà' },
-        { zh: '撒', vi: 'buông, thả', py: 'sā' },
-        { zh: '喊', vi: 'quát, la', py: 'hǎn' },
-        { zh: '猛', vi: 'mạnh, đột ngột', py: 'měng' },
-        { zh: '套', vi: 'bộ (dành cho những vật thành bộ)', py: 'tào' },
-        { zh: '翻', vi: 'lật, úp', py: 'fān' },
-        { zh: '碎', vi: 'vỡ nát', py: 'suì' },
-        { zh: '欢乐', vi: 'vui sướng', py: 'huān lè' },
-        { zh: '气氛', vi: 'bầu không khí', py: 'qì fēn' },
-        { zh: '刻', vi: 'khoảnh khắc, giây phút', py: 'kè' },
-        { zh: '交往', vi: 'qua lại, quan hệ', py: 'jiāo wǎng' },
-        { zh: '地位', vi: 'địa vị', py: 'dì wèi' },
-        { zh: '成员', vi: 'thành viên', py: 'chéng yuán' },
-        { zh: '状态', vi: 'trạng thái', py: 'zhuàng tài' },
-        { zh: '接下来', vi: 'tiếp theo', py: 'jiē xià lái' },
-        { zh: '整个', vi: 'cả', py: 'zhěng gè' },
-        { zh: '临', vi: 'gần, sắp', py: 'lín' },
-        { zh: '难看', vi: 'xấu', py: 'nán kàn' },
-        { zh: '以', vi: 'lấy, với', py: 'yǐ' },
-        { zh: '应当', vi: 'nên', py: 'yīng dāng' },
-        { zh: '给予', vi: 'cho', py: 'jǐ yǔ' },
-        { zh: '摔', vi: 'té, ném', py: 'shuāi' },
-        { zh: '糟糕', vi: 'hỏng bét, tồi tệ', py: 'zāo gāo' },
-        { zh: '表现', vi: 'biểu hiện', py: 'biǎo xiàn' },
-        { zh: '忽视', vi: 'làm lơ', py: 'hū shì' },
-        { zh: '适当', vi: 'thích hợp', py: 'shì dàng' },
-        { zh: '缓和', vi: 'dịu đi', py: 'huǎn hé' },
-        { zh: '如同', vi: 'như thể, giống như', py: 'rú tóng' },
-        { zh: '感染', vi: 'lây nhiễm', py: 'gǎn rǎn' },
-        { zh: '首因', vi: 'hiệu ứng đầu tiên', py: 'shǒu yīn' },
-        { zh: '效应', vi: 'hiệu ứng', py: 'xiào yìng' },
-        { zh: '具有', vi: 'có, mang', py: 'jù yǒu' },
-        { zh: '广大', vi: 'đông đảo', py: 'guǎng dà' },
-        { zh: '日常', vi: 'thường ngày', py: 'rì cháng' },
-        { zh: '阶段', vi: 'giai đoạn', py: 'jiē duàn' },
-        { zh: '事故', vi: 'tai nạn, sự cố', py: 'shì gù' },
-        { zh: '报道', vi: 'báo cáo', py: 'bào dào' },
-        { zh: '部门', vi: 'ban ngành', py: 'bù mén' },
-        { zh: '将', vi: 'sẽ', py: 'jiāng' },
-        { zh: '加以', vi: 'tiến hành (trước 1 ĐT 2 âm tiết)', py: 'jiā yǐ' },
-        { zh: '属于', vi: 'thuộc về', py: 'shǔ yú' },
-        { zh: '承受', vi: 'thừa nhận', py: 'chéng shòu' },
-        { zh: '缓解', vi: 'giảm bớt, dịu đi', py: 'huǎn jiě' },
-        { zh: '一定', vi: 'nhất định', py: 'yī dìng' },
-        { zh: '利', vi: 'lợi', py: 'lì' },
-        { zh: '弊', vi: 'hại', py: 'bì' },
-        { zh: '自觉', vi: 'tự giác', py: 'zì jué' },
-        { zh: '遵守', vi: 'tuân thủ', py: 'zūn shǒu' },
-        { zh: '规则', vi: 'quy tắc', py: 'guī zé' },
-        { zh: '扮演', vi: 'đóng vai', py: 'bàn yǎn' },
-        { zh: '钻', vi: 'chui, luồn', py: 'zuān' },
-        { zh: '抢', vi: 'tranh, giành giật', py: 'qiǎng' },
-        { zh: '违反', vi: 'vi phạm', py: 'wéi fǎn' },
-        { zh: '行为', vi: 'hành vi', py: 'xíng wéi' },
-        { zh: '扰乱', vi: 'quấy rối', py: 'rǎo luàn' },
-        { zh: '秩序', vi: 'trật tự', py: 'zhì xù' },
-        { zh: '抱怨', vi: 'phàn nàn', py: 'bào yuàn' },
-        { zh: '当心', vi: 'cẩn thận, coi chừng', py: 'dāng xīn' },
-        { zh: '观察', vi: 'quan sát', py: 'guān chá' },
-        { zh: '不时', vi: 'thỉnh thoảng', py: 'bù shí' },
-        { zh: '良好', vi: 'tốt lành', py: 'liáng hǎo' },
-        { zh: '区域', vi: 'khu vực, vùng', py: 'qū yù' },
-        { zh: '以致', vi: 'cho nên, dẫn đến (kq xấu)', py: 'yǐ zhì' },
-        { zh: '排', vi: 'hàng, dãy', py: 'pái' },
-        { zh: '残疾', vi: 'tàn tật', py: 'cán jí' },
-        { zh: '挤', vi: 'chen chúc', py: 'jǐ' },
-        { zh: '大大', vi: 'rất nhiều', py: 'dà dà' },
-        { zh: '保障', vi: 'bảo đảm', py: 'bǎo zhàng' },
-        { zh: '系统', vi: 'hệ thống', py: 'xì tǒng' },
-        { zh: '促使', vi: 'thúc đẩy', py: 'cù shǐ' },
-        { zh: '建设', vi: 'xây dựng', py: 'jiàn shè' },
-        { zh: '参与', vi: 'tham dự', py: 'cān yù' },
-        { zh: '发挥', vi: 'phát huy', py: 'fā huī' }
-    ];
+    <div id="app">
+        <!-- TOAST -->
+        <div id="toast" class="toast"></div>
 
-    // ─── GAME ───
-    (function() {
-        var state = {
-            words: [],
-            currentIndex: 0,
-            score: 0,
-            correctCount: 0,
-            wrongCount: 0,
-            totalAnswered: 0,
-            isAnswered: false,
+        <!-- ===== MENU SCREEN ===== -->
+        <div id="menuScreen">
+            <div class="title-main">
+                📚 <span>MINI GAME ỨNG DỤNG VĂN</span> ✨
+            </div>
+            <div class="subtitle">Kéo – thả đáp án vào chỗ trống • Học tiếng Trung vui nhộn</div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- generated by JS -->
+            </div>
+
+            <div style="margin-top: 20px; text-align: center; font-size: 13px; color: #94a3b8; border-top: 1px solid #e9eef6; padding-top: 16px;">
+                🎯 Kéo đáp án vào ô trống • Mỗi câu trả lời đúng được cộng điểm
+            </div>
+        </div>
+
+        <!-- ===== GAME SCREEN ===== -->
+        <div id="gameScreen" class="hidden">
+            <div class="game-header">
+                <div class="left">
+                    <span class="bai-label" id="baiLabel">📖 Bài 1</span>
+                    <span style="font-size:14px; color:#5b6f8c; font-weight:500;" id="progressLabel">1 / 4</span>
+                </div>
+                <div class="right">
+                    <span class="score-item">⭐ <span class="num" id="scoreDisplay">0</span></span>
+                    <span class="score-item">✅ <span class="num" id="correctDisplay">0</span></span>
+                </div>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="question-container" id="questionContainer">
+                <!-- rendered by JS -->
+            </div>
+
+            <div class="game-actions">
+                <div class="left-btns">
+                    <button class="btn btn-outline btn-sm" id="btnBackToMenu">🏠 Danh sách</button>
+                </div>
+                <div class="right-btns">
+                    <button class="btn btn-outline btn-sm" id="btnResetQuestion">🔄 Làm lại câu này</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== RESULTS SCREEN ===== -->
+        <div id="resultsScreen" class="hidden">
+            <div class="results-container fade-in">
+                <div class="big-icon">🎉</div>
+                <div class="title" id="resultTitle">Hoàn thành!</div>
+                <div class="sub" id="resultSub">Bài 1 · 4 câu hỏi</div>
+                <div class="results-stats" id="resultStats">
+                    <div class="stat"><div class="num" id="rScore">0</div><div class="label">⭐ Điểm</div></div>
+                    <div class="stat"><div class="num green" id="rCorrect">0</div><div class="label">✅ Câu đúng</div></div>
+                    <div class="stat"><div class="num" id="rTotal">0</div><div class="label">📝 Tổng câu</div></div>
+                    <div class="stat"><div class="num purple" id="rPct">0%</div><div class="label">🎯 Tỷ lệ chính xác</div></div>
+                </div>
+                <div class="results-actions">
+                    <button class="btn btn-primary" id="btnReplay">🔄 Chơi lại</button>
+                    <button class="btn btn-outline" id="btnResultsToMenu">📋 Về danh sách bài</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  DATA
+        // ============================================================
+        const DATA = {
+            bai1: {
+                label: 'Bài 1',
+                icon: '📖',
+                questions: [{
+                    id: 'b1q1',
+                    text: '应用文是我们日常生活中经常用到的一种文体。它包括____、____、____、____、____。',
+                    answers: ['介绍自己的实验或研究的结果', '写一份申请报告', '给我们的研究提供基金', '一些说明性的文章',
+                        '为自己的产品写一些广告介绍'
+                    ]
+                }, {
+                    id: 'b1q2',
+                    text: '学科学和工程的人可以用应用文的形式来____、____、____、____、____。',
+                    answers: ['介绍实验结果', '写申请报告', '提供基金', '说明性文章', '广告介绍']
+                }, {
+                    id: 'b1q3',
+                    text: '学商业的人可以学着用应用文的形式来写____、____、____和____等等。',
+                    answers: ['调查研究', '市场报告', '经济合同', '商业文件']
+                }, {
+                    id: 'b1q4',
+                    text: '应用文的基本特点是____。它强调____和____。此外，应用文还有很强的____，应用文的另一个特点是它的____。',
+                    answers: ['实用性', '真实性', '时效性', '针对性', '规范性']
+                }]
+            },
+            bai2: {
+                label: 'Bài 2',
+                icon: '📘',
+                questions: [{
+                    id: 'b2q1',
+                    text: '名片的好处在于____、____、____。',
+                    answers: ['介绍实验结果', '写申请报告', '提供基金']
+                }, {
+                    id: 'b2q2',
+                    text: '个人履历一般是为了____、____、____或____而写作的。',
+                    answers: ['求职', '升学', '请求升级', '其他特殊需要']
+                }, {
+                    id: 'b2q3',
+                    text: '要想写好一份出色的个人履历，首先____。其次____。第三____。',
+                    answers: [
+                        '写作者本人应该针对工作的要求不断学习新知识，努力充实自己，以适应所申请的工作的需要',
+                        '写作者应该熟悉个人履历的写作格式，了解它的组织结构',
+                        '写作个人履历的时候，还要注意写作技巧和编排合理，使它的内容突出、醒目'
+                    ]
+                }, {
+                    id: 'b2q4',
+                    text: '一般来说，写作个人履历大致按照____和____这两种规范来写。',
+                    answers: ['时序性', '功能性']
+                }]
+            },
+            bai3: {
+                label: 'Bài 3',
+                icon: '📗',
+                questions: [{
+                    id: 'b3q1',
+                    text: '一般的信函是由____和____两部分组成。',
+                    answers: ['信文', '信封']
+                }, {
+                    id: 'b3q2',
+                    text: '信文的格式一般包括____、____、____、____、____和____等组成。有时候写信人觉得写完了信还有事情要补充，还可以写____。',
+                    answers: ['称谓', '问候语段', '正文', '祝颂语', '署名', '日期', '附言']
+                }, {
+                    id: 'b3q4',
+                    text: '写中文信和英文信最大的不同在于，中文信有一个专门的问候语段。问候语段一般包括____、____和____等。',
+                    answers: ['一般性问候', '节日、气候或季节性的问候', '特殊性问候或就事论事的问候']
+                }]
+            },
+            bai4: {
+                label: 'Bài 4',
+                icon: '📙',
+                questions: [{
+                    id: 'b4q1',
+                    text: '事务性信函一般是在____、____、____几种情况下使用。',
+                    answers: ['公司机构和公司机构之间', '私人之间谈公务', '公司机构和私人之间']
+                }, {
+                    id: 'b4q2',
+                    text: '在社会生活中，人们常常会被____、____、____、____要求写推荐信。有时候也会为了____。',
+                    answers: ['雇员', '学生', '助手', '朋友', '表扬一个人的学习和工作成就']
+                }, {
+                    id: 'b4q3',
+                    text: '求职信的重要性是____、____、____、____。',
+                    answers: ['给别人较深刻和醒目的印象', '展示自己在简历上不能展示出来的长处', '展示自己的聪明才智、抱负、计划等',
+                        '显示应用语言和写作的能力'
+                    ]
+                }, {
+                    id: 'b4q4',
+                    text: '求职信一般要写得____、____、____。它的长度一般在____比较合适。',
+                    answers: ['清晰明了', '诚恳自信', '不要写得太长', '2/3或一张纸']
+                }, {
+                    id: 'b4q5',
+                    text: '求职信和简历的不同是____、____、____、____。',
+                    answers: ['求职信没有固定格式，简历有自己特定的格式', '求职信可以展示简历上不能展示的长处',
+                        '求职信可以写自己的看法、见解、抱负、计划', '求职信可以显示语言和写作能力'
+                    ]
+                }, {
+                    id: 'b4q6',
+                    text: '事务性信函不像私人信函那么____，也不像商业信函那么____。',
+                    answers: ['亲切和随便', '正规和严肃']
+                }]
+            },
+            bai5: {
+                label: 'Bài 5',
+                icon: '📕',
+                questions: [{
+                    id: 'b5q1',
+                    text: '便条实际上是____或____。',
+                    answers: ['最简单的信', '信的浓缩']
+                }, {
+                    id: 'b5q2',
+                    text: '虽然便条是一种非正式的书信，但便条除了可以____，也可以____。',
+                    answers: ['用于私人和朋友之间', '用于公务和商务活动']
+                }, {
+                    id: 'b5q4',
+                    text: '便条的限制性是____、____、____、____，所以对长辈或不太熟悉的人最好写正式的信函。',
+                    answers: ['省略客气话', '一般都不用信封', '不通过邮局寄达而是放在公开处或通过别人转送', '不讲究形式和礼节']
+                }]
+            }
         };
 
-        var wordDisplay = document.getElementById('wordDisplay');
-        var pinyinDisplay = document.getElementById('pinyinDisplay');
-        var hintDisplay = document.getElementById('hintDisplay');
-        var answerInput = document.getElementById('answerInput');
-        var submitBtn = document.getElementById('submitBtn');
-        var hintBtn = document.getElementById('hintBtn');
-        var skipBtn = document.getElementById('skipBtn');
-        var resetBtn = document.getElementById('resetBtn');
-        var feedback = document.getElementById('feedback');
-        var scoreDisplay = document.getElementById('scoreDisplay');
-        var progressFill = document.getElementById('progressFill');
-        var progressLabel = document.getElementById('progressLabel');
-        var correctCountEl = document.getElementById('correctCount');
-        var wrongCountEl = document.getElementById('wrongCount');
+        // ============================================================
+        //  STATE
+        // ============================================================
+        const state = {
+            currentBai: null, // 'bai1' ... 'bai5' | 'tonghop'
+            questions: [], // array of question objects for current session
+            currentIndex: 0,
+            score: 0, // total correct blanks
+            correctQuestions: 0, // questions fully correct
+            totalBlanks: 0,
+            filledBlanks: 0, // blanks correctly filled in current question
+            // per-question state: { qId: { filled: [bool], answers: [string] } }
+            questionStates: {},
+            isComplete: false,
+            isTongHop: false,
+            // for drag
+            dragData: null,
+            ghost: null,
+        };
 
-        function normalize(s) {
-            return s.trim().toLowerCase().replace(/\s+/g, ' ');
-        }
+        // ============================================================
+        //  DOM REFS
+        // ============================================================
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => document.querySelectorAll(s);
 
-        function splitMeanings(vi) {
-            var parts = vi.split(/[,，、/;；]/).map(function(s) { return s.trim(); }).filter(Boolean);
-            var expanded = [];
-            for (var i = 0; i < parts.length; i++) {
-                var p = parts[i];
-                var m = p.match(/^([^()]+)/);
-                if (m) expanded.push(m[1].trim());
-                expanded.push(p);
+        const menuScreen = $('#menuScreen');
+        const gameScreen = $('#gameScreen');
+        const resultsScreen = $('#resultsScreen');
+        const menuGrid = $('#menuGrid');
+        const baiLabel = $('#baiLabel');
+        const progressLabel = $('#progressLabel');
+        const scoreDisplay = $('#scoreDisplay');
+        const correctDisplay = $('#correctDisplay');
+        const progressBar = $('#progressBar');
+        const questionContainer = $('#questionContainer');
+        const btnBackToMenu = $('#btnBackToMenu');
+        const btnResetQuestion = $('#btnResetQuestion');
+        const btnReplay = $('#btnReplay');
+        const btnResultsToMenu = $('#btnResultsToMenu');
+        const toast = $('#toast');
+
+        let toastTimer = null;
+
+        // ============================================================
+        //  HELPERS
+        // ============================================================
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
             }
-            return expanded.map(normalize).filter(Boolean);
+            return a;
         }
 
-        function isCorrect(input, vi) {
-            var normalizedInput = normalize(input);
-            if (!normalizedInput) return false;
-            var candidates = splitMeanings(vi);
-            var unique = [];
-            for (var i = 0; i < candidates.length; i++) {
-                if (unique.indexOf(candidates[i]) === -1) unique.push(candidates[i]);
+        function showToast(msg, type = 'info', duration = 1600) {
+            if (toastTimer) { clearTimeout(toastTimer);
+                toastTimer = null; }
+            toast.textContent = msg;
+            toast.className = 'toast ' + type;
+            // force reflow
+            void toast.offsetWidth;
+            toast.classList.add('show');
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+                toastTimer = null;
+            }, duration);
+        }
+
+        function countBlanks(text) {
+            return (text.match(/____/g) || []).length;
+        }
+
+        // ============================================================
+        //  DATA PREP
+        // ============================================================
+        function getValidQuestions(baiKey) {
+            if (baiKey === 'tonghop') {
+                // collect all valid questions from bai1-bai5
+                const all = [];
+                for (const k of ['bai1', 'bai2', 'bai3', 'bai4', 'bai5']) {
+                    const b = DATA[k];
+                    if (!b) continue;
+                    for (const q of b.questions) {
+                        all.push({ ...q, _bai: k });
+                    }
+                }
+                return all;
             }
-            for (var j = 0; j < unique.length; j++) {
-                var cand = unique[j];
-                if (normalizedInput === cand) return true;
-                if (cand.length > 2 && normalizedInput.indexOf(cand) !== -1) return true;
-                if (normalizedInput.length > 2 && cand.indexOf(normalizedInput) !== -1) return true;
+            const b = DATA[baiKey];
+            if (!b) return [];
+            return b.questions.map(q => ({ ...q, _bai: baiKey }));
+        }
+
+        function prepareQuestions(questions) {
+            return questions.map(q => {
+                const answers = shuffle(q.answers);
+                const blankCount = countBlanks(q.text);
+                // Ensure we have enough answers
+                while (answers.length < blankCount) {
+                    answers.push('?');
+                }
+                return {
+                    ...q,
+                    shuffledAnswers: answers,
+                    blankCount: blankCount,
+                };
+            });
+        }
+
+        // ============================================================
+        //  RENDER MENU
+        // ============================================================
+        function renderMenu() {
+            menuGrid.innerHTML = '';
+            const keys = ['bai1', 'bai2', 'bai3', 'bai4', 'bai5'];
+            for (const k of keys) {
+                const b = DATA[k];
+                const valid = getValidQuestions(k);
+                const count = valid.length;
+                const card = document.createElement('div');
+                card.className = 'menu-card';
+                card.dataset.bai = k;
+                card.innerHTML = `
+              <span class="icon">${b.icon}</span>
+              <div class="label">${b.label}</div>
+              <div class="count">${count} câu</div>
+              <div class="badge">${count} câu hỏi</div>
+            `;
+                card.addEventListener('click', () => startGame(k));
+                menuGrid.appendChild(card);
             }
-            return false;
+            // Tổng hợp
+            const allValid = getValidQuestions('tonghop');
+            const card = document.createElement('div');
+            card.className = 'menu-card special';
+            card.dataset.bai = 'tonghop';
+            card.innerHTML = `
+            <span class="icon">🧩</span>
+            <div class="label">Tổng hợp</div>
+            <div class="count">${allValid.length} câu</div>
+            <div class="badge">⭐ Ôn tập</div>
+          `;
+            card.addEventListener('click', () => startGame('tonghop'));
+            menuGrid.appendChild(card);
         }
 
-        function getCurrentWord() {
-            return state.words[state.currentIndex] || null;
-        }
-
-        function renderWord() {
-            var word = getCurrentWord();
-            if (!word) {
-                wordDisplay.textContent = '🎉 Hoàn thành!';
-                pinyinDisplay.textContent = '';
-                hintDisplay.textContent = 'Bạn đã học hết từ vựng.';
-                answerInput.disabled = true;
-                submitBtn.disabled = true;
+        // ============================================================
+        //  START GAME
+        // ============================================================
+        function startGame(baiKey) {
+            const raw = getValidQuestions(baiKey);
+            if (raw.length === 0) {
+                showToast('⚠️ Không có câu hỏi hợp lệ trong bài này.', 'error', 2000);
                 return;
             }
-            wordDisplay.textContent = word.zh;
-            wordDisplay.classList.remove('pop');
-            void wordDisplay.offsetWidth;
-            wordDisplay.classList.add('pop');
-
-            // Hiển thị pinyin từ dữ liệu hardcode
-            pinyinDisplay.textContent = word.py || '';
-
-            hintDisplay.textContent = '✍️ Nhập nghĩa tiếng Việt';
-            answerInput.disabled = false;
-            submitBtn.disabled = false;
-            answerInput.value = '';
-            answerInput.focus();
-            state.isAnswered = false;
-        }
-
-        function updateProgress() {
-            var total = state.words.length;
-            var done = state.currentIndex;
-            var pct = total > 0 ? Math.min(100, (done / total) * 100) : 0;
-            progressFill.style.width = pct + '%';
-            progressLabel.textContent = done + ' / ' + total;
-        }
-
-        function updateStats() {
-            scoreDisplay.textContent = state.score;
-            correctCountEl.textContent = state.correctCount;
-            wrongCountEl.textContent = state.wrongCount;
-        }
-
-        function setFeedback(message, type, extra) {
-            feedback.className = 'feedback';
-            if (type) feedback.classList.add(type);
-            var emoji = '✏️';
-            if (type === 'correct') emoji = '🎉';
-            else if (type === 'wrong') emoji = '😅';
-            var html = '<span class="fb-emoji">' + emoji + '</span> ' + message;
-            if (extra) html += ' <span class="fb-answer">' + extra + '</span>';
-            feedback.innerHTML = html;
-        }
-
-        function nextWord() {
-            state.currentIndex++;
-            updateProgress();
-            if (state.currentIndex >= state.words.length) {
-                renderWord();
-                setFeedback('🎊 Chúc mừng! Bạn đã hoàn thành toàn bộ từ vựng!', 'correct');
-                answerInput.disabled = true;
-                submitBtn.disabled = true;
-                return;
-            }
-            renderWord();
-            setFeedback('📝 Nhập nghĩa rồi nhấn "Kiểm tra"');
-            updateStats();
-        }
-
-        function handleSubmit() {
-            if (state.isAnswered) {
-                setFeedback('⏳ Bạn đã trả lời từ này rồi, hãy sang từ tiếp theo.', '');
-                return;
-            }
-            var word = getCurrentWord();
-            if (!word) return;
-
-            var input = answerInput.value.trim();
-            if (!input) {
-                setFeedback('✍️ Vui lòng nhập câu trả lời!', '');
-                return;
-            }
-
-            if (isCorrect(input, word.vi)) {
-                state.score += 1;
-                state.correctCount += 1;
-                state.totalAnswered += 1;
-                state.isAnswered = true;
-                updateStats();
-                setFeedback('✅ Chính xác!', 'correct', '👉 ' + word.vi);
-                spawnConfetti();
-                setTimeout(function() {
-                    if (state.currentIndex < state.words.length - 1) nextWord();
-                    else nextWord();
-                }, 900);
+            // shuffle questions for tonghop
+            let qs = raw;
+            if (baiKey === 'tonghop') {
+                qs = shuffle(raw);
+                state.isTongHop = true;
             } else {
-                state.score -= 1;
-                state.wrongCount += 1;
-                state.totalAnswered += 1;
-                state.isAnswered = true;
-                updateStats();
-                setFeedback('❌ Sai rồi!', 'wrong', '👉 ' + word.vi);
-                wordDisplay.classList.add('shake');
-                setTimeout(function() { wordDisplay.classList.remove('shake'); }, 500);
-                setTimeout(function() {
-                    if (state.currentIndex < state.words.length - 1) nextWord();
-                    else nextWord();
-                }, 1600);
+                state.isTongHop = false;
             }
-        }
-
-        function handleSkip() {
-            if (state.isAnswered) {
-                setFeedback('⏳ Bạn đã trả lời rồi, chuyển tiếp thôi.', '');
-                setTimeout(function() {
-                    if (state.currentIndex < state.words.length - 1) nextWord();
-                    else nextWord();
-                }, 400);
-                return;
-            }
-            var word = getCurrentWord();
-            if (!word) return;
-            state.score -= 1;
-            state.wrongCount += 1;
-            state.totalAnswered += 1;
-            state.isAnswered = true;
-            updateStats();
-            setFeedback('⏭ Bỏ qua', 'wrong', '👉 ' + word.vi);
-            wordDisplay.classList.add('shake');
-            setTimeout(function() { wordDisplay.classList.remove('shake'); }, 400);
-            setTimeout(function() {
-                if (state.currentIndex < state.words.length - 1) nextWord();
-                else nextWord();
-            }, 1200);
-        }
-
-        function handleHint() {
-            var word = getCurrentWord();
-            if (!word) return;
-            if (state.isAnswered) {
-                setFeedback('💡 Đáp án: ' + word.vi, '');
-                return;
-            }
-            var vi = word.vi;
-            var firstPart = vi.split(/[,，、/;；]/)[0].trim();
-            var hint = firstPart.length > 6 ? firstPart.slice(0, 6) + '…' : firstPart;
-            setFeedback('💡 Gợi ý: "' + hint + '"', '');
-        }
-
-        function resetGame() {
-            var shuffled = VOCAB.slice();
-            for (var i = shuffled.length - 1; i > 0; i--) {
-                var j = Math.floor(Math.random() * (i + 1));
-                var temp = shuffled[i];
-                shuffled[i] = shuffled[j];
-                shuffled[j] = temp;
-            }
-            state.words = shuffled;
+            const prepared = prepareQuestions(qs);
+            state.currentBai = baiKey;
+            state.questions = prepared;
             state.currentIndex = 0;
             state.score = 0;
-            state.correctCount = 0;
-            state.wrongCount = 0;
-            state.totalAnswered = 0;
-            state.isAnswered = false;
-            answerInput.disabled = false;
-            submitBtn.disabled = false;
-            renderWord();
-            updateProgress();
-            updateStats();
-            setFeedback('🔄 Bắt đầu lại! Hãy nhập nghĩa tiếng Việt.', '');
-            answerInput.focus();
+            state.correctQuestions = 0;
+            state.isComplete = false;
+            state.questionStates = {};
+
+            // init states
+            for (const q of prepared) {
+                state.questionStates[q.id] = {
+                    filled: new Array(q.blankCount).fill(false),
+                    placedAnswers: new Array(q.blankCount).fill(null),
+                };
+            }
+
+            menuScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            resultsScreen.classList.add('hidden');
+
+            renderQuestion();
+            updateHeader();
         }
 
-        function spawnConfetti() {
-            var colors = ['#e67e22', '#c0392b', '#f1c40f', '#2ecc71', '#3498db', '#9b59b6'];
-            for (var i = 0; i < 18; i++) {
-                var dot = document.createElement('div');
-                dot.className = 'confetti-dot';
-                dot.style.background = colors[Math.floor(Math.random() * colors.length)];
-                dot.style.left = (20 + Math.random() * 60) + 'vw';
-                dot.style.top = (20 + Math.random() * 40) + 'vh';
-                dot.style.width = (6 + Math.random() * 10) + 'px';
-                dot.style.height = dot.style.width;
-                dot.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-                document.body.appendChild(dot);
-                setTimeout(function() { dot.remove(); }, 800);
+        // ============================================================
+        //  RENDER QUESTION
+        // ============================================================
+        function renderQuestion() {
+            const qs = state.questions;
+            if (!qs.length || state.currentIndex >= qs.length) {
+                showResults();
+                return;
+            }
+            const q = qs[state.currentIndex];
+            const idx = state.currentIndex;
+            const total = qs.length;
+            const baiLabelText = state.isTongHop ? '🧩 Tổng hợp' : (DATA[state.currentBai]?.label || 'Bài');
+            baiLabel.textContent = state.isTongHop ? '🧩 Tổng hợp' : `📖 ${DATA[state.currentBai]?.label || 'Bài'}`;
+            progressLabel.textContent = `${idx + 1} / ${total}`;
+
+            const stateQ = state.questionStates[q.id];
+            const placed = stateQ.placedAnswers;
+            const filled = stateQ.filled;
+
+            // Build question HTML with drop zones
+            const parts = q.text.split('____');
+            let html = '<div class="question-text">';
+            for (let i = 0; i < parts.length; i++) {
+                html += escapeHtml(parts[i]);
+                if (i < q.blankCount) {
+                    const isFilled = filled[i];
+                    const val = placed[i] || '';
+                    const cls = 'drop-zone' + (isFilled ? ' dropped' : '');
+                    html += `<span class="${cls}" data-slot="${i}" data-filled="${isFilled ? 'true' : 'false'}">${isFilled ? escapeHtml(val) : '______'}</span>`;
+                }
+            }
+            html += '</div>';
+
+            // Answers pool
+            const usedAnswers = placed.filter(a => a !== null);
+            const available = q.shuffledAnswers.filter(a => !usedAnswers.includes(a));
+
+            html += '<div class="answers-pool" id="answersPool">';
+            if (available.length === 0) {
+                html += '<span style="color:#94a3b8; font-size:14px;">✅ Tất cả đáp án đã được đặt đúng!</span>';
+            } else {
+                for (const ans of available) {
+                    html += `<span class="answer-tag" draggable="true" data-answer="${escapeHtml(ans)}">${escapeHtml(ans)}</span>`;
+                }
+            }
+            html += '</div>';
+
+            questionContainer.innerHTML = html;
+
+            // Re-bind drag events
+            bindDragEvents();
+
+            // Update header
+            updateHeader();
+
+            // Check if all filled
+            const allFilled = filled.every(f => f === true);
+            if (allFilled && available.length === 0) {
+                // auto advance after a moment
+                if (!stateQ._advanced) {
+                    stateQ._advanced = true;
+                    setTimeout(() => {
+                        advanceQuestion();
+                    }, 600);
+                }
+            } else {
+                stateQ._advanced = false;
             }
         }
 
-        // ─── Sự kiện ───
-        answerInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                submitBtn.click();
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // ============================================================
+        //  DRAG & DROP (Mouse + Touch)
+        // ============================================================
+        function bindDragEvents() {
+            const tags = document.querySelectorAll('.answer-tag');
+            const dropZones = document.querySelectorAll('.drop-zone');
+
+            // Remove old listeners by cloning (simple re-bind)
+            // We'll use event delegation approach instead for cleaner binding
+
+            // Mouse drag using HTML5 Drag API
+            tags.forEach(tag => {
+                tag.removeEventListener('dragstart', onDragStart);
+                tag.removeEventListener('dragend', onDragEnd);
+                tag.addEventListener('dragstart', onDragStart);
+                tag.addEventListener('dragend', onDragEnd);
+            });
+
+            dropZones.forEach(zone => {
+                zone.removeEventListener('dragover', onDragOver);
+                zone.removeEventListener('dragenter', onDragEnter);
+                zone.removeEventListener('dragleave', onDragLeave);
+                zone.removeEventListener('drop', onDrop);
+                zone.addEventListener('dragover', onDragOver);
+                zone.addEventListener('dragenter', onDragEnter);
+                zone.addEventListener('dragleave', onDragLeave);
+                zone.addEventListener('drop', onDrop);
+            });
+
+            // Touch events - use capture phase to handle
+            document.removeEventListener('touchstart', onTouchStart, { passive: false });
+            document.removeEventListener('touchmove', onTouchMove, { passive: false });
+            document.removeEventListener('touchend', onTouchEnd, { passive: false });
+            document.addEventListener('touchstart', onTouchStart, { passive: false });
+            document.addEventListener('touchmove', onTouchMove, { passive: false });
+            document.addEventListener('touchend', onTouchEnd, { passive: false });
+
+            // Also handle click on drop zone to clear (optional)
+            dropZones.forEach(zone => {
+                zone.removeEventListener('click', onZoneClick);
+                zone.addEventListener('click', onZoneClick);
+            });
+        }
+
+        // ---- Mouse Drag ----
+        function onDragStart(e) {
+            const tag = e.target.closest('.answer-tag');
+            if (!tag) return;
+            const answer = tag.dataset.answer;
+            if (!answer) return;
+            e.dataTransfer.setData('text/plain', answer);
+            e.dataTransfer.effectAllowed = 'move';
+            tag.classList.add('dragging');
+            state.dragData = { answer, tag };
+        }
+
+        function onDragEnd(e) {
+            const tag = e.target.closest('.answer-tag');
+            if (tag) tag.classList.remove('dragging');
+            state.dragData = null;
+            // Remove highlights
+            document.querySelectorAll('.drop-zone.highlight').forEach(el => el.classList.remove('highlight'));
+        }
+
+        function onDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            const zone = e.target.closest('.drop-zone');
+            if (zone && zone.dataset.filled === 'false') {
+                zone.classList.add('highlight');
+            }
+        }
+
+        function onDragEnter(e) {
+            e.preventDefault();
+        }
+
+        function onDragLeave(e) {
+            const zone = e.target.closest('.drop-zone');
+            if (zone) zone.classList.remove('highlight');
+        }
+
+        function onDrop(e) {
+            e.preventDefault();
+            const zone = e.target.closest('.drop-zone');
+            if (!zone) return;
+            zone.classList.remove('highlight');
+            if (zone.dataset.filled === 'true') return;
+
+            const answer = e.dataTransfer.getData('text/plain');
+            if (!answer) return;
+            const slot = parseInt(zone.dataset.slot);
+            if (isNaN(slot)) return;
+
+            handleDrop(slot, answer, zone);
+        }
+
+        // ---- Touch Drag ----
+        let touchDrag = null;
+
+        function onTouchStart(e) {
+            const tag = e.target.closest('.answer-tag');
+            if (!tag) return;
+            if (tag.closest('.answers-pool') === null) return;
+            const answer = tag.dataset.answer;
+            if (!answer) return;
+
+            const touch = e.touches[0];
+            touchDrag = {
+                answer,
+                tag,
+                startX: touch.clientX,
+                startY: touch.clientY,
+                offsetX: touch.clientX - tag.getBoundingClientRect().left,
+                offsetY: touch.clientY - tag.getBoundingClientRect().top,
+                ghost: null,
+                moved: false,
+            };
+
+            // Create ghost
+            const ghost = document.createElement('div');
+            ghost.className = 'drag-ghost';
+            ghost.textContent = answer;
+            ghost.style.left = touch.clientX + 'px';
+            ghost.style.top = touch.clientY + 'px';
+            document.body.appendChild(ghost);
+            touchDrag.ghost = ghost;
+            tag.classList.add('dragging');
+
+            // Prevent default to avoid scrolling
+            e.preventDefault();
+        }
+
+        function onTouchMove(e) {
+            if (!touchDrag) return;
+            e.preventDefault();
+            const touch = e.touches[0];
+            touchDrag.moved = true;
+            if (touchDrag.ghost) {
+                touchDrag.ghost.style.left = touch.clientX + 'px';
+                touchDrag.ghost.style.top = touch.clientY + 'px';
+            }
+
+            // Highlight drop zone under finger
+            const el = document.elementFromPoint(touch.clientX, touch.clientY);
+            document.querySelectorAll('.drop-zone.highlight').forEach(z => z.classList.remove('highlight'));
+            if (el) {
+                const zone = el.closest('.drop-zone');
+                if (zone && zone.dataset.filled === 'false') {
+                    zone.classList.add('highlight');
+                }
+            }
+        }
+
+        function onTouchEnd(e) {
+            if (!touchDrag) return;
+            const touch = e.changedTouches[0];
+            if (touchDrag.ghost) {
+                touchDrag.ghost.remove();
+                touchDrag.ghost = null;
+            }
+            if (touchDrag.tag) {
+                touchDrag.tag.classList.remove('dragging');
+            }
+
+            // Find drop zone under finger
+            const el = document.elementFromPoint(touch.clientX, touch.clientY);
+            document.querySelectorAll('.drop-zone.highlight').forEach(z => z.classList.remove('highlight'));
+
+            if (el && touchDrag.moved) {
+                const zone = el.closest('.drop-zone');
+                if (zone && zone.dataset.filled === 'false') {
+                    const slot = parseInt(zone.dataset.slot);
+                    if (!isNaN(slot)) {
+                        handleDrop(slot, touchDrag.answer, zone);
+                    }
+                }
+            }
+
+            touchDrag = null;
+            e.preventDefault();
+        }
+
+        // ---- Click on zone to clear (optional convenience) ----
+        function onZoneClick(e) {
+            const zone = e.target.closest('.drop-zone');
+            if (!zone) return;
+            if (zone.dataset.filled !== 'true') return;
+            const slot = parseInt(zone.dataset.slot);
+            if (isNaN(slot)) return;
+            const q = state.questions[state.currentIndex];
+            if (!q) return;
+            const stateQ = state.questionStates[q.id];
+            if (!stateQ) return;
+            // Only allow clearing if not all filled (or allow always?)
+            // We'll allow clearing to let user change their mind
+            if (stateQ.filled[slot]) {
+                // Remove the answer from this slot
+                const ans = stateQ.placedAnswers[slot];
+                stateQ.filled[slot] = false;
+                stateQ.placedAnswers[slot] = null;
+                // Add answer back to pool
+                q.shuffledAnswers.push(ans);
+                // Re-render
+                renderQuestion();
+                // Update score (decrease)
+                state.score = Math.max(0, state.score - 1);
+                state.correctQuestions = Math.max(0, state.correctQuestions - 1);
+                updateHeader();
+                showToast('🔄 Đã gỡ đáp án, thử lại nhé!', 'info', 1000);
+            }
+        }
+
+        // ============================================================
+        //  HANDLE DROP
+        // ============================================================
+        function handleDrop(slot, answer, zone) {
+            const q = state.questions[state.currentIndex];
+            if (!q) return;
+            const stateQ = state.questionStates[q.id];
+            if (!stateQ) return;
+            if (stateQ.filled[slot]) return;
+
+            // Check if answer is correct for this slot
+            const correctAnswer = q.answers[slot];
+            if (answer === correctAnswer) {
+                // Correct!
+                stateQ.filled[slot] = true;
+                stateQ.placedAnswers[slot] = answer;
+                state.score += 1;
+
+                // Remove from pool
+                const pool = document.getElementById('answersPool');
+                if (pool) {
+                    const tags = pool.querySelectorAll('.answer-tag');
+                    for (const tag of tags) {
+                        if (tag.dataset.answer === answer) {
+                            tag.classList.add('used');
+                            // Remove from DOM after animation
+                            setTimeout(() => {
+                                if (tag.parentNode) tag.remove();
+                            }, 300);
+                            break;
+                        }
+                    }
+                }
+
+                // Update zone
+                zone.dataset.filled = 'true';
+                zone.textContent = answer;
+                zone.classList.add('dropped');
+                zone.classList.remove('highlight');
+
+                // Check if question is fully correct
+                const allFilled = stateQ.filled.every(f => f === true);
+                if (allFilled) {
+                    state.correctQuestions += 1;
+                    showToast('🎉 Chính xác! Hoàn thành câu hỏi!', 'success', 1200);
+                    // Auto advance after delay
+                    stateQ._advanced = true;
+                    setTimeout(() => {
+                        advanceQuestion();
+                    }, 700);
+                } else {
+                    showToast('✅ Đúng! Tiếp tục nào!', 'success', 700);
+                }
+
+                updateHeader();
+            } else {
+                // Wrong
+                zone.classList.add('dropped-wrong');
+                showToast('❌ Sai rồi, thử đáp án khác nhé!', 'error', 900);
+                setTimeout(() => {
+                    zone.classList.remove('dropped-wrong');
+                }, 400);
+            }
+        }
+
+        // ============================================================
+        //  ADVANCE QUESTION
+        // ============================================================
+        function advanceQuestion() {
+            const total = state.questions.length;
+            if (state.currentIndex + 1 >= total) {
+                // Finished all questions
+                showResults();
+                return;
+            }
+            state.currentIndex += 1;
+            renderQuestion();
+            updateHeader();
+            // scroll to top
+            questionContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ============================================================
+        //  UPDATE HEADER
+        // ============================================================
+        function updateHeader() {
+            const total = state.questions.length;
+            const idx = state.currentIndex;
+            scoreDisplay.textContent = state.score;
+            correctDisplay.textContent = state.correctQuestions;
+            const pct = total > 0 ? Math.round((idx) / total * 100) : 0;
+            progressBar.style.width = Math.min(100, pct) + '%';
+            progressLabel.textContent = `${Math.min(idx + 1, total)} / ${total}`;
+        }
+
+        // ============================================================
+        //  RESULTS
+        // ============================================================
+        function showResults() {
+            gameScreen.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+
+            const total = state.questions.length;
+            const correct = state.correctQuestions;
+            const score = state.score;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            const label = state.isTongHop ? '🧩 Tổng hợp' : (DATA[state.currentBai]?.label || 'Bài');
+            document.getElementById('resultTitle').textContent = '🎉 Hoàn thành!';
+            document.getElementById('resultSub').textContent = `${label} · ${total} câu hỏi`;
+            document.getElementById('rScore').textContent = score;
+            document.getElementById('rCorrect').textContent = correct;
+            document.getElementById('rTotal').textContent = total;
+            document.getElementById('rPct').textContent = pct + '%';
+
+            // Store for replay
+            state._resultData = { total, correct, score, pct };
+        }
+
+        // ============================================================
+        //  NAVIGATION
+        // ============================================================
+        function goToMenu() {
+            menuScreen.classList.remove('hidden');
+            gameScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            // Clean up
+            state.currentBai = null;
+            state.questions = [];
+            state.currentIndex = 0;
+            state.isComplete = false;
+        }
+
+        function resetCurrentQuestion() {
+            const q = state.questions[state.currentIndex];
+            if (!q) return;
+            const stateQ = state.questionStates[q.id];
+            if (!stateQ) return;
+            // Remove all placed answers back to pool
+            for (let i = 0; i < stateQ.filled.length; i++) {
+                if (stateQ.filled[i]) {
+                    const ans = stateQ.placedAnswers[i];
+                    if (ans) {
+                        q.shuffledAnswers.push(ans);
+                        state.score = Math.max(0, state.score - 1);
+                    }
+                    stateQ.filled[i] = false;
+                    stateQ.placedAnswers[i] = null;
+                }
+            }
+            state.correctQuestions = Math.max(0, state.correctQuestions - 1);
+            stateQ._advanced = false;
+            renderQuestion();
+            updateHeader();
+            showToast('🔄 Đã làm lại câu này!', 'info', 1000);
+        }
+
+        // ============================================================
+        //  EVENT BINDINGS
+        // ============================================================
+        btnBackToMenu.addEventListener('click', goToMenu);
+        btnResetQuestion.addEventListener('click', resetCurrentQuestion);
+        btnReplay.addEventListener('click', () => {
+            if (state.currentBai) {
+                startGame(state.currentBai);
+            } else {
+                goToMenu();
             }
         });
+        btnResultsToMenu.addEventListener('click', goToMenu);
 
-        submitBtn.addEventListener('click', handleSubmit);
-        hintBtn.addEventListener('click', handleHint);
-        skipBtn.addEventListener('click', handleSkip);
-        resetBtn.addEventListener('click', resetGame);
+        // ============================================================
+        //  INIT
+        // ============================================================
+        renderMenu();
+        showToast('👋 Chọn một bài để bắt đầu!', 'info', 1800);
 
-        // ─── Khởi động ───
-        resetGame();
-    })();
-</script>
+        // ============================================================
+        //  GLOBAL DRAG OVERRIDE (prevent default on body)
+        // ============================================================
+        document.addEventListener('dragover', (e) => e.preventDefault());
+        document.addEventListener('drop', (e) => e.preventDefault());
+
+        // ============================================================
+        //  FIX: For touch, prevent scroll while dragging
+        // ============================================================
+        document.addEventListener('touchmove', (e) => {
+            if (touchDrag) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        console.log('✅ Mini Game Ứng Dụng Văn đã sẵn sàng!');
+        console.log(`📊 Tổng câu hỏi hợp lệ: ${getValidQuestions('tonghop').length}`);
+    </script>
 </body>
 </html>
