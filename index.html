@@ -1,1571 +1,1323 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>MINI GAME ỨNG DỤNG VĂN</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Mini Game Kéo Thả - Ứng Văn</title>
     <style>
-        /* ===== RESET & BASE ===== */
-        *,
-        *::before,
-        *::after {
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+
         body {
             font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-            background: #f0f4f9;
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f2f9 100%);
             min-height: 100vh;
+            padding: 20px;
             display: flex;
             justify-content: center;
-            align-items: center;
-            padding: 16px;
-            margin: 0;
-        }
-        #app {
-            max-width: 820px;
-            width: 100%;
-            background: #ffffff;
-            border-radius: 36px;
-            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.12);
-            padding: 28px 24px 32px;
-            transition: all 0.2s;
-            position: relative;
-        }
-        @media (max-width: 600px) {
-            #app {
-                padding: 16px 14px 20px;
-                border-radius: 24px;
-            }
         }
 
-        /* ===== TYPOGRAPHY ===== */
-        h1,
-        h2,
-        h3 {
-            font-weight: 700;
-            letter-spacing: -0.01em;
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 30px 35px 45px;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.12), 0 8px 24px rgba(0, 20, 40, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
         }
-        .title-main {
-            font-size: 28px;
-            color: #1a2a4a;
-            text-align: center;
-            margin-bottom: 6px;
+
+        /* Header */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            gap: 16px;
+        }
+
+        .logo {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 12px;
         }
-        .title-main span {
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a2e4a;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #1a2e4a, #2a5f7a);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .subtitle {
-            text-align: center;
-            color: #5b6f8c;
-            font-size: 15px;
-            margin-bottom: 22px;
-            border-bottom: 2px dashed #e2e8f0;
-            padding-bottom: 16px;
-        }
-        .section-label {
-            font-size: 14px;
-            font-weight: 600;
-            color: #2563eb;
-            letter-spacing: 0.3px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
-        /* ===== BUTTONS ===== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 26px;
-            border-radius: 60px;
+        .logo span {
+            font-size: 32px;
+        }
+
+        .lesson-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .lesson-tab {
+            padding: 8px 20px;
             border: none;
+            border-radius: 60px;
             font-weight: 600;
             font-size: 15px;
             cursor: pointer;
             transition: all 0.2s ease;
-            background: #eef2f6;
-            color: #1a2a4a;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-            text-decoration: none;
-            user-select: none;
-            touch-action: manipulation;
-        }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-        }
-        .btn:active {
-            transform: scale(0.96);
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #2563eb, #4f46e5);
-            color: #fff;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.30);
-        }
-        .btn-primary:hover {
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
-        }
-        .btn-success {
-            background: linear-gradient(135deg, #16a34a, #22c55e);
-            color: #fff;
-            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.30);
-        }
-        .btn-success:hover {
-            box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35);
-        }
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #d0d9e6;
-            color: #1a2a4a;
-        }
-        .btn-outline:hover {
-            border-color: #2563eb;
-            color: #2563eb;
-            background: rgba(37, 99, 235, 0.04);
-        }
-        .btn-sm {
-            padding: 8px 18px;
-            font-size: 13px;
-        }
-        .btn-block {
-            width: 100%;
-            justify-content: center;
-        }
-        .btn:disabled {
-            opacity: 0.5;
-            pointer-events: none;
-            transform: none !important;
-        }
-
-        /* ===== MENU ===== */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 14px;
-            margin: 18px 0 10px;
-        }
-        .menu-card {
-            background: #f8faff;
-            border-radius: 20px;
-            padding: 18px 8px 14px;
-            text-align: center;
-            border: 2px solid #e9eef6;
-            transition: all 0.2s;
-            cursor: pointer;
+            background: rgba(255, 255, 255, 0.7);
+            color: #2c3e50;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-        }
-        .menu-card:hover {
-            border-color: #2563eb;
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.10);
-        }
-        .menu-card:active {
-            transform: scale(0.96);
-        }
-        .menu-card .icon {
-            font-size: 32px;
-            display: block;
-            margin-bottom: 4px;
-        }
-        .menu-card .label {
-            font-weight: 700;
-            font-size: 16px;
-            color: #1a2a4a;
-        }
-        .menu-card .count {
-            font-size: 12px;
-            color: #7b8ba5;
-            margin-top: 2px;
-        }
-        .menu-card .badge {
-            display: inline-block;
-            background: #2563eb10;
-            color: #2563eb;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 2px 12px;
-            border-radius: 30px;
-            margin-top: 4px;
-        }
-        .menu-card.special {
-            border-color: #7c3aed40;
-            background: #f5f0ff;
-        }
-        .menu-card.special:hover {
-            border-color: #7c3aed;
+            border: 1px solid rgba(200, 212, 230, 0.3);
         }
 
-        /* ===== GAME HEADER ===== */
-        .game-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px 14px;
-            margin-bottom: 12px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #f0f4f9;
-        }
-        .game-header .left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .game-header .right {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            font-size: 14px;
-            font-weight: 600;
-            color: #1a2a4a;
-        }
-        .game-header .right .score-item {
-            background: #f0f4f9;
-            padding: 4px 14px;
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .game-header .right .score-item .num {
-            color: #2563eb;
-            font-size: 17px;
-        }
-        .progress-wrap {
-            width: 100%;
-            height: 6px;
-            background: #e9eef6;
-            border-radius: 10px;
-            overflow: hidden;
-            margin: 4px 0 10px;
-        }
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #2563eb, #7c3aed);
-            border-radius: 10px;
-            transition: width 0.4s ease;
-            width: 0%;
-        }
-
-        /* ===== QUESTION ===== */
-        .question-container {
-            padding: 6px 0 4px;
-        }
-        .question-text {
-            font-size: 18px;
-            line-height: 2;
-            color: #0f1a2e;
-            padding: 16px 18px;
-            background: #f8faff;
-            border-radius: 18px;
-            border: 1px solid #e9eef6;
-            margin-bottom: 18px;
-            min-height: 80px;
-        }
-        .question-text .drop-zone {
-            display: inline-block;
-            min-width: 80px;
-            padding: 2px 8px;
-            margin: 2px 2px;
-            border-bottom: 3px dashed #94a3b8;
+        .lesson-tab:hover {
             background: #ffffff;
-            border-radius: 6px 6px 0 0;
-            transition: all 0.15s;
-            vertical-align: bottom;
-            min-height: 34px;
-            line-height: 32px;
-            font-weight: 500;
-            color: #0f1a2e;
-            position: relative;
-            cursor: pointer;
-        }
-        .question-text .drop-zone.dropped {
-            border-bottom-color: #22c55e;
-            background: #ecfdf5;
-            border-bottom-width: 3px;
-            border-bottom-style: solid;
-            animation: popCorrect 0.3s ease;
-        }
-        .question-text .drop-zone.dropped-wrong {
-            border-bottom-color: #ef4444;
-            background: #fef2f2;
-            animation: shake 0.35s ease;
-        }
-        .question-text .drop-zone.highlight {
-            border-bottom-color: #2563eb;
-            background: #eff6ff;
-            border-bottom-width: 3px;
-        }
-        @keyframes popCorrect {
-            0% {
-                transform: scale(0.92);
-            }
-            50% {
-                transform: scale(1.06);
-            }
-            100% {
-                transform: scale(1);
-            }
-        }
-        @keyframes shake {
-            0%,
-            100% {
-                transform: translateX(0);
-            }
-            20% {
-                transform: translateX(-8px);
-            }
-            40% {
-                transform: translateX(8px);
-            }
-            60% {
-                transform: translateX(-4px);
-            }
-            80% {
-                transform: translateX(4px);
-            }
-        }
-
-        /* ===== ANSWERS POOL ===== */
-        .answers-pool {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 16px 14px;
-            background: #f8faff;
-            border-radius: 20px;
-            border: 2px dashed #dbe3ef;
-            min-height: 72px;
-            align-items: center;
-            justify-content: center;
-            margin: 6px 0 18px;
-            transition: all 0.2s;
-        }
-        .answers-pool.empty {
-            border-color: #cbd5e1;
-            background: #f1f5f9;
-            opacity: 0.6;
-        }
-        .answer-tag {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 18px;
-            background: #ffffff;
-            border-radius: 40px;
-            border: 2px solid #d0d9e6;
-            font-size: 15px;
-            font-weight: 500;
-            color: #0f1a2e;
-            cursor: grab;
-            user-select: none;
-            touch-action: none;
-            transition: all 0.15s;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-            min-height: 44px;
-            min-width: 60px;
-            text-align: center;
-            position: relative;
-        }
-        .answer-tag:hover {
-            border-color: #2563eb;
             transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+            box-shadow: 0 8px 20px rgba(0, 30, 60, 0.08);
         }
-        .answer-tag:active {
-            cursor: grabbing;
-            transform: scale(0.96);
+
+        .lesson-tab.active {
+            background: #1a2e4a;
+            color: white;
+            border-color: #1a2e4a;
+            box-shadow: 0 6px 16px rgba(26, 46, 74, 0.25);
         }
-        .answer-tag.dragging {
-            opacity: 0.4;
-            transform: scale(0.92);
-            border-color: #94a3b8;
+
+        .lesson-tab.active:hover {
+            background: #1f3a5a;
         }
-        .answer-tag.used {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(0.8);
-            width: 0;
-            min-width: 0;
-            padding: 0;
-            margin: 0;
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 28px;
             border: none;
-            overflow: hidden;
-            flex: 0 0 0;
-        }
-        .answer-tag.correct-placed {
-            border-color: #22c55e;
-            background: #ecfdf5;
-            color: #15803d;
-        }
-        /* drag ghost */
-        .drag-ghost {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            background: #ffffff;
-            border: 2px solid #2563eb;
-            border-radius: 40px;
-            padding: 8px 20px;
-            font-size: 15px;
-            font-weight: 500;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
-            transform: translate(-50%, -50%) scale(1.04);
-            opacity: 0.92;
-            white-space: nowrap;
-            color: #0f1a2e;
-        }
-
-        /* ===== BOTTOM BAR ===== */
-        .game-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 12px;
-            padding-top: 14px;
-            border-top: 2px solid #f0f4f9;
-        }
-        .game-actions .left-btns {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .game-actions .right-btns {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        /* ===== RESULTS ===== */
-        .results-container {
-            text-align: center;
-            padding: 24px 8px 12px;
-        }
-        .results-container .big-icon {
-            font-size: 68px;
-            margin-bottom: 4px;
-        }
-        .results-container .title {
-            font-size: 28px;
-            font-weight: 700;
-            color: #1a2a4a;
-            margin-bottom: 6px;
-        }
-        .results-container .sub {
-            color: #5b6f8c;
-            font-size: 16px;
-            margin-bottom: 18px;
-        }
-        .results-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 12px;
-            max-width: 480px;
-            margin: 12px auto 24px;
-        }
-        .results-stats .stat {
-            background: #f8faff;
-            border-radius: 16px;
-            padding: 14px 8px;
-            border: 1px solid #e9eef6;
-        }
-        .results-stats .stat .num {
-            font-size: 30px;
-            font-weight: 700;
-            color: #2563eb;
-        }
-        .results-stats .stat .label {
-            font-size: 13px;
-            color: #5b6f8c;
-            margin-top: 2px;
-        }
-        .results-stats .stat .num.green {
-            color: #16a34a;
-        }
-        .results-stats .stat .num.purple {
-            color: #7c3aed;
-        }
-        .results-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin-top: 4px;
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 600px) {
-            .title-main {
-                font-size: 22px;
-            }
-            .question-text {
-                font-size: 16px;
-                padding: 12px 14px;
-                line-height: 1.9;
-            }
-            .question-text .drop-zone {
-                min-width: 56px;
-                font-size: 14px;
-                min-height: 30px;
-                line-height: 28px;
-            }
-            .answer-tag {
-                font-size: 14px;
-                padding: 6px 14px;
-                min-height: 38px;
-                min-width: 50px;
-            }
-            .menu-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 10px;
-            }
-            .menu-card {
-                padding: 12px 4px 10px;
-            }
-            .menu-card .icon {
-                font-size: 26px;
-            }
-            .menu-card .label {
-                font-size: 14px;
-            }
-            .game-header .right {
-                font-size: 13px;
-                gap: 8px;
-            }
-            .game-header .right .score-item {
-                padding: 2px 10px;
-            }
-            .btn {
-                padding: 10px 18px;
-                font-size: 13px;
-            }
-            .btn-sm {
-                padding: 6px 14px;
-                font-size: 12px;
-            }
-            .results-stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .results-stats .stat .num {
-                font-size: 24px;
-            }
-            .game-actions {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .game-actions .left-btns,
-            .game-actions .right-btns {
-                justify-content: center;
-            }
-        }
-        @media (max-width: 420px) {
-            .menu-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            #app {
-                padding: 12px 10px 16px;
-            }
-            .question-text .drop-zone {
-                min-width: 44px;
-                font-size: 13px;
-                min-height: 26px;
-                line-height: 24px;
-                padding: 0 4px;
-            }
-            .answer-tag {
-                font-size: 13px;
-                padding: 4px 10px;
-                min-height: 34px;
-                min-width: 40px;
-            }
-        }
-
-        /* ===== UTILITIES ===== */
-        .hidden {
-            display: none !important;
-        }
-        .text-center {
-            text-align: center;
-        }
-        .mt-8 {
-            margin-top: 8px;
-        }
-        .mt-12 {
-            margin-top: 12px;
-        }
-        .gap-8 {
-            gap: 8px;
-        }
-        .flex-center {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .fade-in {
-            animation: fadeIn 0.3s ease;
-        }
-        @keyframes fadeIn {
-            0% {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* scrollbar nice */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f0f4f9;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-
-        /* feedback toast */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1a2a4a;
-            color: #fff;
-            padding: 12px 28px;
             border-radius: 60px;
             font-weight: 600;
             font-size: 15px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.20);
-            z-index: 999;
-            opacity: 0;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            pointer-events: none;
-            max-width: 90%;
-        }
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-        .toast.success {
-            background: #16a34a;
-        }
-        .toast.error {
-            background: #dc2626;
-        }
-        .toast.info {
-            background: #2563eb;
-        }
-
-        /* bài label in header */
-        .bai-label {
-            font-weight: 700;
-            font-size: 18px;
-            color: #1a2a4a;
-            background: #eef2f6;
-            padding: 2px 16px;
-            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            background: white;
+            color: #1a2e4a;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(200, 212, 230, 0.4);
         }
-        .bai-label .qnum {
-            color: #2563eb;
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 30, 60, 0.10);
+        }
+
+        .btn-primary {
+            background: #1a2e4a;
+            color: white;
+            border-color: #1a2e4a;
+        }
+
+        .btn-primary:hover {
+            background: #234a6a;
+        }
+
+        .btn-success {
+            background: #1e7e34;
+            color: white;
+            border-color: #1e7e34;
+        }
+
+        .btn-success:hover {
+            background: #2a9d4a;
+        }
+
+        .btn-warning {
+            background: #b9770e;
+            color: white;
+            border-color: #b9770e;
+        }
+
+        .btn-warning:hover {
+            background: #d4891a;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #b0c4d8;
+        }
+
+        .btn-outline:hover {
+            background: #eef4fa;
+        }
+
+        /* Questions */
+        .question-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px 30px 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(200, 212, 230, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .question-card:hover {
+            border-color: rgba(160, 185, 210, 0.4);
+            box-shadow: 0 8px 28px rgba(0, 20, 40, 0.06);
+        }
+
+        .question-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #6a7f9a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-label .badge {
+            background: #eef2f7;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #2c3e50;
+        }
+
+        .question-text {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #1a2e4a;
+            margin-bottom: 18px;
+            font-weight: 500;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 0;
+        }
+
+        .question-text .text-part {
+            display: inline;
+            white-space: pre-wrap;
+        }
+
+        .slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 60px;
+            min-height: 48px;
+            padding: 4px 10px;
+            border: 2.5px dashed #b8ccdd;
+            border-radius: 16px;
+            background: #f7faff;
+            margin: 0 4px;
+            transition: all 0.15s ease;
+            font-weight: 500;
+            font-size: 14px;
+            color: #1a2e4a;
+            position: relative;
+            vertical-align: middle;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .slot.dragover {
+            border-color: #1a7eb4;
+            background: #e6f2fc;
+            transform: scale(1.02);
+        }
+
+        .slot.filled {
+            border-style: solid;
+            border-color: #2a7a9a;
+            background: #e3f0fa;
+            cursor: grab;
+        }
+
+        .slot.correct {
+            border-color: #1e7e34;
+            background: #e2f3e6;
+        }
+
+        .slot.incorrect {
+            border-color: #c0392b;
+            background: #fde8e6;
+        }
+
+        .slot .slot-answer {
             font-weight: 600;
+            color: #0b2a3e;
+            padding: 0 4px;
+            word-break: break-word;
+            text-align: center;
+        }
+
+        .answers-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+            padding: 16px 18px;
+            background: #f4f9fe;
+            border-radius: 20px;
+            min-height: 60px;
+            border: 1px solid #e2ecf5;
+            transition: all 0.2s ease;
+        }
+
+        .answers-container.droppable {
+            background: #eef5fc;
+            border-color: #9bb7d0;
+        }
+
+        .answer-item {
+            padding: 8px 18px;
+            border-radius: 40px;
+            background: white;
+            border: 1.5px solid #c5d7e8;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a2e4a;
+            cursor: grab;
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            user-select: none;
+            word-break: break-word;
+            max-width: 100%;
+        }
+
+        .answer-item:hover {
+            border-color: #7fa3c4;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 30, 60, 0.06);
+        }
+
+        .answer-item:active {
+            cursor: grabbing;
+            transform: scale(0.96);
+        }
+
+        .answer-item.dragging {
+            opacity: 0.4;
+            transform: scale(0.96);
+        }
+
+        .answer-item.hidden {
+            display: none;
+        }
+
+        .answer-item .drag-hint {
+            font-size: 12px;
+            opacity: 0.5;
+            margin-left: 6px;
+        }
+
+        /* result message */
+        .result-banner {
+            margin-top: 14px;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 15px;
+            display: none;
+        }
+
+        .result-banner.show {
+            display: block;
+        }
+
+        .result-banner.success {
+            background: #e2f3e6;
+            color: #1a6b30;
+            border: 1px solid #b8dcc4;
+        }
+
+        .result-banner.fail {
+            background: #fde8e6;
+            color: #a93226;
+            border: 1px solid #f5c8c4;
+        }
+
+        /* empty state */
+        .empty-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6a7f9a;
+            font-size: 18px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app {
+                padding: 18px 16px 30px;
+                border-radius: 28px;
+            }
+
+            .logo h1 {
+                font-size: 20px;
+            }
+
+            .lesson-tab {
+                padding: 6px 14px;
+                font-size: 13px;
+            }
+
+            .question-card {
+                padding: 18px 16px 22px;
+            }
+
+            .question-text {
+                font-size: 15px;
+            }
+
+            .slot {
+                min-width: 44px;
+                min-height: 40px;
+                font-size: 13px;
+                padding: 2px 8px;
+            }
+
+            .answer-item {
+                font-size: 13px;
+                padding: 6px 14px;
+            }
+
+            .controls {
+                justify-content: center;
+            }
+
+            .btn {
+                padding: 8px 18px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .lesson-tabs {
+                justify-content: center;
+            }
+
+            .question-text {
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+            .slot {
+                min-width: 36px;
+                min-height: 34px;
+                font-size: 12px;
+                padding: 2px 6px;
+            }
+
+            .answer-item {
+                font-size: 12px;
+                padding: 5px 12px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #eef2f7;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #b8ccdd;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9bb7d0;
         }
     </style>
 </head>
 <body>
 
-    <div id="app">
-        <!-- TOAST -->
-        <div id="toast" class="toast"></div>
-
-        <!-- ===== MENU SCREEN ===== -->
-        <div id="menuScreen">
-            <div class="title-main">
-                📚 <span>MINI GAME ỨNG DỤNG VĂN</span> ✨
+    <div class="app" id="app">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span>📚</span>
+                <h1>Kéo thả ứng văn</h1>
             </div>
-            <div class="subtitle">Kéo – thả đáp án vào chỗ trống • Học tiếng Trung vui nhộn</div>
-
-            <div class="menu-grid" id="menuGrid">
-                <!-- generated by JS -->
-            </div>
-
-            <div style="margin-top: 20px; text-align: center; font-size: 13px; color: #94a3b8; border-top: 1px solid #e9eef6; padding-top: 16px;">
-                🎯 Kéo đáp án vào ô trống • Mỗi câu trả lời đúng được cộng điểm
+            <div class="lesson-tabs" id="lessonTabs">
+                <!-- dynamic tabs -->
             </div>
         </div>
 
-        <!-- ===== GAME SCREEN ===== -->
-        <div id="gameScreen" class="hidden">
-            <div class="game-header">
-                <div class="left">
-                    <span class="bai-label" id="baiLabel">📖 Bài 1</span>
-                    <span style="font-size:14px; color:#5b6f8c; font-weight:500;" id="progressLabel">1 / 4</span>
-                </div>
-                <div class="right">
-                    <span class="score-item">⭐ <span class="num" id="scoreDisplay">0</span></span>
-                    <span class="score-item">✅ <span class="num" id="correctDisplay">0</span></span>
-                </div>
-            </div>
-            <div class="progress-wrap">
-                <div class="progress-bar" id="progressBar"></div>
-            </div>
-
-            <div class="question-container" id="questionContainer">
-                <!-- rendered by JS -->
-            </div>
-
-            <div class="game-actions">
-                <div class="left-btns">
-                    <button class="btn btn-outline btn-sm" id="btnBackToMenu">🏠 Danh sách</button>
-                </div>
-                <div class="right-btns">
-                    <button class="btn btn-outline btn-sm" id="btnResetQuestion">🔄 Làm lại câu này</button>
-                </div>
-            </div>
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-success" id="checkAllBtn">✅ Kiểm tra tất cả</button>
+            <button class="btn btn-warning" id="resetAllBtn">🔄 Làm lại tất cả</button>
         </div>
 
-        <!-- ===== RESULTS SCREEN ===== -->
-        <div id="resultsScreen" class="hidden">
-            <div class="results-container fade-in">
-                <div class="big-icon">🎉</div>
-                <div class="title" id="resultTitle">Hoàn thành!</div>
-                <div class="sub" id="resultSub">Bài 1 · 4 câu hỏi</div>
-                <div class="results-stats" id="resultStats">
-                    <div class="stat"><div class="num" id="rScore">0</div><div class="label">⭐ Điểm</div></div>
-                    <div class="stat"><div class="num green" id="rCorrect">0</div><div class="label">✅ Câu đúng</div></div>
-                    <div class="stat"><div class="num" id="rTotal">0</div><div class="label">📝 Tổng câu</div></div>
-                    <div class="stat"><div class="num purple" id="rPct">0%</div><div class="label">🎯 Tỷ lệ chính xác</div></div>
-                </div>
-                <div class="results-actions">
-                    <button class="btn btn-primary" id="btnReplay">🔄 Chơi lại</button>
-                    <button class="btn btn-outline" id="btnResultsToMenu">📋 Về danh sách bài</button>
-                </div>
-            </div>
+        <!-- Main content -->
+        <div id="content">
+            <!-- dynamic questions -->
         </div>
     </div>
 
     <script>
-        // ============================================================
-        //  DATA
-        // ============================================================
-        const DATA = {
-            bai1: {
-                label: 'Bài 1',
-                icon: '📖',
-                questions: [{
-                    id: 'b1q1',
-                    text: '应用文是我们日常生活中经常用到的一种文体。它包括____、____、____、____、____。',
-                    answers: ['介绍自己的实验或研究的结果', '写一份申请报告', '给我们的研究提供基金', '一些说明性的文章',
-                        '为自己的产品写一些广告介绍'
-                    ]
-                }, {
-                    id: 'b1q2',
-                    text: '学科学和工程的人可以用应用文的形式来____、____、____、____、____。',
-                    answers: ['介绍实验结果', '写申请报告', '提供基金', '说明性文章', '广告介绍']
-                }, {
-                    id: 'b1q3',
-                    text: '学商业的人可以学着用应用文的形式来写____、____、____和____等等。',
-                    answers: ['调查研究', '市场报告', '经济合同', '商业文件']
-                }, {
-                    id: 'b1q4',
-                    text: '应用文的基本特点是____。它强调____和____。此外，应用文还有很强的____，应用文的另一个特点是它的____。',
-                    answers: ['实用性', '真实性', '时效性', '针对性', '规范性']
-                }]
-            },
-            bai2: {
-                label: 'Bài 2',
-                icon: '📘',
-                questions: [{
-                    id: 'b2q1',
-                    text: '名片的好处在于____、____、____。',
-                    answers: ['介绍实验结果', '写申请报告', '提供基金']
-                }, {
-                    id: 'b2q2',
-                    text: '个人履历一般是为了____、____、____或____而写作的。',
-                    answers: ['求职', '升学', '请求升级', '其他特殊需要']
-                }, {
-                    id: 'b2q3',
-                    text: '要想写好一份出色的个人履历，首先____。其次____。第三____。',
-                    answers: [
-                        '写作者本人应该针对工作的要求不断学习新知识，努力充实自己，以适应所申请的工作的需要',
-                        '写作者应该熟悉个人履历的写作格式，了解它的组织结构',
-                        '写作个人履历的时候，还要注意写作技巧和编排合理，使它的内容突出、醒目'
-                    ]
-                }, {
-                    id: 'b2q4',
-                    text: '一般来说，写作个人履历大致按照____和____这两种规范来写。',
-                    answers: ['时序性', '功能性']
-                }]
-            },
-            bai3: {
-                label: 'Bài 3',
-                icon: '📗',
-                questions: [{
-                    id: 'b3q1',
-                    text: '一般的信函是由____和____两部分组成。',
-                    answers: ['信文', '信封']
-                }, {
-                    id: 'b3q2',
-                    text: '信文的格式一般包括____、____、____、____、____和____等组成。有时候写信人觉得写完了信还有事情要补充，还可以写____。',
-                    answers: ['称谓', '问候语段', '正文', '祝颂语', '署名', '日期', '附言']
-                }, {
-                    id: 'b3q4',
-                    text: '写中文信和英文信最大的不同在于，中文信有一个专门的问候语段。问候语段一般包括____、____和____等。',
-                    answers: ['一般性问候', '节日、气候或季节性的问候', '特殊性问候或就事论事的问候']
-                }]
-            },
-            bai4: {
-                label: 'Bài 4',
-                icon: '📙',
-                questions: [{
-                    id: 'b4q1',
-                    text: '事务性信函一般是在____、____、____几种情况下使用。',
-                    answers: ['公司机构和公司机构之间', '私人之间谈公务', '公司机构和私人之间']
-                }, {
-                    id: 'b4q2',
-                    text: '在社会生活中，人们常常会被____、____、____、____要求写推荐信。有时候也会为了____。',
-                    answers: ['雇员', '学生', '助手', '朋友', '表扬一个人的学习和工作成就']
-                }, {
-                    id: 'b4q3',
-                    text: '求职信的重要性是____、____、____、____。',
-                    answers: ['给别人较深刻和醒目的印象', '展示自己在简历上不能展示出来的长处', '展示自己的聪明才智、抱负、计划等',
-                        '显示应用语言和写作的能力'
-                    ]
-                }, {
-                    id: 'b4q4',
-                    text: '求职信一般要写得____、____、____。它的长度一般在____比较合适。',
-                    answers: ['清晰明了', '诚恳自信', '不要写得太长', '2/3或一张纸']
-                }, {
-                    id: 'b4q5',
-                    text: '求职信和简历的不同是____、____、____、____。',
-                    answers: ['求职信没有固定格式，简历有自己特定的格式', '求职信可以展示简历上不能展示的长处',
-                        '求职信可以写自己的看法、见解、抱负、计划', '求职信可以显示语言和写作能力'
-                    ]
-                }, {
-                    id: 'b4q6',
-                    text: '事务性信函不像私人信函那么____，也不像商业信函那么____。',
-                    answers: ['亲切和随便', '正规和严肃']
-                }]
-            },
-            bai5: {
-                label: 'Bài 5',
-                icon: '📕',
-                questions: [{
-                    id: 'b5q1',
-                    text: '便条实际上是____或____。',
-                    answers: ['最简单的信', '信的浓缩']
-                }, {
-                    id: 'b5q2',
-                    text: '虽然便条是一种非正式的书信，但便条除了可以____，也可以____。',
-                    answers: ['用于私人和朋友之间', '用于公务和商务活动']
-                }, {
-                    id: 'b5q4',
-                    text: '便条的限制性是____、____、____、____，所以对长辈或不太熟悉的人最好写正式的信函。',
-                    answers: ['省略客气话', '一般都不用信封', '不通过邮局寄达而是放在公开处或通过别人转送', '不讲究形式和礼节']
-                }]
-            }
+        // =============== DATA ===============
+        const allData = {
+            "Bài 1": [{
+                id: "b1c1",
+                text: "应用文是我们日常生活中经常用到的一种文体。它包括 [blank], [blank], [blank], [blank], [blank].",
+                answers: ["介绍自己的实验或研究的结果", "写一份申请报告", "给我们的研究提供基金", "一些说明性的文章",
+                    "为自己的产品写一些广告介绍"
+                ]
+            }, {
+                id: "b1c2",
+                text: "学科学和工程的人可以用应用文的形式来 [blank], [blank] 写 [blank] 来 [blank]，或 [blank].",
+                answers: ["介绍实验结果", "写申请报告", "提供基金", "说明性文章", "广告介绍"]
+            }, {
+                id: "b1c3",
+                text: "学商业的人可以学着用应用文的形式来写 [blank], [blank], [blank] 和 [blank] 等等",
+                answers: ["调查研究", "市场报告", "经济合同", "商业文件"]
+            }],
+            "Bài 2": [{
+                id: "b2c1",
+                text: "名片的好处在于 [blank], [blank], [blank].",
+                answers: ["介绍实验结果", "写申请报告", "提供基金"]
+            }, {
+                id: "b2c2",
+                text: "个人履历一般是为了 [blank]、[blank]、[blank] 或 [blank] 而写作的。",
+                answers: ["求职", "升学", "请求升级", "其他特殊需要"]
+            }, {
+                id: "b2c3",
+                text: "要想写好一份出色的个人履历，首先 [blank]。其次 [blank]。第三 [blank]。",
+                answers: ["首先，写作者本人应该针对工作的要求不断学习新知识，努力充实自己，以适应所申请的工作的需要。",
+                    "其次，写作者应该熟悉个人履历的写作格式，了解它的组织结构。",
+                    "第三，写作个人履历的时候，还要注意写作技巧和编排合理，使它的内容突出、醒目。"
+                ]
+            }, {
+                id: "b2c4",
+                text: "一般来说，写作个人履历大致按照 [blank] 和 [blank] 这两种规范来写。",
+                answers: ["时序性", "功能性"]
+            }, {
+                id: "b2c5",
+                text: "个人履历的主要内容有 a. [blank]；b. [blank]；c. [blank]；d. [blank]；e. [blank]；f. [blank]。",
+                answers: ["全名、通信地址、电话", "工作的历史和工作经验", "学历或教育背景", "特殊技能", "发表文章或专业贡献",
+                    "可提供的推荐人或单位"
+                ]
+            }, {
+                id: "b2c6",
+                text: "写作个人履历时应该注意 a. [blank]，b. [blank]，c. [blank]，d. [blank] 等几个方面的问题。",
+                answers: ["时间顺序", "详细和省略", "格式要求", "避免使用的词语"]
+            }],
+            "Bài 3": [{
+                id: "b3c1",
+                text: "一般的信函是由 [blank] 和 [blank] 两部分组成。",
+                answers: ["信文", "信封"]
+            }, {
+                id: "b3c2",
+                text: "信文的格式一般包括 [blank]、[blank]、[blank]、[blank]、[blank] 和 [blank] 等组成。有时候写信人觉得写完了信还有事情要补充，还可以写 [blank]。",
+                answers: ["称谓", "问候语段", "正文", "祝颂语", "署名", "日期", "附言"]
+            }, {
+                id: "b3c3",
+                text: "私人写信的称谓一般由写信人和收信人之间的关系而定。一般的称谓类型包括 a. [blank] b. [blank] c. [blank] d. [blank] 几种。",
+                answers: ["家人或亲属", "师友", "熟人", "未见过面的人"]
+            }, {
+                id: "b3c4",
+                text: "写中文信和英文信最大的不同在于，中文信有一个专门的问候语段。问候语段一般包括 a. [blank] b. [blank] 和 c. [blank] 等。",
+                answers: ["一般性问候", "节日、气候或季节性的问候", "特殊性问候或就事论事的问候"]
+            }, {
+                id: "b3c5",
+                text: "中文书信的正文有大约下面几种类型：a. [blank] b. [blank] c. [blank] d. [blank] e. [blank] f. [blank]。",
+                answers: ["叙述性的书信正文", "解释性的书信正文", "议论性的书信正文", "应酬性的书信正文",
+                    "表达感情性的书信正文", "其他"
+                ]
+            }],
+            "Bài 4": [{
+                id: "b4c1",
+                text: "事务性信函一般是在 [blank], [blank], [blank] 几种情况下使用：",
+                answers: ["公司机构和公司机构之间", "私人之间谈公务", "公司机构和私人之间"]
+            }, {
+                id: "b4c2",
+                text: "在社会生活中，人们常常会被：[blank]、[blank]、[blank]、[blank] 要求写推荐信。有时候也会为了 [blank]。",
+                answers: ["雇员", "学生", "助手", "朋友", "表扬一个人的学习和工作成就"]
+            }, {
+                id: "b4c3",
+                text: "求职信的重要性是 1. [blank]，2. [blank]，3. [blank]，4. [blank]。",
+                answers: ["给别人较深刻和醒目的印象", "展示自己在简历上不能展示出来的长处",
+                    "展示自己的聪明才智、抱负、计划等", "显示应用语言和写作的能力"
+                ]
+            }, {
+                id: "b4c4",
+                text: "求职信一般要写得 [blank]，[blank]，[blank]。它的长度一般在 [blank] 比较合适。",
+                answers: ["清晰明了", "诚恳自信", "不要写得太长", "2/3或一张纸"]
+            }, {
+                id: "b4c5",
+                text: "求职信和简历的不同是 1. [blank]，2. [blank]，3. [blank]，4. [blank]。",
+                answers: ["求职信没有固定格式，简历有自己特定的格式", "求职信可以展示简历上不能展示的长处",
+                    "求职信可以写自己的看法、见解、抱负、计划", "求职信可以显示语言和写作能力"
+                ]
+            }, {
+                id: "b4c6",
+                text: "事务性信函不像私人信函那么 [blank]，也不像商业信函那么 [blank]。",
+                answers: ["亲切和随便", "正规和严肃"]
+            }],
+            "Bài 5": [{
+                id: "b5c1",
+                text: "便条实际上是 [blank] 或 [blank]。",
+                answers: ["最简单的信", "信的浓缩"]
+            }, {
+                id: "b5c2",
+                text: "虽然便条是一种非正式的书信，但便条除了可以 [blank]，也可以 [blank]。",
+                answers: ["用于私人和朋友之间", "用于公务和商务活动"]
+            }, {
+                id: "b5c3",
+                text: "写便条时要注意：A. [blank]。B. [blank]。C. [blank]。D. [blank]。",
+                answers: ["写给谁的", "写的是什么事", "谁写的", "什么时候写的"]
+            }, {
+                id: "b5c4",
+                text: "便条的限制性是 [blank]，[blank]，[blank]，[blank]，所以对长辈或不太熟悉的人最好写正式的信函。",
+                answers: ["省略客气话", "一般都不用信封", "不通过邮局寄达而是放在公开处或通过别人转送",
+                    "不讲究形式和礼节"
+                ]
+            }]
         };
 
-        // ============================================================
-        //  STATE
-        // ============================================================
-        const state = {
-            currentBai: null, // 'bai1' ... 'bai5' | 'tonghop'
-            questions: [], // array of question objects for current session
-            currentIndex: 0,
-            score: 0, // total correct blanks
-            correctQuestions: 0, // questions fully correct
-            totalBlanks: 0,
-            filledBlanks: 0, // blanks correctly filled in current question
-            // per-question state: { qId: { filled: [bool], answers: [string] } }
-            questionStates: {},
-            isComplete: false,
-            isTongHop: false,
-            // for drag
-            dragData: null,
-            ghost: null,
-        };
+        // =============== STATE ===============
+        let currentLesson = "Bài 1";
+        const state = {};
 
-        // ============================================================
-        //  DOM REFS
-        // ============================================================
-        const $ = (s) => document.querySelector(s);
-        const $$ = (s) => document.querySelectorAll(s);
-
-        const menuScreen = $('#menuScreen');
-        const gameScreen = $('#gameScreen');
-        const resultsScreen = $('#resultsScreen');
-        const menuGrid = $('#menuGrid');
-        const baiLabel = $('#baiLabel');
-        const progressLabel = $('#progressLabel');
-        const scoreDisplay = $('#scoreDisplay');
-        const correctDisplay = $('#correctDisplay');
-        const progressBar = $('#progressBar');
-        const questionContainer = $('#questionContainer');
-        const btnBackToMenu = $('#btnBackToMenu');
-        const btnResetQuestion = $('#btnResetQuestion');
-        const btnReplay = $('#btnReplay');
-        const btnResultsToMenu = $('#btnResultsToMenu');
-        const toast = $('#toast');
-
-        let toastTimer = null;
-
-        // ============================================================
-        //  HELPERS
-        // ============================================================
-        function shuffle(arr) {
-            const a = [...arr];
-            for (let i = a.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [a[i], a[j]] = [a[j], a[i]];
+        function initState() {
+            for (const [lessonName, questions] of Object.entries(allData)) {
+                for (const q of questions) {
+                    const slotCount = (q.text.match(/\[blank\]/g) || []).length;
+                    state[q.id] = {
+                        slotAnswers: new Array(slotCount).fill(null),
+                        availableAnswers: q.answers.map((_, i) => i)
+                    };
+                }
             }
-            return a;
         }
 
-        function showToast(msg, type = 'info', duration = 1600) {
-            if (toastTimer) { clearTimeout(toastTimer);
-                toastTimer = null; }
-            toast.textContent = msg;
-            toast.className = 'toast ' + type;
-            // force reflow
-            void toast.offsetWidth;
-            toast.classList.add('show');
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('show');
-                toastTimer = null;
-            }, duration);
+        function getQuestionData(id) {
+            for (const questions of Object.values(allData)) {
+                const found = questions.find(q => q.id === id);
+                if (found) return found;
+            }
+            return null;
         }
 
-        function countBlanks(text) {
-            return (text.match(/____/g) || []).length;
-        }
+        // =============== RENDER ===============
+        function renderLesson(lessonName) {
+            currentLesson = lessonName;
+            const questions = allData[lessonName];
+            if (!questions) return;
 
-        // ============================================================
-        //  DATA PREP
-        // ============================================================
-        function getValidQuestions(baiKey) {
-            if (baiKey === 'tonghop') {
-                // collect all valid questions from bai1-bai5
-                const all = [];
-                for (const k of ['bai1', 'bai2', 'bai3', 'bai4', 'bai5']) {
-                    const b = DATA[k];
-                    if (!b) continue;
-                    for (const q of b.questions) {
-                        all.push({ ...q, _bai: k });
+            const content = document.getElementById('content');
+            content.innerHTML = '';
+
+            for (const q of questions) {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.dataset.questionId = q.id;
+
+                const label = document.createElement('div');
+                label.className = 'question-label';
+                const slotCount = (q.text.match(/\[blank\]/g) || []).length;
+                label.innerHTML = `
+                    <span>📌 ${q.id.toUpperCase()}</span>
+                    <span class="badge">${slotCount} chỗ trống</span>
+                `;
+                card.appendChild(label);
+
+                // Question text with slots
+                const textDiv = document.createElement('div');
+                textDiv.className = 'question-text';
+
+                const parts = q.text.split(/\[blank\]/);
+                const s = state[q.id];
+                for (let i = 0; i < parts.length; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'text-part';
+                    span.textContent = parts[i];
+                    textDiv.appendChild(span);
+
+                    if (i < slotCount) {
+                        const slot = document.createElement('span');
+                        slot.className = 'slot';
+                        slot.dataset.questionId = q.id;
+                        slot.dataset.slotIndex = i;
+
+                        const answerId = s.slotAnswers[i];
+                        if (answerId !== null) {
+                            slot.classList.add('filled');
+                            const ansSpan = document.createElement('span');
+                            ansSpan.className = 'slot-answer';
+                            ansSpan.textContent = q.answers[answerId];
+                            slot.appendChild(ansSpan);
+                            slot.draggable = true;
+                            slot.dataset.answerId = answerId;
+                        } else {
+                            slot.textContent = '⬜';
+                            slot.draggable = false;
+                        }
+                        textDiv.appendChild(slot);
                     }
                 }
-                return all;
+
+                card.appendChild(textDiv);
+
+                // Answers container
+                const ansContainer = document.createElement('div');
+                ansContainer.className = 'answers-container';
+                ansContainer.dataset.questionId = q.id;
+
+                const available = s.availableAnswers;
+                for (const idx of available) {
+                    const ansDiv = document.createElement('div');
+                    ansDiv.className = 'answer-item';
+                    ansDiv.textContent = q.answers[idx];
+                    ansDiv.draggable = true;
+                    ansDiv.dataset.questionId = q.id;
+                    ansDiv.dataset.answerId = idx;
+                    ansContainer.appendChild(ansDiv);
+                }
+
+                if (available.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.style.cssText =
+                        'color:#8aa0b8; font-size:14px; padding:8px 0; width:100%; text-align:center;';
+                    empty.textContent = '✅ Tất cả đáp án đã được sử dụng';
+                    ansContainer.appendChild(empty);
+                }
+
+                card.appendChild(ansContainer);
+
+                // Result banner
+                const banner = document.createElement('div');
+                banner.className = 'result-banner';
+                banner.id = `result-${q.id}`;
+                card.appendChild(banner);
+
+                content.appendChild(card);
             }
-            const b = DATA[baiKey];
-            if (!b) return [];
-            return b.questions.map(q => ({ ...q, _bai: baiKey }));
+
+            // Attach drag & drop events
+            setupDragDrop();
+
+            // Update tabs
+            updateTabs(lessonName);
         }
 
-        function prepareQuestions(questions) {
-            return questions.map(q => {
-                const answers = shuffle(q.answers);
-                const blankCount = countBlanks(q.text);
-                // Ensure we have enough answers
-                while (answers.length < blankCount) {
-                    answers.push('?');
-                }
-                return {
-                    ...q,
-                    shuffledAnswers: answers,
-                    blankCount: blankCount,
-                };
+        function updateTabs(active) {
+            const container = document.getElementById('lessonTabs');
+            container.innerHTML = '';
+            for (const name of Object.keys(allData)) {
+                const btn = document.createElement('button');
+                btn.className = 'lesson-tab' + (name === active ? ' active' : '');
+                btn.textContent = name;
+                btn.dataset.lesson = name;
+                btn.addEventListener('click', () => {
+                    renderLesson(name);
+                });
+                container.appendChild(btn);
+            }
+        }
+
+        // =============== DRAG & DROP ===============
+        function setupDragDrop() {
+            // Drag start for answer items and filled slots
+            document.querySelectorAll('.answer-item, .slot.filled').forEach(el => {
+                el.addEventListener('dragstart', handleDragStart);
+                el.addEventListener('dragend', handleDragEnd);
+            });
+
+            // Drag over / drop on slots
+            document.querySelectorAll('.slot').forEach(el => {
+                el.addEventListener('dragover', handleDragOver);
+                el.addEventListener('dragenter', handleDragEnter);
+                el.addEventListener('dragleave', handleDragLeave);
+                el.addEventListener('drop', handleDropOnSlot);
+            });
+
+            // Drop on answers container (to return)
+            document.querySelectorAll('.answers-container').forEach(el => {
+                el.addEventListener('dragover', handleDragOver);
+                el.addEventListener('drop', handleDropOnContainer);
+            });
+
+            // Also drop on question card (for returning)
+            document.querySelectorAll('.question-card').forEach(el => {
+                el.addEventListener('dragover', handleDragOver);
+                el.addEventListener('drop', handleDropOnCard);
             });
         }
 
-        // ============================================================
-        //  RENDER MENU
-        // ============================================================
-        function renderMenu() {
-            menuGrid.innerHTML = '';
-            const keys = ['bai1', 'bai2', 'bai3', 'bai4', 'bai5'];
-            for (const k of keys) {
-                const b = DATA[k];
-                const valid = getValidQuestions(k);
-                const count = valid.length;
-                const card = document.createElement('div');
-                card.className = 'menu-card';
-                card.dataset.bai = k;
-                card.innerHTML = `
-              <span class="icon">${b.icon}</span>
-              <div class="label">${b.label}</div>
-              <div class="count">${count} câu</div>
-              <div class="badge">${count} câu hỏi</div>
-            `;
-                card.addEventListener('click', () => startGame(k));
-                menuGrid.appendChild(card);
-            }
-            // Tổng hợp
-            const allValid = getValidQuestions('tonghop');
-            const card = document.createElement('div');
-            card.className = 'menu-card special';
-            card.dataset.bai = 'tonghop';
-            card.innerHTML = `
-            <span class="icon">🧩</span>
-            <div class="label">Tổng hợp</div>
-            <div class="count">${allValid.length} câu</div>
-            <div class="badge">⭐ Ôn tập</div>
-          `;
-            card.addEventListener('click', () => startGame('tonghop'));
-            menuGrid.appendChild(card);
-        }
+        let draggedData = null;
 
-        // ============================================================
-        //  START GAME
-        // ============================================================
-        function startGame(baiKey) {
-            const raw = getValidQuestions(baiKey);
-            if (raw.length === 0) {
-                showToast('⚠️ Không có câu hỏi hợp lệ trong bài này.', 'error', 2000);
+        function handleDragStart(e) {
+            const el = e.target;
+            let questionId, answerId, slotIndex = null;
+            let type = 'available';
+
+            if (el.classList.contains('answer-item')) {
+                questionId = el.dataset.questionId;
+                answerId = parseInt(el.dataset.answerId);
+                type = 'available';
+            } else if (el.classList.contains('slot') && el.classList.contains('filled')) {
+                questionId = el.dataset.questionId;
+                answerId = parseInt(el.dataset.answerId);
+                slotIndex = parseInt(el.dataset.slotIndex);
+                type = 'slot';
+            } else {
+                e.preventDefault();
                 return;
             }
-            // shuffle questions for tonghop
-            let qs = raw;
-            if (baiKey === 'tonghop') {
-                qs = shuffle(raw);
-                state.isTongHop = true;
-            } else {
-                state.isTongHop = false;
-            }
-            const prepared = prepareQuestions(qs);
-            state.currentBai = baiKey;
-            state.questions = prepared;
-            state.currentIndex = 0;
-            state.score = 0;
-            state.correctQuestions = 0;
-            state.isComplete = false;
-            state.questionStates = {};
 
-            // init states
-            for (const q of prepared) {
-                state.questionStates[q.id] = {
-                    filled: new Array(q.blankCount).fill(false),
-                    placedAnswers: new Array(q.blankCount).fill(null),
-                };
-            }
-
-            menuScreen.classList.add('hidden');
-            gameScreen.classList.remove('hidden');
-            resultsScreen.classList.add('hidden');
-
-            renderQuestion();
-            updateHeader();
-        }
-
-        // ============================================================
-        //  RENDER QUESTION
-        // ============================================================
-        function renderQuestion() {
-            const qs = state.questions;
-            if (!qs.length || state.currentIndex >= qs.length) {
-                showResults();
-                return;
-            }
-            const q = qs[state.currentIndex];
-            const idx = state.currentIndex;
-            const total = qs.length;
-            const baiLabelText = state.isTongHop ? '🧩 Tổng hợp' : (DATA[state.currentBai]?.label || 'Bài');
-            baiLabel.textContent = state.isTongHop ? '🧩 Tổng hợp' : `📖 ${DATA[state.currentBai]?.label || 'Bài'}`;
-            progressLabel.textContent = `${idx + 1} / ${total}`;
-
-            const stateQ = state.questionStates[q.id];
-            const placed = stateQ.placedAnswers;
-            const filled = stateQ.filled;
-
-            // Build question HTML with drop zones
-            const parts = q.text.split('____');
-            let html = '<div class="question-text">';
-            for (let i = 0; i < parts.length; i++) {
-                html += escapeHtml(parts[i]);
-                if (i < q.blankCount) {
-                    const isFilled = filled[i];
-                    const val = placed[i] || '';
-                    const cls = 'drop-zone' + (isFilled ? ' dropped' : '');
-                    html += `<span class="${cls}" data-slot="${i}" data-filled="${isFilled ? 'true' : 'false'}">${isFilled ? escapeHtml(val) : '______'}</span>`;
-                }
-            }
-            html += '</div>';
-
-            // Answers pool
-            const usedAnswers = placed.filter(a => a !== null);
-            const available = q.shuffledAnswers.filter(a => !usedAnswers.includes(a));
-
-            html += '<div class="answers-pool" id="answersPool">';
-            if (available.length === 0) {
-                html += '<span style="color:#94a3b8; font-size:14px;">✅ Tất cả đáp án đã được đặt đúng!</span>';
-            } else {
-                for (const ans of available) {
-                    html += `<span class="answer-tag" draggable="true" data-answer="${escapeHtml(ans)}">${escapeHtml(ans)}</span>`;
-                }
-            }
-            html += '</div>';
-
-            questionContainer.innerHTML = html;
-
-            // Re-bind drag events
-            bindDragEvents();
-
-            // Update header
-            updateHeader();
-
-            // Check if all filled
-            const allFilled = filled.every(f => f === true);
-            if (allFilled && available.length === 0) {
-                // auto advance after a moment
-                if (!stateQ._advanced) {
-                    stateQ._advanced = true;
-                    setTimeout(() => {
-                        advanceQuestion();
-                    }, 600);
-                }
-            } else {
-                stateQ._advanced = false;
-            }
-        }
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-
-        // ============================================================
-        //  DRAG & DROP (Mouse + Touch)
-        // ============================================================
-        function bindDragEvents() {
-            const tags = document.querySelectorAll('.answer-tag');
-            const dropZones = document.querySelectorAll('.drop-zone');
-
-            // Remove old listeners by cloning (simple re-bind)
-            // We'll use event delegation approach instead for cleaner binding
-
-            // Mouse drag using HTML5 Drag API
-            tags.forEach(tag => {
-                tag.removeEventListener('dragstart', onDragStart);
-                tag.removeEventListener('dragend', onDragEnd);
-                tag.addEventListener('dragstart', onDragStart);
-                tag.addEventListener('dragend', onDragEnd);
-            });
-
-            dropZones.forEach(zone => {
-                zone.removeEventListener('dragover', onDragOver);
-                zone.removeEventListener('dragenter', onDragEnter);
-                zone.removeEventListener('dragleave', onDragLeave);
-                zone.removeEventListener('drop', onDrop);
-                zone.addEventListener('dragover', onDragOver);
-                zone.addEventListener('dragenter', onDragEnter);
-                zone.addEventListener('dragleave', onDragLeave);
-                zone.addEventListener('drop', onDrop);
-            });
-
-            // Touch events - use capture phase to handle
-            document.removeEventListener('touchstart', onTouchStart, { passive: false });
-            document.removeEventListener('touchmove', onTouchMove, { passive: false });
-            document.removeEventListener('touchend', onTouchEnd, { passive: false });
-            document.addEventListener('touchstart', onTouchStart, { passive: false });
-            document.addEventListener('touchmove', onTouchMove, { passive: false });
-            document.addEventListener('touchend', onTouchEnd, { passive: false });
-
-            // Also handle click on drop zone to clear (optional)
-            dropZones.forEach(zone => {
-                zone.removeEventListener('click', onZoneClick);
-                zone.addEventListener('click', onZoneClick);
-            });
-        }
-
-        // ---- Mouse Drag ----
-        function onDragStart(e) {
-            const tag = e.target.closest('.answer-tag');
-            if (!tag) return;
-            const answer = tag.dataset.answer;
-            if (!answer) return;
-            e.dataTransfer.setData('text/plain', answer);
+            draggedData = { questionId, answerId, slotIndex, type };
+            e.dataTransfer.setData('text/plain', JSON.stringify(draggedData));
             e.dataTransfer.effectAllowed = 'move';
-            tag.classList.add('dragging');
-            state.dragData = { answer, tag };
+
+            // Visual feedback
+            setTimeout(() => {
+                el.classList.add('dragging');
+            }, 0);
         }
 
-        function onDragEnd(e) {
-            const tag = e.target.closest('.answer-tag');
-            if (tag) tag.classList.remove('dragging');
-            state.dragData = null;
-            // Remove highlights
-            document.querySelectorAll('.drop-zone.highlight').forEach(el => el.classList.remove('highlight'));
+        function handleDragEnd(e) {
+            e.target.classList.remove('dragging');
+            document.querySelectorAll('.slot.dragover').forEach(el => el.classList.remove('dragover'));
+            document.querySelectorAll('.answers-container.droppable').forEach(el => el.classList.remove('droppable'));
         }
 
-        function onDragOver(e) {
+        function handleDragOver(e) {
             e.preventDefault();
             e.dataTransfer.dropEffect = 'move';
-            const zone = e.target.closest('.drop-zone');
-            if (zone && zone.dataset.filled === 'false') {
-                zone.classList.add('highlight');
+            const target = e.target.closest('.slot') || e.target.closest('.answers-container');
+            if (target) {
+                target.classList.add('dragover');
             }
         }
 
-        function onDragEnter(e) {
+        function handleDragEnter(e) {
             e.preventDefault();
         }
 
-        function onDragLeave(e) {
-            const zone = e.target.closest('.drop-zone');
-            if (zone) zone.classList.remove('highlight');
-        }
-
-        function onDrop(e) {
-            e.preventDefault();
-            const zone = e.target.closest('.drop-zone');
-            if (!zone) return;
-            zone.classList.remove('highlight');
-            if (zone.dataset.filled === 'true') return;
-
-            const answer = e.dataTransfer.getData('text/plain');
-            if (!answer) return;
-            const slot = parseInt(zone.dataset.slot);
-            if (isNaN(slot)) return;
-
-            handleDrop(slot, answer, zone);
-        }
-
-        // ---- Touch Drag ----
-        let touchDrag = null;
-
-        function onTouchStart(e) {
-            const tag = e.target.closest('.answer-tag');
-            if (!tag) return;
-            if (tag.closest('.answers-pool') === null) return;
-            const answer = tag.dataset.answer;
-            if (!answer) return;
-
-            const touch = e.touches[0];
-            touchDrag = {
-                answer,
-                tag,
-                startX: touch.clientX,
-                startY: touch.clientY,
-                offsetX: touch.clientX - tag.getBoundingClientRect().left,
-                offsetY: touch.clientY - tag.getBoundingClientRect().top,
-                ghost: null,
-                moved: false,
-            };
-
-            // Create ghost
-            const ghost = document.createElement('div');
-            ghost.className = 'drag-ghost';
-            ghost.textContent = answer;
-            ghost.style.left = touch.clientX + 'px';
-            ghost.style.top = touch.clientY + 'px';
-            document.body.appendChild(ghost);
-            touchDrag.ghost = ghost;
-            tag.classList.add('dragging');
-
-            // Prevent default to avoid scrolling
-            e.preventDefault();
-        }
-
-        function onTouchMove(e) {
-            if (!touchDrag) return;
-            e.preventDefault();
-            const touch = e.touches[0];
-            touchDrag.moved = true;
-            if (touchDrag.ghost) {
-                touchDrag.ghost.style.left = touch.clientX + 'px';
-                touchDrag.ghost.style.top = touch.clientY + 'px';
+        function handleDragLeave(e) {
+            const target = e.target.closest('.slot') || e.target.closest('.answers-container');
+            if (target) {
+                target.classList.remove('dragover');
             }
+        }
 
-            // Highlight drop zone under finger
-            const el = document.elementFromPoint(touch.clientX, touch.clientY);
-            document.querySelectorAll('.drop-zone.highlight').forEach(z => z.classList.remove('highlight'));
-            if (el) {
-                const zone = el.closest('.drop-zone');
-                if (zone && zone.dataset.filled === 'false') {
-                    zone.classList.add('highlight');
+        function handleDropOnSlot(e) {
+            e.preventDefault();
+            const slot = e.target.closest('.slot');
+            if (!slot) return;
+            slot.classList.remove('dragover');
+
+            const raw = e.dataTransfer.getData('text/plain');
+            if (!raw) return;
+            const src = JSON.parse(raw);
+
+            const qId = slot.dataset.questionId;
+            const targetIdx = parseInt(slot.dataset.slotIndex);
+            const s = state[qId];
+
+            if (!s) return;
+
+            // If target slot is filled, we need to handle swap
+            const targetAnswerId = s.slotAnswers[targetIdx];
+
+            // Case: drag from available
+            if (src.type === 'available' && src.questionId === qId) {
+                const srcAnswerId = src.answerId;
+                // Check if srcAnswerId is still available
+                if (!s.availableAnswers.includes(srcAnswerId)) return;
+
+                if (targetAnswerId !== null) {
+                    // Swap: put targetAnswer back to available, srcAnswer into slot
+                    s.availableAnswers.push(targetAnswerId);
+                    s.availableAnswers = s.availableAnswers.filter(id => id !== srcAnswerId);
+                    s.slotAnswers[targetIdx] = srcAnswerId;
+                } else {
+                    // Just place
+                    s.availableAnswers = s.availableAnswers.filter(id => id !== srcAnswerId);
+                    s.slotAnswers[targetIdx] = srcAnswerId;
                 }
-            }
-        }
-
-        function onTouchEnd(e) {
-            if (!touchDrag) return;
-            const touch = e.changedTouches[0];
-            if (touchDrag.ghost) {
-                touchDrag.ghost.remove();
-                touchDrag.ghost = null;
-            }
-            if (touchDrag.tag) {
-                touchDrag.tag.classList.remove('dragging');
+                reRenderQuestion(qId);
+                return;
             }
 
-            // Find drop zone under finger
-            const el = document.elementFromPoint(touch.clientX, touch.clientY);
-            document.querySelectorAll('.drop-zone.highlight').forEach(z => z.classList.remove('highlight'));
+            // Case: drag from slot (same or different question)
+            if (src.type === 'slot') {
+                const srcQId = src.questionId;
+                const srcSlotIdx = src.slotIndex;
+                const srcAnswerId = src.answerId;
 
-            if (el && touchDrag.moved) {
-                const zone = el.closest('.drop-zone');
-                if (zone && zone.dataset.filled === 'false') {
-                    const slot = parseInt(zone.dataset.slot);
-                    if (!isNaN(slot)) {
-                        handleDrop(slot, touchDrag.answer, zone);
+                if (srcQId === qId && srcSlotIdx === targetIdx) return; // drop on itself
+
+                const srcState = state[srcQId];
+                if (!srcState) return;
+
+                // Get the answer from source slot
+                if (srcState.slotAnswers[srcSlotIdx] !== srcAnswerId) return; // stale
+
+                if (targetAnswerId !== null) {
+                    // Swap: put targetAnswer into source slot, srcAnswer into target slot
+                    srcState.slotAnswers[srcSlotIdx] = targetAnswerId;
+                    s.slotAnswers[targetIdx] = srcAnswerId;
+                    // available unchanged
+                } else {
+                    // Move srcAnswer to target, source becomes null
+                    srcState.slotAnswers[srcSlotIdx] = null;
+                    s.slotAnswers[targetIdx] = srcAnswerId;
+                    // If source and target are different questions, we need to update available
+                    if (srcQId !== qId) {
+                        // Remove srcAnswer from target's available if present (shouldn't be)
+                        s.availableAnswers = s.availableAnswers.filter(id => id !== srcAnswerId);
+                        // Add srcAnswer back to source's available? No, because it's now in target slot.
+                        // Actually, since it was in a slot, it wasn't in available.
+                        // Nothing to add back.
                     }
                 }
+
+                // If source and target are different, ensure source state consistency
+                if (srcQId !== qId) {
+                    // If targetAnswer was null, source slot becomes null, no available change.
+                    // If targetAnswer not null, targetAnswer is now in source slot, it should be removed from target's available if it was there? 
+                    // But targetAnswer was in target slot, so it wasn't in available.
+                    // So no change to available.
+                }
+
+                reRenderQuestion(srcQId);
+                reRenderQuestion(qId);
+                return;
             }
 
-            touchDrag = null;
+            // Case: drag from answer of another question? Not allowed.
+        }
+
+        function handleDropOnContainer(e) {
             e.preventDefault();
+            const container = e.target.closest('.answers-container');
+            if (!container) return;
+            container.classList.remove('droppable');
+
+            const raw = e.dataTransfer.getData('text/plain');
+            if (!raw) return;
+            const src = JSON.parse(raw);
+
+            // Only allow returning if dragging from a slot
+            if (src.type !== 'slot') return;
+
+            const qId = src.questionId;
+            const s = state[qId];
+            if (!s) return;
+
+            const slotIdx = src.slotIndex;
+            const answerId = src.answerId;
+
+            if (s.slotAnswers[slotIdx] !== answerId) return;
+
+            // Return to available
+            s.slotAnswers[slotIdx] = null;
+            if (!s.availableAnswers.includes(answerId)) {
+                s.availableAnswers.push(answerId);
+                s.availableAnswers.sort((a, b) => a - b);
+            }
+
+            reRenderQuestion(qId);
         }
 
-        // ---- Click on zone to clear (optional convenience) ----
-        function onZoneClick(e) {
-            const zone = e.target.closest('.drop-zone');
-            if (!zone) return;
-            if (zone.dataset.filled !== 'true') return;
-            const slot = parseInt(zone.dataset.slot);
-            if (isNaN(slot)) return;
-            const q = state.questions[state.currentIndex];
+        function handleDropOnCard(e) {
+            // If drop on card but not on slot or container, treat as return
+            const target = e.target.closest('.slot') || e.target.closest('.answers-container');
+            if (target) return; // already handled
+
+            e.preventDefault();
+            const card = e.target.closest('.question-card');
+            if (!card) return;
+
+            const raw = e.dataTransfer.getData('text/plain');
+            if (!raw) return;
+            const src = JSON.parse(raw);
+
+            if (src.type !== 'slot') return;
+
+            const qId = src.questionId;
+            const s = state[qId];
+            if (!s) return;
+
+            const slotIdx = src.slotIndex;
+            const answerId = src.answerId;
+            if (s.slotAnswers[slotIdx] !== answerId) return;
+
+            s.slotAnswers[slotIdx] = null;
+            if (!s.availableAnswers.includes(answerId)) {
+                s.availableAnswers.push(answerId);
+                s.availableAnswers.sort((a, b) => a - b);
+            }
+
+            reRenderQuestion(qId);
+        }
+
+        // =============== HELPERS ===============
+        function reRenderQuestion(qId) {
+            const card = document.querySelector(`.question-card[data-question-id="${qId}"]`);
+            if (!card) return;
+
+            const q = getQuestionData(qId);
             if (!q) return;
-            const stateQ = state.questionStates[q.id];
-            if (!stateQ) return;
-            // Only allow clearing if not all filled (or allow always?)
-            // We'll allow clearing to let user change their mind
-            if (stateQ.filled[slot]) {
-                // Remove the answer from this slot
-                const ans = stateQ.placedAnswers[slot];
-                stateQ.filled[slot] = false;
-                stateQ.placedAnswers[slot] = null;
-                // Add answer back to pool
-                q.shuffledAnswers.push(ans);
-                // Re-render
-                renderQuestion();
-                // Update score (decrease)
-                state.score = Math.max(0, state.score - 1);
-                state.correctQuestions = Math.max(0, state.correctQuestions - 1);
-                updateHeader();
-                showToast('🔄 Đã gỡ đáp án, thử lại nhé!', 'info', 1000);
+
+            const s = state[qId];
+            const slotCount = (q.text.match(/\[blank\]/g) || []).length;
+
+            // Update slots
+            const slots = card.querySelectorAll('.slot');
+            const parts = q.text.split(/\[blank\]/);
+            // Rebuild text div
+            const textDiv = card.querySelector('.question-text');
+            textDiv.innerHTML = '';
+
+            for (let i = 0; i < parts.length; i++) {
+                const span = document.createElement('span');
+                span.className = 'text-part';
+                span.textContent = parts[i];
+                textDiv.appendChild(span);
+
+                if (i < slotCount) {
+                    const slot = document.createElement('span');
+                    slot.className = 'slot';
+                    slot.dataset.questionId = qId;
+                    slot.dataset.slotIndex = i;
+
+                    const answerId = s.slotAnswers[i];
+                    if (answerId !== null) {
+                        slot.classList.add('filled');
+                        const ansSpan = document.createElement('span');
+                        ansSpan.className = 'slot-answer';
+                        ansSpan.textContent = q.answers[answerId];
+                        slot.appendChild(ansSpan);
+                        slot.draggable = true;
+                        slot.dataset.answerId = answerId;
+                    } else {
+                        slot.textContent = '⬜';
+                        slot.draggable = false;
+                    }
+                    textDiv.appendChild(slot);
+                }
+            }
+
+            // Update answers container
+            const ansContainer = card.querySelector('.answers-container');
+            ansContainer.innerHTML = '';
+            const available = s.availableAnswers;
+            for (const idx of available) {
+                const ansDiv = document.createElement('div');
+                ansDiv.className = 'answer-item';
+                ansDiv.textContent = q.answers[idx];
+                ansDiv.draggable = true;
+                ansDiv.dataset.questionId = qId;
+                ansDiv.dataset.answerId = idx;
+                ansContainer.appendChild(ansDiv);
+            }
+
+            if (available.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.cssText =
+                    'color:#8aa0b8; font-size:14px; padding:8px 0; width:100%; text-align:center;';
+                empty.textContent = '✅ Tất cả đáp án đã được sử dụng';
+                ansContainer.appendChild(empty);
+            }
+
+            // Re-attach events
+            card.querySelectorAll('.answer-item, .slot.filled').forEach(el => {
+                el.addEventListener('dragstart', handleDragStart);
+                el.addEventListener('dragend', handleDragEnd);
+            });
+            card.querySelectorAll('.slot').forEach(el => {
+                el.addEventListener('dragover', handleDragOver);
+                el.addEventListener('dragenter', handleDragEnter);
+                el.addEventListener('dragleave', handleDragLeave);
+                el.addEventListener('drop', handleDropOnSlot);
+            });
+            // Container and card events already attached via delegation? We'll reattach to be safe.
+            // But we use event listeners on the elements directly, so we need to re-add.
+            // Actually, we already have global listeners? No, we attached to specific elements.
+            // We'll just re-run setupDragDrop to cover everything, but that might duplicate.
+            // Better to just reattach to the new elements.
+            // Since we use direct listeners, we need to re-add.
+            // I'll just re-run setupDragDrop for all.
+            // But to avoid duplicates, we can remove old listeners first? Not easy.
+            // We'll use a different approach: use event delegation on document for drag events.
+            // Let's switch to delegation to simplify.
+
+            // After re-render, re-run full setup (it will attach to all current elements)
+            // But we need to remove old listeners to avoid duplicates.
+            // We'll use a flag to prevent duplicate, or just use a single setup.
+            // For simplicity, I'll re-run setupDragDrop which will attach to all current elements.
+            // But it will attach multiple times if called repeatedly. We can clear all listeners by cloning? 
+            // A cleaner way: use event delegation on document.
+            // I'll refactor to use delegation.
+        }
+
+        // =============== DELEGATION-BASED EVENTS ===============
+        // We'll use document-level delegation to handle all drag/drop events.
+        // This avoids re-attaching after re-render.
+
+        function initDragDropDelegation() {
+            // Drag start
+            document.addEventListener('dragstart', function(e) {
+                const el = e.target;
+                if (!el.classList.contains('answer-item') && !(el.classList.contains('slot') && el.classList.contains(
+                        'filled'))) {
+                    return;
+                }
+                let questionId, answerId, slotIndex = null;
+                let type = 'available';
+
+                if (el.classList.contains('answer-item')) {
+                    questionId = el.dataset.questionId;
+                    answerId = parseInt(el.dataset.answerId);
+                    type = 'available';
+                } else {
+                    questionId = el.dataset.questionId;
+                    answerId = parseInt(el.dataset.answerId);
+                    slotIndex = parseInt(el.dataset.slotIndex);
+                    type = 'slot';
+                }
+
+                draggedData = { questionId, answerId, slotIndex, type };
+                e.dataTransfer.setData('text/plain', JSON.stringify(draggedData));
+                e.dataTransfer.effectAllowed = 'move';
+                setTimeout(() => el.classList.add('dragging'), 0);
+            });
+
+            document.addEventListener('dragend', function(e) {
+                const el = e.target;
+                el.classList.remove('dragging');
+                document.querySelectorAll('.slot.dragover').forEach(el => el.classList.remove('dragover'));
+                document.querySelectorAll('.answers-container.droppable').forEach(el => el.classList.remove(
+                'droppable'));
+            });
+
+            document.addEventListener('dragover', function(e) {
+                const target = e.target.closest('.slot') || e.target.closest('.answers-container') || e.target
+                    .closest('.question-card');
+                if (target) {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    target.classList.add('dragover');
+                }
+            });
+
+            document.addEventListener('dragenter', function(e) {
+                e.preventDefault();
+            });
+
+            document.addEventListener('dragleave', function(e) {
+                const target = e.target.closest('.slot') || e.target.closest('.answers-container') || e.target
+                    .closest('.question-card');
+                if (target) {
+                    target.classList.remove('dragover');
+                }
+            });
+
+            document.addEventListener('drop', function(e) {
+                const slot = e.target.closest('.slot');
+                const container = e.target.closest('.answers-container');
+                const card = e.target.closest('.question-card');
+
+                const raw = e.dataTransfer.getData('text/plain');
+                if (!raw) return;
+                const src = JSON.parse(raw);
+
+                // If drop on slot
+                if (slot) {
+                    e.preventDefault();
+                    slot.classList.remove('dragover');
+                    handleSlotDrop(slot, src);
+                    return;
+                }
+
+                // If drop on container (answers area)
+                if (container) {
+                    e.preventDefault();
+                    container.classList.remove('dragover');
+                    handleContainerDrop(container, src);
+                    return;
+                }
+
+                // If drop on card (outside slot/container)
+                if (card) {
+                    e.preventDefault();
+                    const qId = card.dataset.questionId;
+                    if (src.type === 'slot' && src.questionId === qId) {
+                        const s = state[qId];
+                        if (!s) return;
+                        const slotIdx = src.slotIndex;
+                        const answerId = src.answerId;
+                        if (s.slotAnswers[slotIdx] !== answerId) return;
+                        s.slotAnswers[slotIdx] = null;
+                        if (!s.availableAnswers.includes(answerId)) {
+                            s.availableAnswers.push(answerId);
+                            s.availableAnswers.sort((a, b) => a - b);
+                        }
+                        reRenderQuestion(qId);
+                    }
+                    return;
+                }
+            });
+        }
+
+        function handleSlotDrop(slot, src) {
+            const qId = slot.dataset.questionId;
+            const targetIdx = parseInt(slot.dataset.slotIndex);
+            const s = state[qId];
+            if (!s) return;
+            const targetAnswerId = s.slotAnswers[targetIdx];
+
+            // Drag from available
+            if (src.type === 'available' && src.questionId === qId) {
+                const srcAnswerId = src.answerId;
+                if (!s.availableAnswers.includes(srcAnswerId)) return;
+                if (targetAnswerId !== null) {
+                    s.availableAnswers.push(targetAnswerId);
+                    s.availableAnswers = s.availableAnswers.filter(id => id !== srcAnswerId);
+                    s.slotAnswers[targetIdx] = srcAnswerId;
+                } else {
+                    s.availableAnswers = s.availableAnswers.filter(id => id !== srcAnswerId);
+                    s.slotAnswers[targetIdx] = srcAnswerId;
+                }
+                reRenderQuestion(qId);
+                return;
+            }
+
+            // Drag from slot
+            if (src.type === 'slot') {
+                const srcQId = src.questionId;
+                const srcSlotIdx = src.slotIndex;
+                const srcAnswerId = src.answerId;
+                if (srcQId === qId && srcSlotIdx === targetIdx) return;
+                const srcState = state[srcQId];
+                if (!srcState) return;
+                if (srcState.slotAnswers[srcSlotIdx] !== srcAnswerId) return;
+
+                if (targetAnswerId !== null) {
+                    // Swap
+                    srcState.slotAnswers[srcSlotIdx] = targetAnswerId;
+                    s.slotAnswers[targetIdx] = srcAnswerId;
+                } else {
+                    srcState.slotAnswers[srcSlotIdx] = null;
+                    s.slotAnswers[targetIdx] = srcAnswerId;
+                    if (srcQId !== qId) {
+                        s.availableAnswers = s.availableAnswers.filter(id => id !== srcAnswerId);
+                    }
+                }
+                if (srcQId !== qId) {
+                    reRenderQuestion(srcQId);
+                }
+                reRenderQuestion(qId);
+                return;
             }
         }
 
-        // ============================================================
-        //  HANDLE DROP
-        // ============================================================
-        function handleDrop(slot, answer, zone) {
-            const q = state.questions[state.currentIndex];
-            if (!q) return;
-            const stateQ = state.questionStates[q.id];
-            if (!stateQ) return;
-            if (stateQ.filled[slot]) return;
+        function handleContainerDrop(container, src) {
+            if (src.type !== 'slot') return;
+            const qId = container.dataset.questionId;
+            if (src.questionId !== qId) return;
+            const s = state[qId];
+            if (!s) return;
+            const slotIdx = src.slotIndex;
+            const answerId = src.answerId;
+            if (s.slotAnswers[slotIdx] !== answerId) return;
+            s.slotAnswers[slotIdx] = null;
+            if (!s.availableAnswers.includes(answerId)) {
+                s.availableAnswers.push(answerId);
+                s.availableAnswers.sort((a, b) => a - b);
+            }
+            reRenderQuestion(qId);
+        }
 
-            // Check if answer is correct for this slot
-            const correctAnswer = q.answers[slot];
-            if (answer === correctAnswer) {
-                // Correct!
-                stateQ.filled[slot] = true;
-                stateQ.placedAnswers[slot] = answer;
-                state.score += 1;
-
-                // Remove from pool
-                const pool = document.getElementById('answersPool');
-                if (pool) {
-                    const tags = pool.querySelectorAll('.answer-tag');
-                    for (const tag of tags) {
-                        if (tag.dataset.answer === answer) {
-                            tag.classList.add('used');
-                            // Remove from DOM after animation
-                            setTimeout(() => {
-                                if (tag.parentNode) tag.remove();
-                            }, 300);
+        // =============== CHECK & RESET ===============
+        function checkAll() {
+            for (const [lessonName, questions] of Object.entries(allData)) {
+                for (const q of questions) {
+                    const s = state[q.id];
+                    if (!s) continue;
+                    const correct = q.answers;
+                    let allCorrect = true;
+                    for (let i = 0; i < s.slotAnswers.length; i++) {
+                        const ansId = s.slotAnswers[i];
+                        if (ansId === null || correct[i] !== q.answers[ansId]) {
+                            allCorrect = false;
                             break;
                         }
                     }
-                }
-
-                // Update zone
-                zone.dataset.filled = 'true';
-                zone.textContent = answer;
-                zone.classList.add('dropped');
-                zone.classList.remove('highlight');
-
-                // Check if question is fully correct
-                const allFilled = stateQ.filled.every(f => f === true);
-                if (allFilled) {
-                    state.correctQuestions += 1;
-                    showToast('🎉 Chính xác! Hoàn thành câu hỏi!', 'success', 1200);
-                    // Auto advance after delay
-                    stateQ._advanced = true;
-                    setTimeout(() => {
-                        advanceQuestion();
-                    }, 700);
-                } else {
-                    showToast('✅ Đúng! Tiếp tục nào!', 'success', 700);
-                }
-
-                updateHeader();
-            } else {
-                // Wrong
-                zone.classList.add('dropped-wrong');
-                showToast('❌ Sai rồi, thử đáp án khác nhé!', 'error', 900);
-                setTimeout(() => {
-                    zone.classList.remove('dropped-wrong');
-                }, 400);
-            }
-        }
-
-        // ============================================================
-        //  ADVANCE QUESTION
-        // ============================================================
-        function advanceQuestion() {
-            const total = state.questions.length;
-            if (state.currentIndex + 1 >= total) {
-                // Finished all questions
-                showResults();
-                return;
-            }
-            state.currentIndex += 1;
-            renderQuestion();
-            updateHeader();
-            // scroll to top
-            questionContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        // ============================================================
-        //  UPDATE HEADER
-        // ============================================================
-        function updateHeader() {
-            const total = state.questions.length;
-            const idx = state.currentIndex;
-            scoreDisplay.textContent = state.score;
-            correctDisplay.textContent = state.correctQuestions;
-            const pct = total > 0 ? Math.round((idx) / total * 100) : 0;
-            progressBar.style.width = Math.min(100, pct) + '%';
-            progressLabel.textContent = `${Math.min(idx + 1, total)} / ${total}`;
-        }
-
-        // ============================================================
-        //  RESULTS
-        // ============================================================
-        function showResults() {
-            gameScreen.classList.add('hidden');
-            resultsScreen.classList.remove('hidden');
-
-            const total = state.questions.length;
-            const correct = state.correctQuestions;
-            const score = state.score;
-            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-
-            const label = state.isTongHop ? '🧩 Tổng hợp' : (DATA[state.currentBai]?.label || 'Bài');
-            document.getElementById('resultTitle').textContent = '🎉 Hoàn thành!';
-            document.getElementById('resultSub').textContent = `${label} · ${total} câu hỏi`;
-            document.getElementById('rScore').textContent = score;
-            document.getElementById('rCorrect').textContent = correct;
-            document.getElementById('rTotal').textContent = total;
-            document.getElementById('rPct').textContent = pct + '%';
-
-            // Store for replay
-            state._resultData = { total, correct, score, pct };
-        }
-
-        // ============================================================
-        //  NAVIGATION
-        // ============================================================
-        function goToMenu() {
-            menuScreen.classList.remove('hidden');
-            gameScreen.classList.add('hidden');
-            resultsScreen.classList.add('hidden');
-            // Clean up
-            state.currentBai = null;
-            state.questions = [];
-            state.currentIndex = 0;
-            state.isComplete = false;
-        }
-
-        function resetCurrentQuestion() {
-            const q = state.questions[state.currentIndex];
-            if (!q) return;
-            const stateQ = state.questionStates[q.id];
-            if (!stateQ) return;
-            // Remove all placed answers back to pool
-            for (let i = 0; i < stateQ.filled.length; i++) {
-                if (stateQ.filled[i]) {
-                    const ans = stateQ.placedAnswers[i];
-                    if (ans) {
-                        q.shuffledAnswers.push(ans);
-                        state.score = Math.max(0, state.score - 1);
+                    const banner = document.getElementById(`result-${q.id}`);
+                    if (banner) {
+                        banner.className = 'result-banner show ' + (allCorrect ? 'success' : 'fail');
+                        banner.textContent = allCorrect ? '✅ Hoàn toàn chính xác!' :
+                            '⚠️ Còn chỗ sai hoặc thiếu, hãy kiểm tra lại.';
                     }
-                    stateQ.filled[i] = false;
-                    stateQ.placedAnswers[i] = null;
                 }
             }
-            state.correctQuestions = Math.max(0, state.correctQuestions - 1);
-            stateQ._advanced = false;
-            renderQuestion();
-            updateHeader();
-            showToast('🔄 Đã làm lại câu này!', 'info', 1000);
         }
 
-        // ============================================================
-        //  EVENT BINDINGS
-        // ============================================================
-        btnBackToMenu.addEventListener('click', goToMenu);
-        btnResetQuestion.addEventListener('click', resetCurrentQuestion);
-        btnReplay.addEventListener('click', () => {
-            if (state.currentBai) {
-                startGame(state.currentBai);
-            } else {
-                goToMenu();
+        function resetAll() {
+            for (const [lessonName, questions] of Object.entries(allData)) {
+                for (const q of questions) {
+                    const s = state[q.id];
+                    if (!s) continue;
+                    s.slotAnswers.fill(null);
+                    s.availableAnswers = q.answers.map((_, i) => i);
+                    const banner = document.getElementById(`result-${q.id}`);
+                    if (banner) {
+                        banner.className = 'result-banner';
+                        banner.textContent = '';
+                    }
+                }
             }
-        });
-        btnResultsToMenu.addEventListener('click', goToMenu);
+            renderLesson(currentLesson);
+        }
 
-        // ============================================================
-        //  INIT
-        // ============================================================
-        renderMenu();
-        showToast('👋 Chọn một bài để bắt đầu!', 'info', 1800);
+        // =============== INIT ===============
+        initState();
+        initDragDropDelegation();
+        renderLesson("Bài 1");
 
-        // ============================================================
-        //  GLOBAL DRAG OVERRIDE (prevent default on body)
-        // ============================================================
-        document.addEventListener('dragover', (e) => e.preventDefault());
-        document.addEventListener('drop', (e) => e.preventDefault());
-
-        // ============================================================
-        //  FIX: For touch, prevent scroll while dragging
-        // ============================================================
-        document.addEventListener('touchmove', (e) => {
-            if (touchDrag) {
-                e.preventDefault();
-            }
-        }, { passive: false });
-
-        console.log('✅ Mini Game Ứng Dụng Văn đã sẵn sàng!');
-        console.log(`📊 Tổng câu hỏi hợp lệ: ${getValidQuestions('tonghop').length}`);
+        // Buttons
+        document.getElementById('checkAllBtn').addEventListener('click', checkAll);
+        document.getElementById('resetAllBtn').addEventListener('click', resetAll);
     </script>
+
 </body>
 </html>
